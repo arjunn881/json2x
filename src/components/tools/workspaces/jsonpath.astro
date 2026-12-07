@@ -43,6 +43,13 @@ const payload = { ...ws, __isEn: isEn };
       background:  transparent;
       border:      none;
       outline:     none;
+      min-width:   0;
+    }
+    /* On phones the three buttons pushed the bar ~250px past the screen edge:
+       let them drop to a second row under the expression. */
+    @media (max-width: 640px) {
+      .jp-expr-wrap { flex-wrap: wrap; }
+      .jp-expr-input { flex-basis: calc(100% - 6rem); }
     }
     .jp-expr-input::placeholder { color: var(--text-muted); }
 

@@ -187,7 +187,7 @@ const toolImage = `https://json2x.com/assets/images/tools/${tool.slug}.jpg`;
     <p class="tool-hero__desc text-sm text-zinc-400 mt-1 max-w-2xl">{localizedTool.metaDesc}</p>
 
     {localizedTool.answer && (
-      <div id="direct-answer" class="mt-4 p-4 rounded-xl border border-indigo-900/40 bg-zinc-900/70 text-zinc-300 text-xs sm:text-sm leading-relaxed max-w-3xl">
+      <div id="direct-answer" class="mt-4 p-4 rounded-xl border border-indigo-900/40 bg-zinc-900 text-zinc-300 text-xs sm:text-sm leading-relaxed max-w-3xl">
         <div class="flex items-center gap-1.5 mb-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-indigo-400">
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M8 1L2 3.5v5c0 3.5 2.5 6.5 6 7.5 3.5-1 6-4 6-7.5v-5L8 1z" stroke="currentColor" stroke-width="1.3" />
@@ -225,11 +225,21 @@ const toolImage = `https://json2x.com/assets/images/tools/${tool.slug}.jpg`;
   )}
 
   <!-- Primary Interactive Application Workspace (Zero boilerplate, maximum tool focus) -->
-  <div class="tool-workspace-container" data-layout-variant={registry.layoutVariant}>
+  <div class="tool-workspace-container" data-layout-variant={registry.layoutVariant} data-output-empty={t('tool.outputEmpty')}>
     <ToolPresetsBar toolId={tool.id} lang={lang} />
     <slot />
     <NextStepPipeline toolId={tool.id} lang={lang} />
   </div>
+  <script is:inline>
+    (function () {
+      var c = document.querySelector('.tool-workspace-container[data-output-empty]');
+      if (!c) return;
+      var msg = c.getAttribute('data-output-empty');
+      c.querySelectorAll('.code-output').forEach(function (el) {
+        if (!el.hasAttribute('data-empty')) el.setAttribute('data-empty', msg);
+      });
+    })();
+  </script>
 
   <!-- Long-Tail JSON.parse Error Decoder (/tools/json-validator) -->
   {tool.id === 'validator' && <JsonErrorDecoder isEn={lang === 'en'} lang={lang} />}

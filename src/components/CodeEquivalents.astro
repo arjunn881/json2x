@@ -38,9 +38,9 @@ const copiedLabel = t('snippets.copied');
       </div>
     </div>
 
-    <div class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-1.5 font-mono text-xs text-zinc-300">
+    <div class="flex items-center gap-2 min-w-0 max-w-full bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-1.5 font-mono text-xs text-zinc-300">
       <span class="text-emerald-400 font-bold">$</span>
-      <code class="text-zinc-300 truncate max-w-[260px] md:max-w-[420px]">{registry.terminalCommand}</code>
+      <code class="text-zinc-300 truncate min-w-0 flex-1 max-w-[260px] md:max-w-[420px]">{registry.terminalCommand}</code>
       <button
         type="button"
         class="copy-btn ml-1 px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-[11px] text-zinc-200 transition-colors cursor-pointer"
@@ -110,7 +110,7 @@ const copiedLabel = t('snippets.copied');
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         {registry.edgeCaseAnalysis.map((item) => (
-          <div class="rounded-lg border border-zinc-800/90 bg-zinc-900/60 p-4 transition-all hover:border-zinc-700">
+          <div class="rounded-lg border border-zinc-800/90 bg-zinc-900 p-4 transition-all hover:border-zinc-700">
             <div class="flex items-center justify-between gap-2 mb-2">
               <h4 class="text-sm font-semibold text-zinc-200">{item.title}</h4>
               <span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase font-medium bg-indigo-950/60 text-indigo-300 border border-indigo-800/60 shrink-0">

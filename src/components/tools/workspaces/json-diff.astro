@@ -248,7 +248,7 @@ const ws = getWorkspaceStrings(lang);
       <div class="diff-inputs">
         <div class="diff-pane">
           <div class="diff-pane__label">
-            <span class="diff-pane__title">{ws.jsonALabel} <span style="color:hsl(0,82%,63%)">{ws.originalParen}</span></span>
+            <span class="diff-pane__title">{ws.jsonALabel} <span style="color:var(--error)">{ws.originalParen}</span></span>
             <span class="diff-pane__badge" id="a-meta"></span>
           </div>
           <textarea class="diff-textarea" id="json-a" aria-label={`${ws.jsonALabel} ${ws.originalParen}`}
@@ -257,7 +257,7 @@ const ws = getWorkspaceStrings(lang);
         </div>
         <div class="diff-pane">
           <div class="diff-pane__label">
-            <span class="diff-pane__title">{ws.jsonBLabel} <span style="color:hsl(152,68%,46%)">{ws.modifiedParen}</span></span>
+            <span class="diff-pane__title">{ws.jsonBLabel} <span style="color:var(--success)">{ws.modifiedParen}</span></span>
             <span class="diff-pane__badge" id="b-meta"></span>
           </div>
           <textarea class="diff-textarea" id="json-b" aria-label={`${ws.jsonBLabel} ${ws.modifiedParen}`}

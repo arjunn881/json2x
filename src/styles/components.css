@@ -975,6 +975,9 @@
   background:   var(--accent-light);
   border-color: hsla(var(--accent-hue), 86%, 60%, 0.35);
 }
+[data-theme="dark"] .jc-tab.active {
+  color:        hsl(var(--accent-hue), 90%, 78%);
+}
 
 .jc-tab-badge {
   display:       inline-block;
