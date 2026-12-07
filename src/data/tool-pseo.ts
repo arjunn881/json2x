@@ -1190,9 +1190,9 @@ const data = JSON.parse(fixed); // ✓ works`,
       <p>JSON comparison is a critical workflow in API development, DevOps, and data engineering. Common use cases include detecting configuration drift, verifying API response changes across versions, reviewing data pipeline output, and validating test fixtures.</p>
       <h3>What the JSON Comparison Highlights</h3>
       <ul>
-        <li><strong style="color:#22c55e">Added:</strong> Keys present in the right/new version but not in the left/old version</li>
-        <li><strong style="color:#ef4444">Removed:</strong> Keys present in the left/old version but missing from the right/new version</li>
-        <li><strong style="color:#f59e0b">Changed:</strong> Same key, different value between versions</li>
+        <li><strong style="color:var(--success)">Added:</strong> Keys present in the right/new version but not in the left/old version</li>
+        <li><strong style="color:var(--error)">Removed:</strong> Keys present in the left/old version but missing from the right/new version</li>
+        <li><strong style="color:var(--warning)">Changed:</strong> Same key, different value between versions</li>
         <li><strong>Unchanged:</strong> Identical key-value pairs shown in neutral colour</li>
       </ul>
       <h2>JSON Comparison vs Text Diff</h2>
@@ -1994,9 +1994,9 @@ except json.JSONDecodeError as e:
       <p>A "breaking change" in a JSON API means a field was removed, renamed, or its type changed in a way that breaks existing API consumers. Our semantic diff engine compares two JSON payloads structurally — not just as text — so field reordering does not produce false positives.</p>
       <h3>Color Code Guide</h3>
       <ul>
-        <li><span style="color:#22c55e">■ Green</span> — New field added in the right (v2) response</li>
-        <li><span style="color:#ef4444">■ Red</span> — Field removed from the left (v1) response</li>
-        <li><span style="color:#f59e0b">■ Amber</span> — Field present in both but with a changed value or type</li>
+        <li><span style="color:var(--success)">■ Green</span> — New field added in the right (v2) response</li>
+        <li><span style="color:var(--error)">■ Red</span> — Field removed from the left (v1) response</li>
+        <li><span style="color:var(--warning)">■ Amber</span> — Field present in both but with a changed value or type</li>
       </ul>`,
     faqs: [
       { q: 'What is a breaking change in a JSON API?', a: 'A breaking change is a modification to an API response that breaks existing clients: removing a required field, changing a field\'s data type, or renaming a key.' },

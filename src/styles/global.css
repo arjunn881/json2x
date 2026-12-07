@@ -214,25 +214,72 @@ h1 { font-size: clamp(1.6rem, 3.5vw + 0.8rem, 2.5rem); }
 h2 { font-size: clamp(1.25rem, 2.5vw + 0.6rem, 1.875rem); }
 h3 { font-size: clamp(1.1rem, 1.8vw + 0.5rem, 1.35rem); }
 
-/* Inside the always-dark zinc panels, let a heading or link take the Tailwind
-   colour class it was written with. The unlayered h1–h6 and a rules above beat
-   layered utilities, so in the light theme text-zinc-100 headings rendered
-   near-black on a zinc-950 panel. revert-layer drops back to the utility. */
-:is([class*="bg-zinc-9"], [class*="bg-zinc-8"], [class*="bg-black"])
+/* ── Dark-theme panels: keep the Tailwind colour classes ─────────────────
+   The unlayered h1–h6 and a rules above beat layered Tailwind utilities, so
+   a heading written as text-zinc-100 would take --text-primary. In the dark
+   theme let headings and links in the zinc panels use their own class. */
+[data-theme="dark"] :is([class*="bg-zinc-9"], [class*="bg-zinc-8"], [class*="bg-black"])
   :is(h1, h2, h3, h4, h5, h6, a):is(
-    [class*="text-zinc-"], [class*="text-white"], [class*="text-gray-"], [class*="text-slate-"],
-    [class*="text-indigo-"], [class*="text-emerald-"], [class*="text-cyan-"], [class*="text-amber-"],
-    [class*="text-sky-"], [class*="text-violet-"], [class*="text-rose-"]
+    [class*="text-zinc-"], [class*="text-white"], [class*="text-indigo-"], [class*="text-emerald-"],
+    [class*="text-cyan-"], [class*="text-amber-"], [class*="text-rose-"]
   ),
-:is([class*="bg-zinc-9"], [class*="bg-zinc-8"], [class*="bg-black"])
+[data-theme="dark"] :is([class*="bg-zinc-9"], [class*="bg-zinc-8"], [class*="bg-black"])
   [class*="]:text-"] :is(h1, h2, h3, h4, h5, h6, a) {
   color: revert-layer;
 }
 
-/* text-zinc-400/500/600 captions were written for the dark panels; on the light
-   page they fade to ~2.4:1. Outside a dark panel, use the theme's secondary text. */
-:root:not([data-theme="dark"]) main :is(.text-zinc-400, .text-zinc-500, .text-zinc-600):not(:is([class*="bg-zinc-9"], [class*="bg-zinc-8"], [class*="bg-black"]) *) {
-  color: var(--text-secondary);
+/* ── Light theme: no black panels ─────────────────────────────────────────
+   The tool panels are written with fixed dark Tailwind classes (bg-zinc-950,
+   text-zinc-300, text-indigo-400 …). In the light theme map each of those
+   onto the theme tokens so every panel turns bright; the dark theme keeps
+   the classes as written. */
+:root:not([data-theme="dark"]) {
+  & :is([class~="bg-black"], [class~="bg-zinc-950"], [class*="bg-zinc-950/"]) {
+    background-color: var(--bg-surface);
+  }
+  & :is([class~="bg-zinc-900"], [class*="bg-zinc-900/"]) {
+    background-color: var(--bg-raised);
+  }
+  & :is([class~="bg-zinc-800"], [class*="bg-zinc-800/"], [class~="bg-zinc-700"]) {
+    background-color: var(--bg-overlay);
+  }
+  & :is([class*="bg-indigo-950/"], [class~="bg-indigo-500/30"]) {
+    background-color: var(--accent-light);
+  }
+  & [class*="bg-rose-950/"] { background-color: var(--error-bg); }
+
+  & :is([class~="hover:bg-zinc-900"], [class~="hover:bg-zinc-800"], [class~="hover:bg-zinc-800/50"], [class~="hover:bg-zinc-700"]):hover {
+    background-color: var(--bg-overlay);
+  }
+
+  & :is([class~="border-zinc-800"], [class*="border-zinc-800/"], [class~="border-zinc-700"], [class*="border-zinc-700/"]) {
+    border-color: var(--bg-border);
+  }
+  & [class~="hover:border-zinc-700"]:hover { border-color: var(--text-muted); }
+  & [class*="border-indigo-"] { border-color: color-mix(in srgb, var(--accent) 30%, transparent); }
+  & [class*="border-emerald-"] { border-color: color-mix(in srgb, var(--success) 45%, transparent); }
+  & [class*="border-rose-"] { border-color: color-mix(in srgb, var(--error) 40%, transparent); }
+
+  & :is([class~="text-white"], [class~="text-zinc-100"], [class~="text-zinc-200"], [class~="hover:text-zinc-200"]) {
+    color: var(--text-primary);
+  }
+  & :is([class~="text-zinc-300"], [class~="text-zinc-400"]) { color: var(--text-secondary); }
+  & :is([class~="text-zinc-500"], [class~="text-zinc-600"]) { color: var(--text-muted); }
+  & :is([class~="text-indigo-300"], [class~="text-indigo-400"], [class~="hover:text-indigo-300"], [class~="group-hover:text-indigo-300"]) {
+    color: var(--accent);
+  }
+  & :is([class*="text-emerald-300"], [class~="text-emerald-400"]) { color: var(--success); }
+  & :is([class~="text-rose-300"], [class~="text-rose-400"]) { color: var(--error); }
+  & :is([class~="text-amber-300"], [class~="text-amber-400"]) { color: var(--warning); }
+  & :is([class~="text-cyan-300"], [class~="text-cyan-400"]) { color: var(--info); }
+
+  /* Arbitrary descendant variants used by the guide blocks. */
+  & [class~="[&_h2]:text-zinc-200"] h2,
+  & [class~="[&_h3]:text-zinc-300"] h3 { color: var(--text-primary); }
+  & [class~="[&_code]:text-indigo-300"] code { color: var(--accent); }
+
+  /* Heavy black drop shadows look muddy on a bright page. */
+  & [class~="shadow-2xl"] { box-shadow: var(--shadow-md); }
 }
 
 /* Programming ligatures draw === as one long bar and => as a double arrow.
