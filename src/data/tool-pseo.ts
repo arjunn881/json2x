@@ -63,7 +63,7 @@ export const TOOL_PAGES: ToolPseoPage[] = [
       <h3>Why Use a Browser-Based JSON Formatter?</h3>
       <ul>
         <li><strong>Instant results:</strong> No page reload, no file upload, no waiting for a server response.</li>
-        <li><strong>100% private:</strong> Your JSON payload never leaves your browser. No server logs, no tracking.</li>
+        <li><strong>100% private:</strong> Your JSON payload never leaves your browser and never reaches a server log.</li>
         <li><strong>Large file support:</strong> Above 200 KB the work moves to a Web Worker, so the tab keeps responding while it formats.</li>
         <li><strong>Dark mode:</strong> Easy on the eyes during long debugging sessions.</li>
       </ul>
@@ -104,9 +104,9 @@ export const TOOL_PAGES: ToolPseoPage[] = [
   {
     slug: 'json-formatter-free',
     toolSlug: 'json-formatter',
-    title: 'Free JSON Formatter — No Login, No Limits, Browser-Only',
+    title: 'Free JSON Formatter — No Login, No Ads, Browser-Only',
     h1: 'Free JSON Formatter: No Sign-Up, No File Upload Required',
-    metaDesc: 'The best free JSON formatter with zero registration, unlimited file sizes, dark mode, and offline support. Format JSON free online on JSON2X.',
+    metaDesc: 'Format JSON free with no login, no ads, and no upload. Choose 2-space, 4-space, or tab indentation and catch syntax errors by line, all in your browser.',
     keywords: 'json formatter free, free json formatter, json beautifier free, json prettify free, json formatter no login',
     category: 'Formatter',
     content: `
@@ -245,9 +245,9 @@ id,name,city,score
   {
     slug: 'csv-to-json-converter',
     toolSlug: 'csv-to-json',
-    title: 'CSV to JSON Converter — Parse CSV to JSON Arrays',
+    title: 'CSV to JSON Converter Online — Headers to Typed Keys',
     h1: 'CSV to JSON Converter: Parse Spreadsheets to JSON Instantly',
-    metaDesc: 'Convert CSV spreadsheets to JSON arrays online. Auto-detects headers, infers data types, and handles quoted fields. Free, browser-only, no upload needed.',
+    metaDesc: 'Paste CSV and get a JSON array with headers as keys, quoted fields handled, and numbers and booleans typed automatically. Browser-only, no file upload.',
     keywords: 'csv to json, convert csv to json, csv to json online, csv parser json, spreadsheet to json',
     category: 'Converter',
     content: `
@@ -291,9 +291,9 @@ id,name,city,active
   {
     slug: 'json-to-yaml-converter',
     toolSlug: 'json-to-yaml',
-    title: 'JSON to YAML Converter — Convert JSON Config to YAML Online',
+    title: 'JSON to YAML Converter — K8s, Compose & GitHub Actions',
     h1: 'JSON to YAML Converter: Free Online Config File Transformer',
-    metaDesc: 'Convert JSON to YAML online for Kubernetes, Docker Compose, GitHub Actions, and Ansible configurations. Handles nested objects and arrays. Free, browser-only.',
+    metaDesc: 'Convert JSON to YAML for Kubernetes manifests, Docker Compose, GitHub Actions, and Ansible. Nested objects and arrays indented correctly. Browser-only.',
     keywords: 'json to yaml, convert json to yaml, json to yaml converter, json to yaml online, kubernetes yaml from json',
     category: 'Converter',
     content: `
@@ -343,9 +343,9 @@ data:
   {
     slug: 'json-to-typescript-interface',
     toolSlug: 'typescript-generator',
-    title: 'JSON to TypeScript Interface & Type Generator',
+    title: 'JSON to TypeScript Interface & Type Alias Generator',
     h1: 'JSON to TypeScript Interface: Generate TS Types Instantly',
-    metaDesc: 'Generate TypeScript interfaces and type aliases from any JSON. Handles nested objects, optional fields, and union types. Free online, 100% browser-based.',
+    metaDesc: 'Generate TypeScript interfaces or type aliases from any JSON. Handles nested objects, optional fields, and union types for mixed arrays. Browser-only.',
     keywords: 'json to typescript, json to typescript interface, generate typescript from json, json to ts type, typescript interface generator',
     category: 'Generator',
     content: `
@@ -402,9 +402,9 @@ export interface Root {
   {
     slug: 'json-diff-checker',
     toolSlug: 'json-diff',
-    title: 'JSON Diff Checker — Compare Two JSON Objects Side by Side',
+    title: 'JSON Diff Checker — Compare API Responses Side by Side',
     h1: 'JSON Diff Checker: Visual Side-by-Side JSON Comparison',
-    metaDesc: 'Compare two JSON objects or API responses side by side. Added, removed, and changed keys are highlighted in colour. Free JSON diff tool, 100% browser-only.',
+    metaDesc: 'Paste two JSON objects or API responses and see added, removed, and changed keys highlighted in color. Free JSON diff that runs 100% in your browser.',
     keywords: 'json diff, json compare, json diff checker, compare json objects, json difference finder',
     category: 'Diff',
     content: `
@@ -450,9 +450,9 @@ export interface Root {
   {
     slug: 'json-to-sql-generator',
     toolSlug: 'json-to-sql',
-    title: 'JSON to SQL — CREATE TABLE & INSERT Generator',
+    title: 'JSON to SQL Generator — INSERT & CREATE TABLE DDL',
     h1: 'JSON to SQL: Generate CREATE TABLE & INSERT Statements',
-    metaDesc: 'Convert JSON arrays to SQL INSERT statements and CREATE TABLE DDL instantly. Supports PostgreSQL, MySQL, SQLite. Free, browser-only JSON to SQL generator.',
+    metaDesc: 'Convert JSON arrays into SQL INSERT statements and CREATE TABLE DDL for PostgreSQL, MySQL, and SQLite with escaped values and typed columns. No upload.',
     keywords: 'json to sql, json to sql insert, json to sql generator, convert json to sql, json array to insert statements',
     category: 'Converter',
     content: `
@@ -549,9 +549,9 @@ INSERT INTO users (id, name, score, active) VALUES
   {
     slug: 'jsonpath-tester-online',
     toolSlug: 'jsonpath',
-    title: 'JSONPath Tester Online — Test JSONPath Expressions',
+    title: 'JSONPath Tester Online — Evaluate $, .., [?()] Live',
     h1: 'JSONPath Tester: Evaluate JSONPath Queries Instantly Online',
-    metaDesc: 'Test JSONPath expressions against any JSON document online. Supports $, .., *, [?()], and filter expressions. Free, browser-only JSONPath evaluator.',
+    metaDesc: 'Test JSONPath expressions against any JSON document with live results. Supports $, .., *, array slices, and [?()] filter expressions. Runs in your browser.',
     keywords: 'jsonpath tester, jsonpath online, test jsonpath, jsonpath evaluator, jsonpath query tester',
     category: 'Query',
     content: `
@@ -607,9 +607,9 @@ $..price
   {
     slug: 'json-minifier-online',
     toolSlug: 'json-minifier',
-    title: 'JSON Minifier Online — Compress JSON to Reduce Payload Size',
+    title: 'JSON Minifier Online — Shrink Payloads, See Bytes Saved',
     h1: 'JSON Minifier: Strip Whitespace & Compress JSON Instantly',
-    metaDesc: 'Minify and compress JSON online to reduce network payload size. Strips whitespace, indentation, and newlines. Shows compression ratio. Free, browser-only.',
+    metaDesc: 'Minify JSON online by stripping whitespace, indentation, and newlines, and see the compression ratio instantly. 100% client-side, nothing uploaded.',
     keywords: 'json minifier, minify json online, compress json, json minify, json compressor',
     category: 'Minifier',
     content: `
@@ -656,9 +656,9 @@ $..price
   {
     slug: 'json-tree-viewer-online',
     toolSlug: 'json-tree-viewer',
-    title: 'JSON Tree Viewer Online — Interactive Tree View',
+    title: 'JSON Tree Viewer Online — Expand, Collapse & Search',
     h1: 'JSON Tree Viewer: Navigate Complex JSON with Collapsible Nodes',
-    metaDesc: 'Explore deeply nested JSON in an interactive collapsible tree view. Expand, collapse, and search nodes. Handles large JSON payloads. Free, browser-only.',
+    metaDesc: 'Explore deeply nested JSON as an interactive tree: expand, collapse, and search nodes across large payloads. Free, 100% browser-only, and nothing uploaded.',
     keywords: 'json tree viewer, json tree view, json explorer, json viewer online, json node viewer',
     category: 'Viewer',
     content: `
@@ -702,9 +702,9 @@ $..price
   {
     slug: 'json-to-prisma-schema',
     toolSlug: 'json-to-prisma',
-    title: 'JSON to Prisma Schema — Model Definition Generator',
+    title: 'JSON to Prisma Schema — model Blocks with @id & @default',
     h1: 'JSON to Prisma Schema: Auto-Generate Prisma Model Definitions',
-    metaDesc: 'Generate Prisma schema model blocks from any JSON. Infers field types, @id, @default, and nested relations. Free, browser-only JSON to Prisma generator.',
+    metaDesc: 'Generate Prisma schema model blocks from JSON with inferred field types, @id, @default, and nested relations. Runs 100% in your browser with zero uploads.',
     keywords: 'json to prisma schema, prisma schema generator, prisma model from json, generate prisma model, json prisma generator',
     category: 'Schema Generator',
     content: `
@@ -795,9 +795,9 @@ export const users = pgTable('users', {
   {
     slug: 'json-to-graphql-types',
     toolSlug: 'json-to-graphql',
-    title: 'JSON to GraphQL Types — SDL Schema Generator',
+    title: 'JSON to GraphQL Types — SDL with the Right Scalars',
     h1: 'JSON to GraphQL: Generate Type Definitions & Schema Boilerplate',
-    metaDesc: 'Generate GraphQL SDL type definitions from any JSON. Produces type, input, Query, and Mutation boilerplate with correct scalars. Free, browser-only.',
+    metaDesc: 'Generate GraphQL SDL from any JSON: type and input definitions plus Query and Mutation boilerplate with correct scalars. 100% client-side, no signup.',
     keywords: 'json to graphql, graphql type generator, json to graphql schema, generate graphql types, graphql typedef from json',
     category: 'Generator',
     content: `
@@ -916,9 +916,9 @@ export type MySchema = z.infer<typeof mySchema>;`,
   {
     slug: 'json-beautifier',
     toolSlug: 'json-formatter',
-    title: 'JSON Beautifier — Beautify JSON Online Free Instantly',
+    title: 'JSON Beautifier — Indent & Highlight Minified JSON',
     h1: 'JSON Beautifier: Make Your JSON Beautiful & Readable',
-    metaDesc: 'Beautify JSON online instantly. Adds indentation, line breaks, and syntax highlighting to make minified JSON readable. Free, no signup, 100% private.',
+    metaDesc: 'Beautify minified JSON with clean indentation, line breaks, and syntax highlighting in one paste. Invalid input shows the exact error line. Runs locally.',
     keywords: 'json beautifier, beautify json, json beautifier online, json beautify, json beauty formatter, beautify json online free',
     category: 'Formatter',
     content: `
@@ -969,9 +969,9 @@ export type MySchema = z.infer<typeof mySchema>;`,
   {
     slug: 'json-pretty-print',
     toolSlug: 'json-formatter',
-    title: 'JSON Pretty Print — Pretty Print JSON Online Free',
+    title: 'JSON Pretty Print Online — Readable JSON in One Paste',
     h1: 'JSON Pretty Print: Format JSON with Proper Indentation',
-    metaDesc: 'Pretty print JSON online free. Add indentation and line breaks for easy reading. Works with nested objects, arrays, and large API responses. Browser-only.',
+    metaDesc: 'Pretty print JSON online with indentation and line breaks for nested objects, arrays, and large API responses. Choose 2 or 4 spaces. Runs in your browser.',
     keywords: 'json pretty print, pretty print json, json pretty printer, pretty print json online, json prettyprint, json pretty format',
     category: 'Formatter',
     content: `
@@ -1075,9 +1075,9 @@ export type MySchema = z.infer<typeof mySchema>;`,
   {
     slug: 'json-parser-online',
     toolSlug: 'json-formatter',
-    title: 'JSON Parser Online — Parse & Explore JSON Structure',
+    title: 'JSON Parser Online — Parse, Navigate & Extract Values',
     h1: 'JSON Parser: Parse JSON Text and Explore Its Structure',
-    metaDesc: 'Parse JSON text online to validate its structure, navigate nested objects, and extract values. Free browser-based JSON parser — no installation needed.',
+    metaDesc: 'Parse JSON text online to confirm it is valid, navigate nested objects, and extract the values you need. Browser-based, no install, nothing uploaded.',
     keywords: 'json parser, json parse online, parse json, json parser online, json text parser, json data parser',
     category: 'Formatter',
     content: `
@@ -1126,9 +1126,9 @@ const data = JSON.parse(fixed); // ✓ works`,
   {
     slug: 'json-editor-online',
     toolSlug: 'json-formatter',
-    title: 'JSON Editor Online — Edit & Format JSON in Browser',
+    title: 'JSON Editor Online — Edit with Live Error Detection',
     h1: 'JSON Editor Online: Edit JSON with Syntax Highlighting',
-    metaDesc: 'Edit JSON online with syntax highlighting, auto-indent, error detection, and tree view. Free browser-based JSON editor — no download or sign-up required.',
+    metaDesc: 'Edit JSON in your browser with syntax highlighting, auto-indent, error detection, and a tree view. No download, no signup, and no data leaves your device.',
     keywords: 'json editor online, online json editor, json editor, edit json online, browser json editor, json text editor',
     category: 'Formatter',
     content: `
@@ -1180,9 +1180,9 @@ const data = JSON.parse(fixed); // ✓ works`,
   {
     slug: 'json-compare-tool',
     toolSlug: 'json-diff',
-    title: 'JSON Compare Tool — Compare Two JSON Files Side by Side',
+    title: 'JSON Compare Tool — Side-by-Side, Color-Coded Diff',
     h1: 'JSON Compare Tool: Find Differences Between Two JSON Objects',
-    metaDesc: 'Compare two JSON objects or files side by side. Highlights added, removed, and changed fields with colour coding. Free JSON comparison tool, browser-only.',
+    metaDesc: 'Compare two JSON objects or files side by side with added, removed, and changed fields color-coded. Runs locally in your browser, so nothing is uploaded.',
     keywords: 'json compare, compare json, json compare tool, json comparison, compare two json, json file compare',
     category: 'Diff',
     content: `
@@ -1236,9 +1236,9 @@ const data = JSON.parse(fixed); // ✓ works`,
   {
     slug: 'json-viewer',
     toolSlug: 'json-tree-viewer',
-    title: 'JSON Viewer — View & Explore JSON Data Online Free',
+    title: 'JSON Viewer — Explore JSON Data as an Interactive Tree',
     h1: 'JSON Viewer: Interactive Tree View for Any JSON Data',
-    metaDesc: 'View JSON data in an interactive tree viewer online. Collapse nodes, search keys, and copy values. Handles large JSON files. Free, browser-only JSON viewer.',
+    metaDesc: 'View JSON as an interactive tree: collapse nodes, search keys, and copy values. Handles large JSON files without freezing. Free and fully browser-only.',
     keywords: 'json viewer, json view, json data viewer, view json online, online json viewer, json tree viewer',
     category: 'Viewer',
     content: `
@@ -1289,9 +1289,9 @@ const data = JSON.parse(fixed); // ✓ works`,
   {
     slug: 'json-to-xml-converter',
     toolSlug: 'json-to-xml',
-    title: 'JSON to XML Converter — Convert JSON to XML Online Free',
+    title: 'JSON to XML Converter Online — Arrays & Nested Objects',
     h1: 'JSON to XML Converter: Transform JSON Data to XML Format',
-    metaDesc: 'Convert JSON to XML online instantly. Handles nested objects, arrays, and attributes. Free converter for SOAP APIs, legacy systems, and config files.',
+    metaDesc: 'Convert JSON to XML online for SOAP APIs, legacy systems, and config files. Handles nested objects, repeated array items, and attributes. No upload needed.',
     keywords: 'json to xml, convert json to xml, json to xml converter, json to xml online, json2xml, json to xml transformation',
     category: 'Converter',
     content: `
@@ -1346,9 +1346,9 @@ const data = JSON.parse(fixed); // ✓ works`,
   {
     slug: 'json-to-toml-converter',
     toolSlug: 'json-to-toml',
-    title: 'JSON to TOML Converter — Convert JSON Config to TOML Format',
+    title: 'JSON to TOML Converter — Cargo, pyproject & Hugo Configs',
     h1: 'JSON to TOML: Convert JSON to TOML for Rust, Python & Go',
-    metaDesc: 'Convert JSON to TOML online for Rust Cargo.toml, Python pyproject.toml, and Hugo config files. Free, browser-only JSON to TOML converter.',
+    metaDesc: 'Convert JSON to TOML for Rust Cargo.toml, Python pyproject.toml, and Hugo configs. Nested objects become [tables]. Runs entirely in-browser with no upload.',
     keywords: 'json to toml, convert json to toml, json to toml converter, json to toml online, toml from json, cargo toml from json',
     category: 'Converter',
     content: `
@@ -1404,9 +1404,9 @@ features = ["derive"]`,
   {
     slug: 'best-json-tool-online',
     toolSlug: 'json-formatter',
-    title: 'Best JSON Tool Online 2025 — Free Developer JSON Toolkit',
+    title: 'Best JSON Tools Online (2026) — Private & Ad-Free',
     h1: 'Best JSON Tool Online: All-in-One Developer JSON Toolkit',
-    metaDesc: 'The best online JSON tool for developers in 2025. Format, validate, minify, diff, convert, and generate schemas — all free, browser-only, no sign-up.',
+    metaDesc: 'Format, validate, minify, diff, convert, and generate schemas in one browser-only JSON toolkit. No ads, no signup, and zero server uploads for your data.',
     keywords: 'best json tool, json tool online, best json formatter, json developer tools, json utility online, best free json tool',
     category: 'Comparison',
     content: `
@@ -1463,9 +1463,9 @@ features = ["derive"]`,
   {
     slug: 'secure-private-json-formatter',
     toolSlug: 'json-formatter',
-    title: 'Secure JSON Formatter — Private, Client-Side JSON Formatting',
+    title: 'Secure JSON Formatter — Zero Uploads, PII Stays Local',
     h1: 'Secure JSON Formatter: Format JSON Without Uploading Data',
-    metaDesc: 'Format JSON securely without uploading to any server. 100% client-side processing — your API keys, PII, and credentials stay in your browser.',
+    metaDesc: 'Format JSON containing API keys, tokens, or PII without sending it anywhere. 100% client-side processing keeps credentials in your browser. No signup.',
     keywords: 'secure json formatter, private json formatter, client-side json formatter, offline json formatter, safe json validator, no server json tool',
     category: 'Security',
     content: `
@@ -1516,9 +1516,9 @@ features = ["derive"]`,
   {
     slug: 'json-schema-validator-online',
     toolSlug: 'json-schema-generator',
-    title: 'JSON Schema Validator — Validate Against Draft-07',
-    h1: 'JSON Schema Validator: Validate Data Against Draft-07 Schemas',
-    metaDesc: 'Validate JSON against a JSON Schema Draft-07 definition online. Catches type mismatches, missing required fields, and format violations. Free, browser-only.',
+    title: 'JSON Schema Validation — Draft-07 Rules & Ajv Example',
+    h1: 'JSON Schema Validation: How Draft-07 Checks Your Data',
+    metaDesc: 'How JSON Schema Draft-07 validates data: required, type, format and range rules, with a runnable Ajv example. Generate the schema from sample JSON first.',
     keywords: 'json schema validator, validate json schema, json schema validation online, json schema draft-07, ajv json validator, json against schema',
     category: 'Validator',
     content: `
@@ -1529,6 +1529,15 @@ features = ["derive"]`,
         <li><strong>Schema validation</strong> — Does this JSON object match an expected structure? (Do all required fields exist with the right types?)</li>
       </ol>
       <p>JSON Schema validation is the more powerful of the two — it can enforce field types, required properties, string formats, numeric ranges, and array constraints.</p>
+      <h3>How to Validate Data Against a Schema</h3>
+      <p>json2x does not run schema validation in the browser yet. The practical workflow is two steps: paste a representative sample into the <a href="/tools/json-schema-generator">JSON Schema Generator</a> to get a Draft-07 schema, then validate incoming data against it in your code with a validator such as Ajv (JavaScript), <code>jsonschema</code> (Python) or <code>santhosh-tekuri/jsonschema</code> (Go). For plain syntax errors, the <a href="/tools/json-validator">JSON Validator</a> reports the exact line and column.</p>
+      <pre><code>import Ajv from 'ajv';
+import addFormats from 'ajv-formats';
+
+const ajv = new Ajv({ allErrors: true });
+addFormats(ajv);
+const validate = ajv.compile(schema);
+if (!validate(data)) console.log(validate.errors);</code></pre>
       <h3>What JSON Schema Draft-07 Can Validate</h3>
       <ul>
         <li><code>required</code> — enforce mandatory fields</li>
@@ -1560,7 +1569,7 @@ features = ["derive"]`,
 // Error 2: email must match format "email"
 // Error 3: age must be >= 0`,
     faqs: [
-      { q: 'What JSON Schema draft does the validator support?', a: 'The generator produces Draft-07 schemas, the most widely supported version compatible with AJV, Fastify, and OpenAPI 3.0.' },
+      { q: 'Can json2x validate my data against a JSON Schema?', a: 'Not yet. json2x generates Draft-07 schemas from sample data and checks JSON syntax; to check data against a schema, compile the schema with Ajv or another validator in your code.' },
       { q: 'How do I validate JSON against my own schema?', a: 'Use our JSON Schema Generator to infer a schema from your sample JSON, then validate new data against that schema.' },
       { q: 'Can JSON Schema validate email addresses?', a: 'Yes. Use "format": "email" in the property definition. AJV with the ajv-formats plugin enforces email, date-time, uri, and uuid formats.' },
     ],
@@ -1573,9 +1582,9 @@ features = ["derive"]`,
   {
     slug: 'json-to-excel-converter',
     toolSlug: 'json-to-csv',
-    title: 'JSON to Excel Converter — Export JSON to CSV for Excel',
+    title: 'JSON to Excel Converter — Nested JSON to Spreadsheet',
     h1: 'JSON to Excel: Export JSON Arrays to Spreadsheet Format',
-    metaDesc: 'Convert JSON to Excel format by exporting as CSV. Works with nested JSON objects, arrays, and custom delimiters. Opens directly in Excel and Google Sheets.',
+    metaDesc: 'Turn nested JSON objects and arrays into an Excel-ready CSV export with custom delimiters and auto-generated columns. Opens in Excel and Sheets. No upload.',
     keywords: 'json to excel, convert json to excel, json to xlsx, json export to excel, json to spreadsheet, json to csv excel',
     category: 'Converter',
     content: `
@@ -1627,9 +1636,9 @@ id,name,dept,salary
   {
     slug: 'json-mock-data-generator',
     toolSlug: 'json-mock-generator',
-    title: 'JSON Mock Data Generator — Free Fake JSON for Tests',
+    title: 'JSON Mock Data Generator — Fake Users, Products & Orders',
     h1: 'JSON Mock Generator: Create Realistic Fake JSON Data Instantly',
-    metaDesc: 'Generate realistic fake JSON data for testing, prototyping, and API mocking. Creates users, products, addresses, and custom schemas. Free, 100% browser-only.',
+    metaDesc: 'Generate realistic fake JSON for testing, prototyping, and API mocking: users, products, addresses, and custom schemas with zero real PII. Browser-only.',
     keywords: 'json mock generator, fake json data, json test data generator, mock json, generate json data, json faker, random json generator',
     category: 'Generator',
     content: `
@@ -1680,9 +1689,9 @@ id,name,dept,salary
   {
     slug: 'json-multi-converter-online',
     toolSlug: 'json-converter',
-    title: 'JSON Multi-Converter — CSV, YAML, XML, SQL & More',
+    title: 'JSON Multi-Converter — CSV, YAML, XML, SQL & TS Output',
     h1: 'JSON Multi-Converter: One Tool, All Output Formats',
-    metaDesc: 'Convert JSON to CSV, YAML, XML, TOML, SQL, TypeScript, and more in one tool. Switch output formats with a single click. Free, browser-only converter.',
+    metaDesc: 'Convert JSON to CSV, YAML, XML, TOML, SQL, and TypeScript from one input and switch formats with a click. Runs 100% client-side, no uploads or signup.',
     keywords: 'json multi converter, json converter online, json to multiple formats, json format converter, all format json converter, json universal converter',
     category: 'Converter',
     content: `
@@ -1743,8 +1752,8 @@ interface RootUser { id: number; name: string; active: boolean; }`,
     slug: 'json-formatter-python',
     toolId: 'json-formatter',
     title: 'JSON Formatter for Python — Pretty Print & Validate',
-    metaTitle: 'JSON Formatter for Python — json.dumps Alternative',
-    metaDesc: 'Format, pretty print, and validate JSON online — the browser alternative to Python json.dumps(indent=2). No code needed, works with any API response.',
+    metaTitle: 'Python json.dumps(indent=2) Online — JSON Formatter',
+    metaDesc: 'Pretty print and validate JSON like Python json.dumps(indent=2) without running code. Paste any API response, get formatted output. Browser-only.',
     h1: 'JSON Formatter for Python Developers',
     intro: 'Working with JSON in Python and need to quickly format a raw payload without running a script? Our online JSON formatter works exactly like json.dumps(data, indent=2) — instantly pretty prints any minified JSON in your browser.',
     primaryKeyword: 'json formatter python',
@@ -1791,8 +1800,8 @@ except json.JSONDecodeError as e:
     slug: 'json-formatter-javascript',
     toolId: 'json-formatter',
     title: 'JSON Formatter for JavaScript — Pretty Print JSON',
-    metaTitle: 'JSON Formatter for JavaScript — JSON.stringify Tool',
-    metaDesc: 'Format JSON online — the instant browser alternative to JSON.stringify(obj, null, 2). Paste minified JSON, get pretty-printed, highlighted output.',
+    metaTitle: 'JSON.stringify(obj, null, 2) Online — JS JSON Formatter',
+    metaDesc: 'The instant browser alternative to JSON.stringify(obj, null, 2): paste minified JSON and get pretty-printed, highlighted output. 100% client-side.',
     h1: 'JSON Formatter for JavaScript Developers',
     intro: 'The online equivalent of JSON.stringify(obj, null, 2) for when you need to read raw JSON without writing code. Paste any minified JSON and get beautifully formatted, syntax-highlighted output instantly.',
     primaryKeyword: 'json formatter javascript',
@@ -1824,8 +1833,8 @@ except json.JSONDecodeError as e:
     slug: 'json-formatter-api-response',
     toolId: 'json-formatter',
     title: 'Format API Response JSON — REST API JSON Formatter',
-    metaTitle: 'API Response JSON Formatter — Format REST API JSON Instantly',
-    metaDesc: 'Format and inspect REST API JSON responses online. Paste raw JSON from any endpoint and get syntax-highlighted output with error detection.',
+    metaTitle: 'Format API Response JSON — Debug REST Payloads Fast',
+    metaDesc: 'Paste raw JSON from any REST endpoint and get syntax-highlighted, indented output with error detection. Tokens and PII in the payload stay in your browser.',
     h1: 'REST API Response JSON Formatter',
     intro: 'Copy any REST API response body and paste it here to instantly format, validate, and inspect the JSON structure. Works with responses from any API: GitHub, Stripe, AWS, Twilio, and more.',
     primaryKeyword: 'format api response json',
@@ -1859,8 +1868,8 @@ except json.JSONDecodeError as e:
     slug: 'json-validator-api',
     toolId: 'json-validator',
     title: 'Validate API Response JSON — RFC 8259 Validator',
-    metaTitle: 'API Response JSON Validator — Check REST API JSON',
-    metaDesc: 'Validate REST API JSON responses against RFC 8259 online. Check for syntax errors, unexpected tokens, and malformed payloads before you ship.',
+    metaTitle: 'Validate API Response JSON — Catch Malformed Payloads',
+    metaDesc: 'Validate REST API JSON responses against RFC 8259 before you ship: find unexpected tokens, syntax errors, and malformed payloads. Runs locally, no upload.',
     h1: 'REST API JSON Response Validator',
     intro: 'Paste any REST API response to validate it against RFC 8259 before your application processes it. Catches unexpected token errors, malformed payloads, and encoding issues with exact line-number reporting.',
     primaryKeyword: 'validate api response json online',
@@ -1893,8 +1902,8 @@ except json.JSONDecodeError as e:
     slug: 'json-to-csv-excel',
     toolId: 'json-to-csv',
     title: 'JSON to Excel & Google Sheets Converter',
-    metaTitle: 'JSON to Excel — Convert JSON to CSV for Sheets',
-    metaDesc: 'Convert JSON to CSV for Microsoft Excel, Google Sheets, and LibreOffice. Flatten nested arrays to spreadsheet-ready CSV with automatic columns.',
+    metaTitle: 'JSON to Excel via CSV — Flatten for Sheets & LibreOffice',
+    metaDesc: 'Convert JSON to CSV that opens cleanly in Excel, Google Sheets, and LibreOffice. Nested arrays flatten into columns automatically. Processed locally.',
     h1: 'Convert JSON to Excel / Google Sheets',
     intro: 'Export JSON data to a CSV spreadsheet compatible with Microsoft Excel, Google Sheets, and LibreOffice. Nested JSON objects are automatically flattened using dot-notation column names so every field becomes its own column.',
     primaryKeyword: 'json to excel',
@@ -1928,8 +1937,8 @@ except json.JSONDecodeError as e:
     slug: 'json-minifier-production',
     toolId: 'json-minifier',
     title: 'Minify JSON for Production APIs & CDN Delivery',
-    metaTitle: 'JSON Minifier for Production APIs & CDN',
-    metaDesc: 'Minify and compress JSON for production. Strip whitespace to cut payload size by 20-40%, speeding up API responses and trimming CDN bandwidth costs.',
+    metaTitle: 'Minify JSON for Production — Smaller API & CDN Payloads',
+    metaDesc: 'Minify JSON for production APIs and CDNs: strip whitespace to cut payload size 20–40%, speed up responses, and trim bandwidth costs. Runs in your browser.',
     h1: 'JSON Minifier for Production APIs',
     intro: 'Compress your JSON payloads for production deployment. Removing whitespace reduces raw JSON size by 20-40%, which translates directly to faster API response times, lower CDN bandwidth costs, and better mobile performance.',
     primaryKeyword: 'minify json for production',
@@ -1967,8 +1976,8 @@ except json.JSONDecodeError as e:
     slug: 'json-diff-api-versions',
     toolId: 'json-diff',
     title: 'Compare JSON API Versions — Breaking Change Diff',
-    metaTitle: 'JSON API Version Diff — Compare REST Responses',
-    metaDesc: 'Detect breaking changes between API versions by comparing JSON responses side by side. Color-coded diff shows added, removed, and changed fields.',
+    metaTitle: 'API Version JSON Diff — Catch Breaking Changes Early',
+    metaDesc: 'Diff JSON responses from two API versions to catch breaking changes: removed fields, renamed keys, and changed values are color-coded. Runs in-browser.',
     h1: 'JSON Diff for API Version Comparison',
     intro: 'Detect breaking changes and regressions between API v1 and v2 responses by pasting both JSON payloads. Color-coded semantic diff highlights every added, removed, and changed field — catch breaking changes before they reach production.',
     primaryKeyword: 'compare json api versions',
@@ -2000,8 +2009,8 @@ except json.JSONDecodeError as e:
     slug: 'json-to-typescript-api',
     toolId: 'typescript-generator',
     title: 'Generate TypeScript from API JSON — Interface Tool',
-    metaTitle: 'JSON API to TypeScript — Interfaces from Responses',
-    metaDesc: 'Generate TypeScript interfaces from REST API JSON responses. Paste any payload and get strongly-typed interfaces and type aliases instantly. Free.',
+    metaTitle: 'API Response to TypeScript — Interfaces from JSON',
+    metaDesc: 'Paste a REST API JSON response and get strongly typed TypeScript interfaces and type aliases for every nested object. 100% client-side, no signup needed.',
     h1: 'Generate TypeScript Interfaces from API JSON',
     intro: 'Paste any REST API response JSON and instantly generate TypeScript interfaces and type aliases. No more hand-writing types from API documentation — get accurate, strongly-typed interfaces in seconds.',
     primaryKeyword: 'generate typescript from api response',
@@ -2038,8 +2047,8 @@ except json.JSONDecodeError as e:
     slug: 'csv-to-json-python',
     toolId: 'csv-to-json',
     title: 'CSV to JSON for Python — csv.DictReader Alternative',
-    metaTitle: 'CSV to JSON Python — Online CSV to JSON Without Python Code',
-    metaDesc: 'Convert CSV to JSON online — no Python required. Works like csv.DictReader in your browser, with type inference and delimiter detection.',
+    metaTitle: 'CSV to JSON Like Python csv.DictReader — No Code Needed',
+    metaDesc: 'Get csv.DictReader-style JSON without writing Python: paste CSV, auto-detect the delimiter, infer types, and copy the array. Runs locally in your browser.',
     h1: 'CSV to JSON Converter for Python Developers',
     intro: 'Convert CSV files to typed JSON arrays instantly in your browser — no Python script needed. Works like csv.DictReader with automatic header detection and type inference for numbers, booleans, and null values.',
     primaryKeyword: 'csv to json python',
@@ -2089,8 +2098,8 @@ print(json.dumps(data, indent=2))</code></pre>
     slug: 'json-formatter-and-validator',
     toolId: 'json-formatter',
     title: 'JSON Formatter and Validator — Format and Check in One Pass',
-    metaTitle: 'Online JSON Formatter and Validator — Free, No Upload',
-    metaDesc: 'Free online JSON formatter and validator in one page. Invalid JSON is reported with its error line before formatting; valid JSON is pretty-printed instantly.',
+    metaTitle: 'JSON Formatter and Validator — Check, Then Prettify',
+    metaDesc: 'Validate and format JSON in one step: invalid input reports its exact error line before formatting, and valid JSON is pretty-printed instantly. No upload.',
     h1: 'Online JSON Formatter and Validator',
     intro: 'A JSON formatter and validator does two jobs from one paste: it parses your JSON to prove it is well-formed, then re-indents it for reading. If the parse fails you get the error line instead of output, so you never format a broken document by mistake.',
     primaryKeyword: 'json formatter and validator',
@@ -2130,8 +2139,8 @@ print(json.dumps(data, indent=2))</code></pre>
     slug: 'text-to-json-formatter',
     toolId: 'json-formatter',
     title: 'Text to JSON Formatter — Turn a JSON String Into Readable JSON',
-    metaTitle: 'Text to JSON Formatter — String to JSON, Free Online',
-    metaDesc: 'Paste raw text or an escaped JSON string and get readable, indented JSON. Handles log lines, database columns and stringified payloads. Free, no upload.',
+    metaTitle: 'Text to JSON Formatter — Unescape Strings into JSON',
+    metaDesc: 'Paste raw text or an escaped JSON string from logs or database columns and get readable, indented JSON. Unwraps stringified payloads. Free, no upload.',
     h1: 'Text to JSON Formatter (String to JSON)',
     intro: 'A text to JSON formatter takes JSON that arrived as plain text — pulled out of a log line, a database column, or an escaped string field — parses it, and returns it indented and syntax-highlighted so you can actually read it.',
     primaryKeyword: 'text to json formatter',
@@ -2174,8 +2183,8 @@ console.log(JSON.stringify(data, null, 2));</code></pre>`,
     slug: 'json-checker-online',
     toolId: 'json-validator',
     title: 'JSON Checker Online — Check JSON Syntax Instantly',
-    metaTitle: 'JSON Checker Online — Free JSON Syntax Check Tool',
-    metaDesc: 'Free JSON checker online. Paste JSON to check its syntax against RFC 8259 and get the exact line and column of any error. No sign-up, nothing uploaded.',
+    metaTitle: 'JSON Checker Online — Exact Line & Column of Errors',
+    metaDesc: 'Check JSON syntax against RFC 8259 and get the exact line and column of every error: trailing commas, single quotes, unquoted keys. No signup, no upload.',
     h1: 'JSON Checker Online',
     intro: 'A JSON checker reads your document against the RFC 8259 grammar and tells you whether it is well-formed. Paste JSON and the check runs on every keystroke, reporting valid or invalid status plus the exact line and column where parsing stopped.',
     primaryKeyword: 'json checker online',
@@ -2215,8 +2224,8 @@ python3 -m json.tool file.json > /dev/null</code></pre>`,
     slug: 'json-repair-online',
     toolId: 'json-validator',
     title: 'Fix JSON Online — JSON Repair and Error Diagnosis',
-    metaTitle: 'Fix JSON Online — Free JSON Repair & Fixer Tool',
-    metaDesc: 'Fix invalid JSON online. Get the exact line and column of every syntax error, plus the correction for trailing commas, single quotes and unquoted keys.',
+    metaTitle: 'Fix Invalid JSON Online — Repair Commas, Quotes & Keys',
+    metaDesc: 'Repair invalid JSON: get the exact line and column of each syntax error plus the fix for trailing commas, single quotes, and unquoted keys. Local-only.',
     h1: 'Fix JSON Online: Repair Invalid JSON',
     intro: 'Repairing JSON means finding the character that broke the parse and correcting it. Paste the broken document and the validator reports the exact line and column where parsing stopped, so you can fix the fault rather than guess at it.',
     primaryKeyword: 'fix json online',
@@ -2257,8 +2266,8 @@ python3 -m json.tool file.json > /dev/null</code></pre>`,
     slug: 'json-compressor',
     toolId: 'json-minifier',
     title: 'JSON Compressor — Shrink JSON Payloads Online',
-    metaTitle: 'JSON Compressor Online — Free JSON Compression Tool',
-    metaDesc: 'Free online JSON compressor. Strip every space, tab and newline outside strings to cut payload size 20–60% before Gzip, with data left byte-identical.',
+    metaTitle: 'JSON Compressor — Cut Payload Size 20–60% Locally',
+    metaDesc: 'Compress JSON by stripping every space, tab, and newline outside strings. Cuts payload size 20–60% before Gzip with data left byte-identical. Zero uploads.',
     h1: 'JSON Compressor Online',
     intro: 'Compressing JSON means removing the whitespace a human added for readability. Every space, tab, and newline outside a string literal is stripped, collapsing the document to one line. Keys, values, types, and order stay identical — only the byte count drops.',
     primaryKeyword: 'json compressor',
@@ -2301,8 +2310,8 @@ JSON.stringify(JSON.parse(raw));</code></pre>
     slug: 'compare-two-json-files',
     toolId: 'json-diff',
     title: 'Compare Two JSON Files Online — Structural Difference Checker',
-    metaTitle: 'Compare Two JSON Files Online — Free Difference Checker',
-    metaDesc: 'Compare two JSON files online and see every added, removed and modified key. Structural comparison ignores key order and indentation. Free, nothing uploaded.',
+    metaTitle: 'Compare Two JSON Files — Order-Insensitive Diff Online',
+    metaDesc: 'Compare two JSON files and see only real changes: added, removed, and modified keys. Ignores key order and indentation. 100% client-side, never uploaded.',
     h1: 'Compare Two JSON Files Online',
     intro: 'To compare two JSON files, paste the original into the first pane and the modified version into the second. The comparison runs on structure rather than text, so reordered keys and different indentation are not reported — only real changes to keys and values.',
     primaryKeyword: 'compare two json files',
@@ -2340,8 +2349,8 @@ diff <(jq -S -c . a.json) <(jq -S -c . b.json)</code></pre>`,
     slug: 'json-to-tsv-converter',
     toolId: 'json-to-csv',
     title: 'JSON to TSV Converter — Tab-Separated Export Online',
-    metaTitle: 'JSON to TSV Converter Online — Free Tab-Separated Export',
-    metaDesc: 'Convert JSON to TSV online. Tab-separated output pastes straight into Excel and Sheets without an import wizard, and never collides with commas in your data.',
+    metaTitle: 'JSON to TSV Converter — Tab-Separated for Excel Paste',
+    metaDesc: 'Convert JSON to TSV that pastes straight into Excel and Google Sheets with no import wizard and no comma collisions. 100% browser-only, nothing uploaded.',
     h1: 'JSON to TSV Converter',
     intro: 'TSV is CSV with a tab as the delimiter. Paste a JSON array of objects, choose the tab delimiter, and each object becomes a row with tab-separated fields — the format spreadsheets accept from a plain clipboard paste.',
     primaryKeyword: 'json to tsv',
@@ -2378,8 +2387,8 @@ jq -r '(.[0] | keys_unsorted), (.[] | [.[]]) | @tsv' data.json</code></pre>`,
     slug: 'excel-to-json-converter',
     toolId: 'csv-to-json',
     title: 'Excel to JSON Converter — Spreadsheet Rows to JSON Array',
-    metaTitle: 'Excel to JSON Converter Online — Free, No Upload',
-    metaDesc: 'Convert Excel or Google Sheets data to a JSON array online. Copy your rows, paste them in, and get typed JSON with headers as keys. Nothing is uploaded.',
+    metaTitle: 'Excel to JSON Converter — Paste Rows, Get Typed JSON',
+    metaDesc: 'Copy rows from Excel or Google Sheets and paste them to get a typed JSON array with headers as keys. Nothing is uploaded; it all runs in your browser.',
     h1: 'Excel to JSON Converter',
     intro: 'To convert Excel to JSON, copy the cells including the header row and paste them here. The header becomes the object keys, each row becomes one object in a JSON array, and numbers, booleans, and blanks are typed automatically.',
     primaryKeyword: 'excel to json',
@@ -2416,8 +2425,8 @@ jq -r '(.[0] | keys_unsorted), (.[] | [.[]]) | @tsv' data.json</code></pre>`,
     slug: 'yaml-to-json-converter',
     toolId: 'json-to-yaml',
     title: 'YAML to JSON Converter — Turn Manifests Into JSON',
-    metaTitle: 'YAML to JSON Converter Online — Free, No Upload',
-    metaDesc: 'Convert YAML to JSON online. Paste a Kubernetes manifest, Docker Compose file or CI pipeline and get valid JSON back. Free, runs entirely in your browser.',
+    metaTitle: 'YAML to JSON Converter — Kubernetes & Compose to JSON',
+    metaDesc: 'Convert YAML to JSON online: paste a Kubernetes manifest, Docker Compose file, or CI pipeline and get valid JSON back. Runs entirely in your browser.',
     h1: 'YAML to JSON Converter',
     intro: 'Switch the direction selector to YAML → JSON, paste your YAML, and the same data comes back as JSON. Indentation-based nesting becomes braces and brackets, and YAML scalars are mapped to JSON strings, numbers, booleans, and null.',
     primaryKeyword: 'yaml to json',
@@ -2456,8 +2465,8 @@ python3 -c "import sys,yaml,json; json.dump(yaml.safe_load(sys.stdin), sys.stdou
     slug: 'xml-to-json-converter',
     toolId: 'json-to-xml',
     title: 'XML to JSON Converter — Parse XML Into JSON Online',
-    metaTitle: 'XML to JSON Converter Online — Free, No Upload',
-    metaDesc: 'Convert XML to JSON online. Paste a SOAP response, RSS feed or legacy config and get JSON back with elements as keys. Free, runs entirely in your browser.',
+    metaTitle: 'XML to JSON Converter — SOAP, RSS & Config to JSON',
+    metaDesc: 'Convert XML to JSON online: paste a SOAP response, RSS feed, or legacy config and get JSON back with elements as keys. Runs entirely in your browser.',
     h1: 'XML to JSON Converter',
     intro: 'Switch the direction selector to XML → JSON, paste your XML, and each element becomes an object key, text content becomes the value, and repeated sibling elements collapse into a JSON array.',
     primaryKeyword: 'xml to json',
@@ -2496,8 +2505,8 @@ node -e "const{XMLParser}=require('fast-xml-parser');console.log(JSON.stringify(
     slug: 'json-file-viewer',
     toolId: 'json-tree-viewer',
     title: 'JSON File Viewer — Open and Read JSON Files Online',
-    metaTitle: 'JSON File Viewer Online — Free, Nothing Uploaded',
-    metaDesc: 'Open a JSON file online and read it as a collapsible tree. Paste the contents, expand only the branches you need, and search keys and values instantly.',
+    metaTitle: 'JSON File Viewer — Open Files as a Collapsible Tree',
+    metaDesc: 'Open a JSON file as a collapsible tree: expand only the branches you need and search keys and values instantly. Contents stay local and are never uploaded.',
     h1: 'JSON File Viewer Online',
     intro: 'A JSON file viewer turns the contents of a .json file into an expandable outline instead of raw text. Paste the file in and the tree shows each key with its type badge and child count, so you can navigate a large document without scrolling through braces.',
     primaryKeyword: 'json file viewer',
@@ -2534,8 +2543,8 @@ node -e "const{XMLParser}=require('fast-xml-parser');console.log(JSON.stringify(
     slug: 'large-json-viewer',
     toolId: 'json-tree-viewer',
     title: 'Large JSON Viewer — Browse Big JSON Files in a Tree',
-    metaTitle: 'Large JSON Viewer Online — Collapsible Tree, No Upload',
-    metaDesc: 'View large JSON files without scrolling through raw text. Collapse the whole document to its top-level keys, expand only the branch you need, and search it.',
+    metaTitle: 'Large JSON Viewer — Open Huge Files Without Freezing',
+    metaDesc: 'View large JSON files without scrolling raw text: collapse to top-level keys, expand only the branch you need, and search it. Processed locally, no upload.',
     h1: 'Large JSON Viewer',
     intro: 'A large JSON viewer makes a big document navigable by letting you fold it: one click on Collapse all reduces the file to its top-level keys, and you expand only the branch you need. Deeply nested API dumps and long record arrays stay readable instead of turning into a wall of text.',
     primaryKeyword: 'large json viewer',
@@ -2572,8 +2581,8 @@ node -e "const{XMLParser}=require('fast-xml-parser');console.log(JSON.stringify(
     slug: 'json-generator-online',
     toolId: 'json-mock-generator',
     title: 'JSON Generator Online — Create Sample JSON Data',
-    metaTitle: 'JSON Generator Online — Free Sample & Mock JSON Data',
-    metaDesc: 'Generate sample JSON data online. Pick an entity, set how many records you need, and copy realistic mock JSON for tests, demos, and API stubs. Free, no signup.',
+    metaTitle: 'JSON Generator Online — Sample Data for Tests & Demos',
+    metaDesc: 'Generate sample JSON online: pick an entity, set a record count, and copy realistic mock data for tests, demos, and API stubs. No signup, runs locally.',
     h1: 'JSON Generator Online',
     intro: 'A JSON generator builds realistic sample data on demand so you do not have to hand-write test fixtures. Choose an entity — users, products, orders, or transactions — set the record count, and copy the generated JSON straight into your test or mock API.',
     primaryKeyword: 'json generator',
@@ -2610,6 +2619,65 @@ node -e "const{XMLParser}=require('fast-xml-parser');console.log(JSON.stringify(
 
 /** Category label used when a rich entry does not declare one. */
 const DEFAULT_CATEGORY = 'Guides';
+
+/**
+ * Duplicate `/kb/tools/*` doorway slugs consolidated into primary `/tools/*` pages
+ * via 301 redirects in `public/_redirects`. Their educational content and FAQs are
+ * merged into the target `/tools/*` page so zero content value is lost.
+ */
+export const REDIRECTED_KB_TOOL_SLUGS: Record<string, string> = {
+  'json-formatter-online': '/tools/json-formatter',
+  'json-validator-online': '/tools/json-validator',
+  'json-lint': '/tools/json-validator',
+  'json-to-csv-converter': '/tools/json-to-csv',
+  'json-schema-generator-online': '/tools/json-schema-generator',
+  'json-to-drizzle-orm-schema': '/tools/json-to-drizzle',
+  'json-to-zod-schema': '/tools/json-to-zod',
+  // 2026-12-07 audit: same head term + intent as a /tools/* page (keyword cannibalization).
+  // Pages with a distinct long-tail intent (language-specific, API, Excel, large files, reverse
+  // conversions, repair) stay live.
+  'json-beautifier': '/tools/json-formatter',
+  'json-pretty-print': '/tools/json-formatter',
+  'json-formatter-free': '/tools/json-formatter',
+  'json-formatter-and-validator': '/tools/json-formatter',
+  'json-editor-online': '/tools/json-formatter',
+  'json-parser-online': '/tools/json-formatter',
+  'json-viewer': '/tools/json-tree-viewer',
+  'json-tree-viewer-online': '/tools/json-tree-viewer',
+  'json-file-viewer': '/tools/json-tree-viewer',
+  'json-diff-checker': '/tools/json-diff',
+  'json-compare-tool': '/tools/json-diff',
+  'compare-two-json-files': '/tools/json-diff',
+  'json-minifier-online': '/tools/json-minifier',
+  'json-compressor': '/tools/json-minifier',
+  'json-to-typescript-interface': '/tools/typescript-generator',
+  'json-to-sql-generator': '/tools/json-to-sql',
+  'json-to-xml-converter': '/tools/json-to-xml',
+  'json-to-yaml-converter': '/tools/json-to-yaml',
+  'json-to-toml-converter': '/tools/json-to-toml',
+  'json-to-prisma-schema': '/tools/json-to-prisma',
+  'json-to-graphql-types': '/tools/json-to-graphql',
+  'csv-to-json-converter': '/tools/csv-to-json',
+  'json-mock-data-generator': '/tools/json-mock-generator',
+  'jsonpath-tester-online': '/tools/jsonpath',
+  'json-multi-converter-online': '/tools/json-converter',
+};
+
+export function isRedirectedKbToolSlug(slug: string): boolean {
+  const clean = slug.replace(/\.html$/, '').replace(/\/$/, '');
+  return clean in REDIRECTED_KB_TOOL_SLUGS;
+}
+
+/** Active (non-redirected) pSEO pages that should still be built and indexed. */
+export function getActivePseoPages(): ToolPseoPage[] {
+  return TOOL_PAGES.filter((p) => !isRedirectedKbToolSlug(p.slug));
+}
+
+/** Consolidated doorway guides whose educational content merges onto `/tools/<toolSlug>`. */
+export function getConsolidatedGuidesForTool(toolSlug: string): ToolPseoPage[] {
+  const target = `/tools/${toolSlug}`;
+  return TOOL_PAGES.filter((p) => REDIRECTED_KB_TOOL_SLUGS[p.slug] === target);
+}
 
 /**
  * The tool a pSEO page belongs to, normalising the two authoring shapes.

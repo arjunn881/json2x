@@ -2,7 +2,7 @@
 import { TOOLS } from '../../data/tools';
 import { defaultLang, type Lang } from '../../i18n/ui';
 import { getLocalizedTool } from '../../i18n/tools';
-import { getCanonicalUrl, useTranslatedPath, useTranslations } from '../../i18n/utils';
+import { useTranslatedPath, useTranslations } from '../../i18n/utils';
 
 export interface Props {
   lang?: Lang;
@@ -43,25 +43,9 @@ const localizedPowerhouse = lang === 'en'
       };
     });
 
-const powerhouseSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  'name': t('footer.schemaName'),
-  'description': t('footer.schemaDesc'),
-  'itemListElement': localizedPowerhouse.map((tool, index) => ({
-    '@type': 'SiteNavigationElement',
-    'position': index + 1,
-    'name': tool.name,
-    'description': tool.desc,
-    'url': getCanonicalUrl(tool.href)
-  }))
-};
-
 const year = new Date().getFullYear();
 ---
 
-<!-- Core Powerhouse Tools Navigation Schema -->
-<script type="application/ld+json" set:html={JSON.stringify(powerhouseSchema)} />
 
 <footer class="site-footer" role="contentinfo">
   <div class="container">

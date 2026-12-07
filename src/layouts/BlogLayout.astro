@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
 import FAQSchema from '../components/seo/FAQSchema.astro';
 import type { BlogArticle } from '../data/blog';
 import { BLOG_ARTICLES } from '../data/blog';
+import { CONTENT_AUTHOR, authorSchema } from '../data/author';
 
 export interface Props {
   article: BlogArticle;
@@ -11,27 +12,25 @@ export interface Props {
 
 const { article } = Astro.props;
 
-// Approximate word count from sections + intro for BlogPosting schema
-const wordCount = Math.round(
-  (article.intro.length + article.sections.reduce((acc, s) => acc + s.body.length + s.heading.length, 0)) / 5
-);
+// Word count of the visible article text (markup stripped) for the BlogPosting schema
+const articleText = [article.intro, ...article.sections.flatMap((s) => [s.heading, s.body])]
+  .join(' ')
+  .replace(/<[^>]+>/g, ' ');
+const wordCount = articleText.split(/\s+/).filter(Boolean).length;
 
 const blogPostingSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   'headline': article.title,
   'description': article.metaDesc,
-  'author': {
-    '@type': 'Person',
-    'name': article.author
-  },
+  'author': authorSchema(),
   'publisher': {
     '@type': 'Organization',
     'name': 'JSON2X',
     'url': 'https://json2x.com'
   },
   'datePublished': article.date,
-  'dateModified': article.date,
+  'dateModified': article.updated ?? article.date,
   'mainEntityOfPage': `https://json2x.com/blog/${article.slug}`,
   'wordCount': wordCount,
   'articleSection': article.category,
@@ -47,22 +46,11 @@ const relatedArticles = BLOG_ARTICLES
   .filter((b) => b.slug !== article.slug)
   .slice(0, 5);
 
-// Google renders roughly 60 characters of a title. Slicing at a fixed offset chops
-// words mid-syllable ("…in the Browser Wit | JSON2X"), which reads as broken in the
-// SERP, so trim back to the last word boundary instead and only keep the brand
-// suffix when the headline still fits beside it.
-const TITLE_BUDGET = 60;
-
-function fitTitle(headline: string): string {
-  const full = `${headline} | JSON2X`;
-  if (full.length <= TITLE_BUDGET) return full;
-  if (headline.length <= TITLE_BUDGET) return headline;
-  const cut = headline.slice(0, TITLE_BUDGET);
-  const lastSpace = cut.lastIndexOf(' ');
-  return (lastSpace > 30 ? cut.slice(0, lastSpace) : cut).replace(/[\s,:;—-]+$/, '');
-}
-
-const pageTitle = fitTitle(article.title);
+// Single source of truth: the <title> is the article's authored `metaTitle`,
+// rendered verbatim. The layout no longer appends a brand suffix or clips the
+// headline mid-phrase ("…Spreadsheets for"); scripts/check-meta.mjs fails the
+// build if an authored title is missing, too long, duplicated or double-branded.
+const pageTitle = article.metaTitle || article.title;
 ---
 
 <BaseLayout
@@ -72,7 +60,7 @@ const pageTitle = fitTitle(article.title);
   currentId="blog"
   ogType="article"
   publishedTime={article.date}
-  author={article.author}
+  author={CONTENT_AUTHOR.name}
   schema={blogPostingSchema}
 >
   {/* AEO: FAQPage JSON-LD for rich results and AI Q&A extraction */}

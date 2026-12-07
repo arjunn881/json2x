@@ -67,9 +67,6 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-User-agent: Gemini-Crawler
-Allow: /
-
 User-agent: Meta-ExternalAgent
 Allow: /
 
@@ -109,11 +106,9 @@ Disallow: /*?preview=*
 Disallow: /*?draft=*
 
 # ----------------------------------------------------------------
-# SITEMAPS — All valid, live XML sitemaps on json2x.com
+# SITEMAP — one index; it lists sitemap-0.xml and sitemap-images.xml
 # ----------------------------------------------------------------
-Sitemap: https://json2x.com/sitemap.xml
 Sitemap: https://json2x.com/sitemap-index.xml
-Sitemap: https://json2x.com/sitemap-images.xml
 
 # ----------------------------------------------------------------
 # GEO — AI Crawler Context Files (llms.txt standard)

@@ -2,7 +2,7 @@
  * JSON2X — Shared Layout / UI Module
  * =========================================
  * Renders the site header (with active-link detection),
- * the mobile nav drawer, the footer, ad slots, and the
+ * the mobile nav drawer, the footer, and the
  * related-tools grid on every page.
  *
  * Usage: include this script in every tool page AFTER
@@ -11,7 +11,6 @@
  *   <div id="site-header-placeholder"></div>
  *   ...page content...
  *   <div id="related-tools-placeholder" data-current="formatter"></div>
- *   <div id="ad-slot-rectangle-placeholder"></div>
  *   <div id="site-footer-placeholder"></div>
  */
 
@@ -678,20 +677,6 @@
       });
       el.innerHTML = html;
     });
-  }
-
-  /* ── Render: Ad Slot ──────────────────────────────────────*/
-  /**
-   * Build an ad slot placeholder element.
-   * In production, replace the inner content with your AdSense
-   * <ins class="adsbygoogle"> tag.
-   *
-   * @param {'leaderboard'|'rectangle'} type
-   * @param {string} slotId  - AdSense data-ad-slot value
-   * @returns {string} HTML
-   */
-  function renderAdSlot(type, slotId) {
-    return '';
   }
 
   /* ── Render: Breadcrumbs Component ───────────────────────*/
@@ -1567,20 +1552,10 @@
       injectToolSchemas(currentTool);
     }
 
-    // Mid-content leaderboard ad (injected inside main by tools that want it)
-    document.querySelectorAll('[data-ad-slot-leaderboard]').forEach(el => {
-      el.innerHTML = renderAdSlot('leaderboard', el.dataset.adSlotLeaderboard || 'LEADERBOARD_SLOT_ID');
-    });
-
     // Related tools + 15-section Tool Deep Dive
     const relatedEl = document.getElementById('related-tools-placeholder');
     if (relatedEl) {
       relatedEl.outerHTML = renderToolDeepDiveSections(currentId) + renderRelatedTools(currentId);
-    }
-
-    const rectEl = document.getElementById('ad-slot-rectangle-placeholder');
-    if (rectEl) {
-      rectEl.outerHTML = renderAdSlot('rectangle', 'RECTANGLE_SLOT_ID');
     }
 
     // Footer

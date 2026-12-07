@@ -1,0 +1,229 @@
+---
+import type { ToolFAQ } from '../data/tools';
+import type { ToolEntity } from '../data/tool-content';
+import { defaultLang, LANGUAGE_META, type Lang } from '../i18n/ui';
+import { getCanonicalUrl, useTranslatedPath, useTranslations } from '../i18n/utils';
+
+export interface Props {
+  toolName: string;
+  alternateName?: string;
+  description: string;
+  canonicalUrl: string;
+  categoryName?: string;
+  dateModified?: string;
+  lang?: Lang;
+  entities?: ToolEntity[];
+  featureList?: string[];
+  faqs: ToolFAQ[];
+  faqTitle?: string;
+  mode?: 'head' | 'faq' | 'both';
+  /** Absolute URL of the tool's screenshot, also used as og:image. */
+  screenshot?: string;
+}
+
+const {
+  screenshot,
+  toolName,
+  alternateName,
+  description,
+  canonicalUrl,
+  categoryName = 'Developer Tool',
+  dateModified = '2026-12-07',
+  lang = defaultLang,
+  entities = [],
+  featureList = [
+    '100% Client-Side Processing',
+    'Real-Time Memory & Structural Evaluation',
+    'Zero Server Data Transmission',
+    'RFC 8259 Compliance Verification'
+  ],
+  faqs = [],
+  faqTitle = 'Frequently Asked Questions',
+  mode = 'both'
+} = Astro.props;
+
+const t = useTranslations(lang);
+const translatePath = useTranslatedPath(lang);
+const langMeta = LANGUAGE_META[lang] || LANGUAGE_META[defaultLang];
+const siteUrl = 'https://json2x.com';
+
+const homeUrl = getCanonicalUrl(translatePath('/'), siteUrl);
+const toolsUrl = getCanonicalUrl(translatePath('/tools'), siteUrl);
+const toolsLabel = lang === 'en' ? 'Tools' : t('breadcrumb.tools');
+
+const softwareAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  'name': toolName,
+  'alternateName': alternateName || toolName,
+  'applicationCategory': 'DeveloperApplication',
+  'applicationSubCategory': categoryName,
+  'operatingSystem': 'Any (Web Browser)',
+  'browserRequirements': 'Requires JavaScript. 100% client-side.',
+  'offers': {
+    '@type': 'Offer',
+    'price': '0',
+    'priceCurrency': 'USD'
+  },
+  'description': description,
+  'url': canonicalUrl,
+  'inLanguage': langMeta.bcp47,
+  'dateModified': dateModified,
+  'isAccessibleForFree': true,
+  ...(screenshot ? { 'screenshot': screenshot, 'image': screenshot } : {}),
+  'softwareVersion': '3.0.0',
+  'isPartOf': {
+    '@type': 'WebSite',
+    'name': 'JSON2X',
+    'url': lang === defaultLang ? siteUrl : `${siteUrl}/${lang}`
+  },
+  'publisher': {
+    '@type': 'Organization',
+    'name': 'JSON2X',
+    'url': siteUrl
+  },
+  ...(entities.length > 0 && {
+    'about': entities.map((e) => ({
+      '@type': 'Thing',
+      'name': e.name,
+      'sameAs': e.sameAs
+    }))
+  }),
+  'featureList': featureList
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  'itemListElement': [
+    {
+      '@type': 'ListItem',
+      'position': 1,
+      'name': 'json2x',
+      'item': homeUrl
+    },
+    {
+      '@type': 'ListItem',
+      'position': 2,
+      'name': toolsLabel,
+      'item': toolsUrl
+    },
+    {
+      '@type': 'ListItem',
+      'position': 3,
+      'name': toolName,
+      'item': canonicalUrl
+    }
+  ]
+};
+
+const faqSchema = faqs.length > 0
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      'mainEntity': faqs.map((f) => ({
+        '@type': 'Question',
+        'name': f.q,
+        'acceptedAnswer': {
+          '@type': 'Answer',
+          'text': f.a
+        }
+      }))
+    }
+  : null;
+
+const emitHead = mode === 'head' || mode === 'both';
+const emitFaqDom = mode === 'faq' || mode === 'both';
+---
+
+{emitHead && (
+  <Fragment>
+    <script type="application/ld+json" set:html={JSON.stringify(softwareAppSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    {faqSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    )}
+  </Fragment>
+)}
+
+{emitFaqDom && faqs.length > 0 && (
+  <section class="tool-section mt-10 mb-8" aria-labelledby="tool-faq-heading">
+    <h2 id="tool-faq-heading" class="tool-section__title">{faqTitle}</h2>
+    <div class="faq-accordion-list">
+      {faqs.map((faq, idx) => (
+        <details class="faq-accordion" open={idx < 2 ? true : undefined}>
+          <summary class="faq-accordion__summary">
+            <span class="faq-accordion__q">{faq.q}</span>
+            <svg class="faq-accordion__chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </summary>
+          <div class="faq-accordion__body">
+            <p>{faq.a}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+)}
+
+<style>
+  .faq-accordion-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .faq-accordion {
+    background: var(--bg-surface);
+    border: 1px solid var(--bg-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: border-color var(--transition-fast);
+  }
+  .faq-accordion[open] {
+    border-color: hsla(var(--accent-hue, 224), 86%, 60%, 0.45);
+  }
+  .faq-accordion__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    font-weight: var(--font-semibold);
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    line-height: 1.5;
+  }
+  .faq-accordion__summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-accordion__summary:hover {
+    background: var(--bg-raised);
+  }
+  .faq-accordion__q {
+    flex: 1;
+  }
+  .faq-accordion__chevron {
+    flex-shrink: 0;
+    color: var(--text-muted);
+    transition: transform var(--transition-fast);
+  }
+  .faq-accordion[open] .faq-accordion__chevron {
+    transform: rotate(180deg);
+    color: var(--accent);
+  }
+  .faq-accordion__body {
+    padding: 0 var(--space-5) var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    border-top: 1px solid var(--bg-border);
+    padding-top: var(--space-3);
+  }
+  .faq-accordion__body p {
+    margin: 0;
+  }
+</style>

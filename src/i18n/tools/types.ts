@@ -55,3 +55,13 @@ export interface LocalizedToolsBundle {
   defaultEdgeCases: EdgeCaseAnalysis[];
 }
 
+
+/** Native long-form blocks for a localized tool page (replaces the English deep-dive). */
+export interface LocalizedToolDeepContent {
+  /** Plain text: rendered escaped, so no HTML. */
+  architectureSummary: string;
+  /** Plain-text list items. */
+  useCases: string[];
+  /** h2 is plain text; html is trusted, hand-written markup with locale-prefixed links. */
+  sections: { h2: string; html: string }[];
+}

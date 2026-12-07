@@ -10,7 +10,9 @@
     "preview": "astro preview",
     "check": "astro check",
     "deploy": "npm run build && npx wrangler pages deploy dist --commit-dirty=true",
-    "deploy:pages": "npx wrangler pages deploy dist --commit-dirty=true"
+    "deploy:pages": "npx wrangler pages deploy dist --commit-dirty=true",
+    "check:meta": "node scripts/check-meta.mjs",
+    "postbuild": "node scripts/check-meta.mjs"
   },
   "keywords": [
     "json",

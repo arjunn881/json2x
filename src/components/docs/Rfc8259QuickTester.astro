@@ -1,0 +1,134 @@
+---
+const PRESETS = [
+  {
+    label: 'Valid RFC 8259',
+    json: '{\n  "standard": "RFC 8259",\n  "valid": true,\n  "escapes": "Line1\\nLine2\\t\\"quoted\\"",\n  "items": [1, 2, 3]\n}'
+  },
+  {
+    label: 'Trailing Comma (Invalid)',
+    json: '{\n  "service": "billing",\n  "retries": 3,\n}'
+  },
+  {
+    label: 'Unescaped Newline (Invalid)',
+    json: '{\n  "message": "line 1\nline 2"\n}'
+  }
+];
+---
+
+<section
+  id="rfc-mini-validator"
+  class="mb-8 p-5 rounded-xl border border-indigo-900/50 bg-zinc-950 font-sans shadow-lg"
+  aria-labelledby="rfc-tester-heading"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+    <div>
+      <span class="text-[11px] font-mono uppercase tracking-wider text-indigo-400 font-semibold block">
+        Interactive Compliance Check
+      </span>
+      <h2 id="rfc-tester-heading" class="text-base font-bold text-zinc-100 m-0">
+        Test JSON Against RFC 8259
+      </h2>
+    </div>
+    <a
+      id="rfc-open-full-validator"
+      href="/tools/json-validator"
+      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-indigo-600 hover:bg-indigo-500 text-white font-mono text-xs font-semibold no-underline transition-colors"
+    >
+      Open Full Live Validator &rarr;
+    </a>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-2 mb-2.5">
+    <span class="text-[11px] font-mono text-zinc-400">Try payload:</span>
+    {PRESETS.map((p) => (
+      <button
+        type="button"
+        class="rfc-mini-preset px-2.5 py-1 rounded border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-[11px] font-mono text-zinc-200 cursor-pointer"
+        data-json={p.json}
+      >
+        {p.label}
+      </button>
+    ))}
+  </div>
+
+  <textarea
+    id="rfc-mini-input"
+    class="w-full p-3 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100 font-mono text-xs leading-relaxed"
+    rows="5"
+    spellcheck="false"
+    aria-label="Test JSON snippet against RFC 8259"
+  >{PRESETS[0].json}</textarea>
+
+  <div class="flex flex-wrap items-center justify-between gap-2 mt-2.5">
+    <div id="rfc-mini-status" class="text-xs font-mono text-emerald-400" role="status" aria-live="polite">
+      Valid RFC 8259 JSON
+    </div>
+    <button
+      type="button"
+      id="rfc-mini-check-btn"
+      class="px-3 py-1 rounded border border-zinc-700 bg-zinc-900 hover:bg-zinc-800 text-xs font-mono text-zinc-200 cursor-pointer"
+    >
+      Check Compliance
+    </button>
+  </div>
+</section>
+
+<script is:inline>
+  (function initRfcMiniTester() {
+    var box = document.getElementById('rfc-mini-validator');
+    if (!box) return;
+    var input = document.getElementById('rfc-mini-input');
+    var status = document.getElementById('rfc-mini-status');
+    var checkBtn = document.getElementById('rfc-mini-check-btn');
+    var fullLink = document.getElementById('rfc-open-full-validator');
+
+    function runCheck() {
+      var val = input.value;
+      if (!val.trim()) {
+        status.textContent = 'Paste JSON above to verify RFC 8259 compliance.';
+        status.className = 'text-xs font-mono text-zinc-400';
+        return;
+      }
+      try {
+        JSON.parse(val);
+        status.textContent = '✓ Valid RFC 8259 JSON (strict ECMA-404 syntax compliant)';
+        status.className = 'text-xs font-mono text-emerald-400';
+      } catch (err) {
+        status.textContent = '✕ Invalid RFC 8259 JSON: ' + err.message;
+        status.className = 'text-xs font-mono text-rose-400';
+      }
+    }
+
+    input.addEventListener('input', runCheck);
+    checkBtn.addEventListener('click', runCheck);
+
+    box.querySelectorAll('.rfc-mini-preset').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        input.value = btn.getAttribute('data-json') || '';
+        runCheck();
+      });
+    });
+
+    if (fullLink) {
+      fullLink.addEventListener('click', function () {
+        try {
+          if (input.value.trim()) {
+            sessionStorage.setItem('json2x_pipeline_payload', input.value);
+          }
+        } catch (e) {}
+      });
+    }
+
+    // Wire "Test in Validator" links inside spec subsections
+    document.querySelectorAll('a[data-rfc-payload]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        var payload = link.getAttribute('data-rfc-payload') || '';
+        if (payload) {
+          try { sessionStorage.setItem('json2x_pipeline_payload', payload); } catch (e) {}
+        }
+      });
+    });
+
+    runCheck();
+  })();
+</script>

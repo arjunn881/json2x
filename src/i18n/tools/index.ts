@@ -3,7 +3,12 @@ import { CATEGORIES, TOOLS, getRelatedTools } from '../../data/tools';
 import { TOOL_CONTENT, type ToolHowToStep } from '../../data/tool-content';
 import { getToolRegistry, type EdgeCaseAnalysis, type ToolRegistryEntry } from '../../data/toolsRegistry';
 import type { Lang } from '../ui';
-import type { CategoryId, LocalizedToolsBundle, ToolId } from './types';
+import type { CategoryId, LocalizedToolDeepContent, LocalizedToolsBundle, ToolId } from './types';
+import { jaToolContent } from './ja-content';
+import { koToolContent } from './ko-content';
+import { deToolContent } from './de-content';
+import { esToolContent } from './es-content';
+import { ptToolContent } from './pt-content';
 import { esTools } from './es';
 import { jaTools } from './ja';
 import { frTools } from './fr';
@@ -21,6 +26,20 @@ const BUNDLES: Partial<Record<Exclude<Lang, 'en'>, LocalizedToolsBundle>> = {
   ko: koTools,
   it: itTools,
 };
+
+const DEEP_CONTENT: Partial<Record<Exclude<Lang, 'en'>, Partial<Record<ToolId, LocalizedToolDeepContent>>>> = {
+  ja: jaToolContent,
+  ko: koToolContent,
+  de: deToolContent,
+  es: esToolContent,
+  pt: ptToolContent,
+};
+
+/** Native long-form content for a localized tool page, or undefined when none is written yet. */
+export function getLocalizedDeepContent(toolId: string, lang: Lang): LocalizedToolDeepContent | undefined {
+  if (lang === 'en') return undefined;
+  return DEEP_CONTENT[lang]?.[toolId as ToolId];
+}
 
 export function getToolsBundle(lang: Lang): LocalizedToolsBundle | undefined {
   if (lang === 'en') return undefined;
@@ -104,8 +123,10 @@ export function getLocalizedToolRegistry(toolId: string, lang: Lang): ToolRegist
   const edgeCases: EdgeCaseAnalysis[] =
     tr?.edgeCases && tr.edgeCases.length > 0 ? tr.edgeCases : bundle.defaultEdgeCases;
 
+  const deep = getLocalizedDeepContent(toolId, lang);
   return {
     ...base,
+    ...(deep ? { architectureSummary: deep.architectureSummary } : {}),
     edgeCaseAnalysis: edgeCases,
   };
 }

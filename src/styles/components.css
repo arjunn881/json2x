@@ -1547,63 +1547,6 @@
   }
 }
 
-.ad-slot, #ad-slot-rectangle-placeholder, [data-ad-slot-leaderboard] {
-  display: none !important;
-}
-
-/* ============================================================
-   Ad Slot Component
-   ============================================================ */
-.ad-slot {
-  width:          100%;
-  background:     var(--bg-ad-slot);
-  border:         1px dashed var(--bg-border);
-  border-radius:  var(--radius-lg);
-  display:        flex;
-  flex-direction: column;
-  align-items:    center;
-  justify-content: center;
-  gap:            var(--space-2);
-  color:          var(--text-muted);
-  font-size:      var(--text-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  overflow:       hidden;
-  position:       relative;
-}
-
-/* Mid-content leaderboard (728×90) */
-.ad-slot--leaderboard {
-  min-height: 100px;
-  padding:    var(--space-4);
-}
-
-/* Below-tool rectangle (336×280) */
-.ad-slot--rectangle {
-  min-height:     300px;
-  max-width:      360px;
-  padding:        var(--space-4);
-}
-
-/* Responsive: collapse to banner on mobile */
-@media (max-width: 767px) {
-  .ad-slot--rectangle {
-    max-width:  100%;
-    min-height: 100px;
-  }
-}
-
-/* Label badge in corner */
-.ad-slot::before {
-  content:    'Ad';
-  position:   absolute;
-  top:        var(--space-2);
-  right:      var(--space-2);
-  font-size:  var(--text-xs);
-  color:      var(--text-muted);
-  opacity:    0.6;
-}
-
 /* ============================================================
    Related Tools Grid Component
    ============================================================ */

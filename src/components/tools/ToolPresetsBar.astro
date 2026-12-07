@@ -1,0 +1,121 @@
+---
+import { TOOL_PRESETS } from '../../data/tool-presets';
+import { defaultLang, type Lang } from '../../i18n/ui';
+
+export interface Props {
+  toolId: string;
+  lang?: Lang;
+}
+
+const { toolId, lang = defaultLang } = Astro.props;
+const presets = TOOL_PRESETS[toolId] || [];
+
+const PRESET_LABEL_BY_LANG: Record<Lang, string> = {
+  en: 'Load Sample Edge Case:',
+  es: 'Cargar caso límite:',
+  ja: 'エッジケース読込:',
+  fr: 'Charger un exemple :',
+  de: 'Beispiel laden:',
+  pt: 'Carregar exemplo:',
+  ko: '엣지 케이스 불러오기:',
+  it: 'Carica esempio:'
+};
+const barLabel = PRESET_LABEL_BY_LANG[lang] || PRESET_LABEL_BY_LANG[defaultLang];
+---
+
+{presets.length > 0 && (
+  <div class="edge-presets-bar mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-zinc-800/90 bg-zinc-950/70 px-3 py-2 font-mono text-xs" role="group" aria-label={barLabel}>
+    <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mr-1">
+      {barLabel}
+    </span>
+    {presets.map((preset, idx) => (
+      <button
+        type="button"
+        class="edge-preset-btn px-2.5 py-1 rounded-md border border-zinc-700/80 bg-zinc-900 hover:bg-zinc-800 hover:border-indigo-500/60 text-zinc-200 transition-colors cursor-pointer text-[11px]"
+        data-preset-index={idx}
+        data-payload={preset.payload}
+        data-payload-b={preset.payloadB || ''}
+        title={preset.title || preset.label}
+      >
+        {preset.label}
+      </button>
+    ))}
+  </div>
+)}
+
+<script is:inline>
+  (function initEdgeCasePresets() {
+    var container = document.querySelector('.tool-workspace-container');
+    if (!container) return;
+
+    function triggerWorkspaceCompute(inputEl, inputElB) {
+      if (inputEl) {
+        inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+        inputEl.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      if (inputElB) {
+        inputElB.dispatchEvent(new Event('input', { bubbles: true }));
+        inputElB.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      var actionBtn = container.querySelector('#validate-btn, #format-btn, #minify-btn, #convert-btn, #generate-btn, #diff-btn, #jc-generate-btn');
+      if (actionBtn) {
+        setTimeout(function () { actionBtn.click(); }, 10);
+      }
+    }
+
+    function applyPayloadToWorkspace(payloadA, payloadB) {
+      if (!payloadA) return;
+      var inputA = container.querySelector('#json-a');
+      var inputB = container.querySelector('#json-b');
+      if (inputA && inputB) {
+        inputA.value = payloadA;
+        if (payloadB) inputB.value = payloadB;
+        triggerWorkspaceCompute(inputA, inputB);
+        return;
+      }
+
+      var primaryInput = container.querySelector('#json-input, #converter-input, #csv-input, #jc-input');
+      if (primaryInput) {
+        primaryInput.value = payloadA;
+        triggerWorkspaceCompute(primaryInput, null);
+      }
+    }
+
+    container.querySelectorAll('.edge-preset-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var payloadA = btn.getAttribute('data-payload') || '';
+        var payloadB = btn.getAttribute('data-payload-b') || '';
+        applyPayloadToWorkspace(payloadA, payloadB);
+      });
+    });
+
+    // Hydrate payload transferred via Next-Step Pipeline or RFC 8259 Doc Tester
+    function hydrateTransferredPayload() {
+      var transferred = '';
+      try {
+        transferred = sessionStorage.getItem('json2x_pipeline_payload') || '';
+        if (transferred) {
+          sessionStorage.removeItem('json2x_pipeline_payload');
+        }
+      } catch (e) {}
+
+      if (!transferred && window.location.hash && window.location.hash.indexOf('#payload=') === 0) {
+        try {
+          transferred = decodeURIComponent(window.location.hash.slice('#payload='.length));
+        } catch (e) {}
+      }
+
+      if (transferred && transferred.trim()) {
+        setTimeout(function () {
+          applyPayloadToWorkspace(transferred, '');
+        }, 60);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', hydrateTransferredPayload);
+    } else {
+      hydrateTransferredPayload();
+    }
+  })();
+</script>

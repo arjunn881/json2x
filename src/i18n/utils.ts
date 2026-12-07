@@ -9,6 +9,7 @@ import {
   type Lang,
   type UiKey,
 } from './ui';
+import { isNoindexLocale } from './indexing.mjs';
 
 export function isValidLang(value: string | undefined): value is Lang {
   return Boolean(value && value in ui);
@@ -131,7 +132,8 @@ export function getHreflangAlternates(
     return [];
   }
 
-  const alternates: HreflangAlternate[] = LOCALES.map((loc) => {
+  // hreflang may only point at indexable URLs, so noindexed locales are left out.
+  const alternates: HreflangAlternate[] = LOCALES.filter((loc) => !isNoindexLocale(loc)).map((loc) => {
     const meta = LANGUAGE_META[loc];
     let href: string;
     if (loc === defaultLang && !showDefaultLang) {

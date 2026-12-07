@@ -18,7 +18,7 @@ const localizedTools = getLocalizedTools(lang);
 
 const canonical = isEn ? '/about' : `/${lang}/about`;
 const pageTitle = isEn
-  ? 'About JSON2X — Free Browser-Only JSON &amp; CSV Tools'
+  ? 'About JSON2X — Free Browser-Only JSON & CSV Tools'
   : aboutBundle!.title;
 const pageDesc = isEn
   ? 'JSON2X is a free collection of browser-only JSON and CSV developer tools. Built with Web Workers for zero-latency, 100% private data processing.'
@@ -218,7 +218,7 @@ const keywords = isEn ? enAboutKeywords : aboutBundle!.keywords;
         <p class="about-hero__eyebrow">About this site</p>
         <h1 class="about-hero__title">Built for developers who just need the tool to work</h1>
         <p class="about-hero__lead">
-          JSON2X is a free, open-source collection of browser-only JSON and CSV utilities. No account, no upload, no tracking. Every operation runs entirely inside your browser using JavaScript.
+          JSON2X is a free, open-source collection of browser-only JSON and CSV utilities. No account and no upload: every operation runs entirely inside your browser using JavaScript.
         </p>
       </header>
 
@@ -230,7 +230,7 @@ const keywords = isEn ? enAboutKeywords : aboutBundle!.keywords;
             Every developer eventually pastes minified JSON into a formatter, validates a config file before a deploy, or needs to export API data to a spreadsheet. The problem is that most tools that do this either require sign-in, upload your data to a server, show intrusive advertising over their core UI, or are so bloated with features they take 5 seconds to load.
           </p>
           <p>
-            JSON2X is the opposite. Every tool is a static HTML page with a handful of vanilla JavaScript files. There is no backend. There is no database. There are no third-party analytics scripts phoning home. When you paste a JSON payload containing API keys, tokens, or private user data, it never leaves your machine — that's a structural guarantee, not a policy promise.
+            JSON2X is the opposite. Every tool is a static HTML page with a handful of vanilla JavaScript files. There is no backend and no database. The site uses Google Analytics 4 to count anonymous page views, and that is the only third-party script; it never receives what you paste into a tool. When you paste a JSON payload containing API keys, tokens, or private user data, it never leaves your machine — that's a structural guarantee, not a policy promise.
           </p>
           <p>
             We care about performance. The entire toolkit loads from a CDN edge node in under 1 second on a standard connection. Pages are designed to be immediately usable: no loading spinners, no skeleton screens, no splash pages.
@@ -260,14 +260,14 @@ const keywords = isEn ? enAboutKeywords : aboutBundle!.keywords;
             <div class="principle__num">3</div>
             <div class="principle__content">
               <h3>Lean and fast</h3>
-              <p>No frameworks, no bundlers, no runtime dependencies for the core tools. Each page is a self-contained HTML file that loads in under a second. Heavy operations (files over 200 KB) run in a Web Worker to keep the page responsive.</p>
+              <p>Pages are pre-rendered to static HTML at build time with Astro, and the core tools have no runtime framework dependencies, so each page loads fast from a CDN edge. Heavy operations (files over 200 KB) run in a Web Worker to keep the page responsive.</p>
             </div>
           </div>
           <div class="principle">
             <div class="principle__num">4</div>
             <div class="principle__content">
-              <h3>Works offline after first load</h3>
-              <p>Once the CSS and JS assets are cached by your browser, the tools work without an internet connection. There is no server-side rendering step to fail.</p>
+              <h3>Keeps working if your connection drops</h3>
+              <p>Once a tool page has loaded, formatting, validating and converting need no network at all, because nothing is sent to a server. There is no server-side step to fail.</p>
             </div>
           </div>
         </div>
@@ -275,7 +275,7 @@ const keywords = isEn ? enAboutKeywords : aboutBundle!.keywords;
 
       <!-- ── All Tools ───────────────────────────────────────── -->
       <section style="margin-bottom:var(--space-12)">
-        <h2 style="font-size:var(--text-2xl);font-weight:var(--font-bold);margin-bottom:var(--space-6)">All Developer Tools (17)</h2>
+        <h2 style="font-size:var(--text-2xl);font-weight:var(--font-bold);margin-bottom:var(--space-6)">All Developer Tools (21)</h2>
         <div class="tool-list">
           <a class="tool-list-item" href="/tools/json-formatter">
             <span class="tool-list-item__icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="2" y="4" width="16" height="2" rx="1" fill="currentColor"/><rect x="2" y="9" width="11" height="2" rx="1" fill="currentColor"/><rect x="2" y="14" width="13" height="2" rx="1" fill="currentColor"/></svg></span>
@@ -345,7 +345,30 @@ const keywords = isEn ? enAboutKeywords : aboutBundle!.keywords;
             <span class="tool-list-item__icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="4" cy="5" r="1.5" fill="currentColor"/><circle cx="4" cy="10" r="1.5" fill="currentColor"/><circle cx="4" cy="15" r="1.5" fill="currentColor"/><path d="M7 5h9M7 10h6M7 15h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
             <div><div class="tool-list-item__name">JSON Tree Viewer</div><div class="tool-list-item__desc">Collapsible, searchable tree diagram</div></div>
           </a>
+          <a class="tool-list-item" href="/tools/json-to-zod">
+            <span class="tool-list-item__icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 4L2 10l3 6M15 4l3 6-3 6M11 3L9 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><div class="tool-list-item__name">JSON to Zod</div><div class="tool-list-item__desc">Zod runtime validation schemas</div></div>
+          </a>
+          <a class="tool-list-item" href="/tools/json-to-prisma">
+            <span class="tool-list-item__icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 4L2 10l3 6M15 4l3 6-3 6M11 3L9 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><div class="tool-list-item__name">JSON to Prisma</div><div class="tool-list-item__desc">Prisma ORM schema models</div></div>
+          </a>
+          <a class="tool-list-item" href="/tools/json-to-drizzle">
+            <span class="tool-list-item__icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 4L2 10l3 6M15 4l3 6-3 6M11 3L9 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><div class="tool-list-item__name">JSON to Drizzle</div><div class="tool-list-item__desc">Drizzle ORM table definitions</div></div>
+          </a>
+          <a class="tool-list-item" href="/tools/json-to-graphql">
+            <span class="tool-list-item__icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 4L2 10l3 6M15 4l3 6-3 6M11 3L9 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div><div class="tool-list-item__name">JSON to GraphQL</div><div class="tool-list-item__desc">GraphQL SDL type definitions</div></div>
+          </a>
         </div>
+      </section>
+
+      <!-- ── Maintainer (article author, see src/data/author.ts) ── -->
+      <section class="contact-strip" id="maintainer" aria-labelledby="maintainer-title">
+        <h2 id="maintainer-title">Who maintains JSON2X</h2>
+        <p>JSON2X is built and maintained by Arjuna Nayak, who writes the tools, the documentation and the articles on this site.</p>
+        <a href="https://github.com/arjunannayak18" class="btn btn--primary" rel="me noopener">Arjuna Nayak on GitHub</a>
       </section>
 
       <!-- ── Contact ─────────────────────────────────────────── -->

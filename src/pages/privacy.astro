@@ -1,4 +1,4 @@
-﻿---
+---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
 
@@ -146,7 +146,7 @@ const pageDesc = "Privacy Policy for JSON2X. Learn how we guarantee 100% client-
         <header class="policy-hero">
           <p class="policy-hero__eyebrow">Legal</p>
           <h1 class="policy-hero__title">Privacy Policy</h1>
-          <p class="policy-hero__date">Last updated: July 28, 2026</p>
+          <p class="policy-hero__date">Last updated: December 7, 2026</p>
         </header>
 
         <!-- ── TL;DR ────────────────────────────────────────── -->
@@ -155,8 +155,8 @@ const pageDesc = "Privacy Policy for JSON2X. Learn how we guarantee 100% client-
           <div class="policy-tldr__items">
             <div class="policy-tldr__item">JSON2X processes all data entirely inside your browser. No JSON, CSV, or any other content you paste is ever sent to our servers — because we have no servers.</div>
             <div class="policy-tldr__item">We do not collect your name, email, IP address, or any personally identifiable information to use the tools.</div>
-            <div class="policy-tldr__item">We display Google AdSense advertisements on some pages. Google's advertising systems may use cookies to show relevant ads. See the advertising section below.</div>
-            <div class="policy-tldr__item">We use no first-party analytics scripts.</div>
+            <div class="policy-tldr__item">JSON2X is 100% ad-free. We do not display third-party advertisements or load Google AdSense scripts on any page.</div>
+            <div class="policy-tldr__item">We use Google Analytics 4 to count page visits. It sets analytics cookies, but it never receives anything you paste into a tool.</div>
           </div>
         </div>
 
@@ -185,7 +185,7 @@ const pageDesc = "Privacy Policy for JSON2X. Learn how we guarantee 100% client-
             <li>Any query string or URL fragment parameters you construct</li>
           </ul>
           <p>
-            You can independently verify this by opening your browser's Developer Tools (F12), navigating to the Network tab, and confirming that no outbound requests are made when you use any tool. The only network requests made on page load are for the HTML, CSS, and JavaScript assets that constitute the page itself.
+            You can independently verify this by opening your browser's Developer Tools (F12), navigating to the Network tab, and confirming that no outbound requests are made when you use any tool. The network requests made on page load are for the page's own HTML, CSS and JavaScript, web fonts from Google Fonts, and the Google Analytics page-view request described in section 4. None of them contain tool input.
           </p>
         </section>
 
@@ -211,19 +211,20 @@ const pageDesc = "Privacy Policy for JSON2X. Learn how we guarantee 100% client-
         <!-- ── 4. Cookies ────────────────────────────────────── -->
         <section class="policy-section">
           <h2>4. Cookies</h2>
-          <h3>First-party cookies</h3>
+          <h3>Analytics cookies (Google Analytics 4)</h3>
           <p>
-            JSON2X itself does not set any first-party cookies. We do not use cookies for analytics, personalisation, or session management.
-          </p>
-          <h3>Third-party cookies (Google AdSense)</h3>
-          <p>
-            We display advertisements served by <strong>Google AdSense</strong>. Google's advertising infrastructure may set cookies on your device to serve relevant advertisements based on your browsing history. These are third-party cookies set by Google, not by JSON2X.
+            JSON2X uses Google Analytics 4, provided by Google, to understand which pages are visited and how people arrive at them. Google Analytics sets cookies on the json2x.com domain (named <code>_ga</code> and <code>_ga_&lt;ID&gt;</code>) to tell visits apart, and sends Google information such as the pages you view, your approximate location, your device and browser type, and the referring site. It does not receive JSON, CSV or any other content you paste into a tool, because that never leaves your browser.
           </p>
           <p>
-            You can learn more about how Google uses data when you use our site by visiting <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">Google's Privacy & Terms</a>. You can opt out of personalised advertising by visiting <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ad Settings</a> or by using the <a href="https://optout.networkadvertising.org/" target="_blank" rel="noopener">NAI opt-out tool</a>.
+            You can block or delete these cookies in your browser settings, or install Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out browser add-on</a>. The tools work the same with analytics blocked. Google's handling of this data is described in <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites that use its services</a>.
           </p>
+          <h3>Other cookies</h3>
           <p>
-            At present, JSON2X does not use a cookie consent management platform (CMP). If we introduce cookies that require consent under GDPR or similar regulations, we will update this policy and implement appropriate consent mechanisms.
+            JSON2X does not use cookies for personalisation or session management. Your theme preference is stored in your browser's local storage, not in a cookie, and is never sent anywhere.
+          </p>
+          <h3>Third-party advertising cookies</h3>
+          <p>
+            JSON2X does not display Google AdSense or third-party advertisements and does not load advertising tracking cookies.
           </p>
         </section>
 
@@ -231,17 +232,7 @@ const pageDesc = "Privacy Policy for JSON2X. Learn how we guarantee 100% client-
         <section class="policy-section">
           <h2>5. Advertising</h2>
           <p>
-            JSON2X is free to use and is supported by display advertising served through Google AdSense. Ad slots appear in clearly delineated zones on our pages — below the hero section and below the tool output area. We do not place ads that:
-          </p>
-          <ul>
-            <li>Overlay or obscure tool functionality</li>
-            <li>Appear above the primary site navigation</li>
-            <li>Mimic or are adjacent to interactive tool buttons</li>
-            <li>Auto-play audio or video</li>
-            <li>Expand on hover without user interaction</li>
-          </ul>
-          <p>
-            All advertising placements are reviewed for compliance with <a href="https://support.google.com/adsense/answer/1346295" target="_blank" rel="noopener">Google AdSense Program Policies</a> before publication.
+            JSON2X is free to use and 100% ad-free. We do not run Google AdSense, third-party ad networks, ad slots, or ad-targeting trackers anywhere on the site.
           </p>
         </section>
 

@@ -2,14 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
 
-const pageTitle = "404 — Page Not Found | JSON2X";
-const pageDesc = "The requested page could not be found on JSON2X. Explore our 10 free, 100% client-side JSON &amp; CSV developer utilities.";
+const pageTitle = "404 — Page Not Found | JSON2X JSON Developer Tools";
+const pageDesc = "The requested page could not be found on JSON2X. Explore our 21 free, 100% client-side JSON & CSV developer utilities.";
 ---
 
 <BaseLayout
   title={pageTitle}
   description={pageDesc}
   canonical="/404"
+  robots="noindex, follow"
   currentId="404"
 >
   <Breadcrumbs items={[{ label: "404" }]} />

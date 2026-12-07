@@ -556,7 +556,7 @@
         if (type === 'number') return String(val);
         if (type === 'string') {
           if (val === '') return '""';
-          if (val.includes('\n') || /[^\w\s\.-]/.test(val) || val === 'true' || val === 'false' || val === 'null' || !isNaN(Number(val))) {
+          if (val.includes('\n') || /[^\w\s\.-]/.test(val) || /^(true|false|null|yes|no|on|off|y|n|~)$/i.test(val) || /^\s|\s$/.test(val) || !isNaN(Number(val))) {
             return JSON.stringify(val);
           }
           return val;
@@ -718,6 +718,12 @@
           .replace(/'/g, '&apos;');
       }
 
+      // An XML element name may not start with a digit, '-' or '.', and may not be empty.
+      function xmlName(k) {
+        const cleaned = String(k).replace(/[^\w-]/g, '_');
+        return /^[A-Za-z_]/.test(cleaned) ? cleaned : '_' + cleaned;
+      }
+
       function buildXml(val, name, depth = 1) {
         const ind = '  '.repeat(depth);
         const type = JT.getType(val);
@@ -735,8 +741,7 @@
           const keys = Object.keys(val);
           if (keys.length === 0) return `${ind}<${name}/>`;
           const children = keys.map(k => {
-            const cleanKey = k.replace(/[^\w-]/g, '_');
-            return buildXml(val[k], cleanKey, depth + 1);
+            return buildXml(val[k], xmlName(k), depth + 1);
           }).join('\n');
           return `${ind}<${name}>\n${children}\n${ind}</${name}>`;
         }
@@ -744,8 +749,12 @@
         return `${ind}<${name}/>`;
       }
 
-      const cleanRoot = (rootName || 'root').replace(/[^\w-]/g, '_');
-      const inner = buildXml(obj, cleanRoot, 0);
+      const cleanRoot = xmlName(rootName || 'root');
+      let inner = buildXml(obj, cleanRoot, 0);
+      // xsi:nil is only well-formed under XML Namespaces when the xsi prefix is declared.
+      if (inner.includes(' xsi:nil="true"')) {
+        inner = inner.replace(new RegExp(`^<${cleanRoot}(?=[ />])`), `<${cleanRoot} xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"`);
+      }
       const xml = `<?xml version="1.0" encoding="UTF-8"?>\n${inner}`;
       return { xml, error: null };
     } catch (e) {
@@ -834,53 +843,54 @@
         return { toml: '', error: 'TOML root must be a JSON object.' };
       }
 
+      // TOML has no null: a null value is written as a comment so the key is not silently
+      // turned into an empty string. Nested objects become [tables] at any depth, and arrays
+      // made only of objects become [[arrays of tables]]; any other object value is written
+      // as an inline table.
+      const keyStr = k => (/^[A-Za-z0-9_-]+$/.test(k) ? k : JSON.stringify(k));
+      const isTable = v => JT.getType(v) === 'object';
+      const isTableArray = v => Array.isArray(v) && v.length > 0 && v.every(isTable);
+
       function formatVal(val) {
         const type = JT.getType(val);
-        if (type === 'null') return '""';
         if (type === 'boolean') return val ? 'true' : 'false';
         if (type === 'number') return String(val);
         if (type === 'string') return JSON.stringify(val);
-        if (type === 'array') return `[${val.map(formatVal).join(', ')}]`;
-        return JSON.stringify(val);
+        if (type === 'array') return `[${val.filter(v => v !== null).map(formatVal).join(', ')}]`;
+        if (type === 'object') {
+          const parts = Object.keys(val).filter(k => val[k] !== null).map(k => `${keyStr(k)} = ${formatVal(val[k])}`);
+          return parts.length ? `{ ${parts.join(', ')} }` : '{}';
+        }
+        return '""';
       }
 
-      let tomlLines = [];
-      let tableBlocks = [];
+      const tomlLines = [];
 
-      function processObject(o, prefix = '') {
+      function emit(o, path) {
         const keys = Object.keys(o);
+        // Plain key/value pairs first: TOML assigns them to the most recent table header.
         keys.forEach(k => {
           const v = o[k];
-          const type = JT.getType(v);
-          const keyStr = /^[A-Za-z0-9_-]+$/.test(k) ? k : JSON.stringify(k);
-
-          if (type === 'object') {
-            const tableHeader = prefix ? `${prefix}.${keyStr}` : keyStr;
-            tableBlocks.push({ header: tableHeader, obj: v });
-          } else {
-            if (!prefix) {
-              tomlLines.push(`${keyStr} = ${formatVal(v)}`);
-            }
+          if (isTable(v) || isTableArray(v)) return;
+          if (v === null) tomlLines.push(`# ${keyStr(k)} = null (TOML has no null value)`);
+          else tomlLines.push(`${keyStr(k)} = ${formatVal(v)}`);
+        });
+        keys.forEach(k => {
+          const v = o[k];
+          const childPath = path ? `${path}.${keyStr(k)}` : keyStr(k);
+          if (isTable(v)) {
+            tomlLines.push('', `[${childPath}]`);
+            emit(v, childPath);
+          } else if (isTableArray(v)) {
+            v.forEach(item => {
+              tomlLines.push('', `[[${childPath}]]`);
+              emit(item, childPath);
+            });
           }
         });
       }
 
-      processObject(obj, '');
-
-      tableBlocks.forEach(block => {
-        tomlLines.push(`\n[${block.header}]`);
-        const keys = Object.keys(block.obj);
-        keys.forEach(k => {
-          const v = block.obj[k];
-          const type = JT.getType(v);
-          const keyStr = /^[A-Za-z0-9_-]+$/.test(k) ? k : JSON.stringify(k);
-          if (type !== 'object') {
-            tomlLines.push(`${keyStr} = ${formatVal(v)}`);
-          } else {
-            processObject({ [k]: v }, block.header);
-          }
-        });
-      });
+      emit(obj, '');
 
       return { toml: tomlLines.join('\n').trim(), error: null };
     } catch (e) {
@@ -1153,7 +1163,7 @@
       }
 
       parseClass(sample, className);
-      return { code: `from typing import List, Optional, Any\nfrom pydantic import BaseModel\n\n${classes.reverse().join('\n\n')}`, error: null };
+      return { code: `from typing import List, Optional, Any\nfrom pydantic import BaseModel\n\n${classes.join('\n\n')}`, error: null };
     } catch (e) {
       return { code: '', error: e.message || 'Python generation failed' };
     }

@@ -140,9 +140,9 @@ export interface LocalizedPagesBundle {
 
 const esPages: LocalizedPagesBundle = {
   home: {
-    title: 'JSON2X — Herramientas JSON y CSV Online Gratis para Desarrolladores (100% Privado)',
-    description: '21 herramientas JSON y CSV gratis y sin subir datos: formateador, validador RFC 8259, minificador, comparador diff, visor de árbol y conversor a CSV, YAML, XML, SQL, TypeScript y Zod.',
-    keywords: 'herramientas json online gratis, formateador json sin subir datos, validador json rfc 8259 online, convertir json a csv excel gratis, json a typescript zod online, comparar dos json diff, visor arbol json online, suite utilidades json para programadores, limpiar validar json en el navegador privado, json a yaml xml toml sql gratis, herramientas json offline sin registro, depurar errores respuesta api json rapido, abrir archivos json pesados con web worker, generador prisma drizzle graphql desde json, convertir payloads json a modelos backend',
+    title: 'JSON2X — Herramientas JSON y CSV Online Gratis y Privadas',
+    description: '21 herramientas JSON y CSV gratis sin subir datos: formateador, validador RFC 8259, minificador, diff, árbol y conversor CSV, YAML, XML, SQL, TS y Zod.',
+    keywords: 'herramientas json online gratis, formateador json sin subir datos, validador json rfc 8259 online, convertir json a csv excel gratis, json a typescript zod online, comparar dos json diff, visor arbol json online, suite utilidades json para programadores, limpiar validar json en el navegador privado, json a yaml xml toml sql gratis, herramientas json sin registro, depurar errores respuesta api json rapido, abrir archivos json pesados con web worker, generador prisma drizzle graphql desde json, convertir payloads json a modelos backend',
     itemListName: 'JSON2X — Todas las Herramientas JSON y CSV',
     heroSectionAria: 'Presentación de JSON2X',
     heroPromptCmd: 'json2x --rapido --privado',
@@ -154,7 +154,7 @@ const esPages: LocalizedPagesBundle = {
     heroBtnAllTools: '// ver_todas_las_herramientas (21)',
     trustClientSide: '100% en tu Navegador',
     trustZeroLatency: 'Cero Latencia de Servidor',
-    trustNoTracking: 'Sin Registro ni Rastreo',
+    trustNoTracking: 'Sin registro ni subidas',
     terminalTitle: 'motor_json2x.ts — 0 KB en red',
     terminalComment: '// Demostración en vivo de análisis local en cliente',
     terminalStatus: 'local',
@@ -173,8 +173,8 @@ const esPages: LocalizedPagesBundle = {
         desc: 'Validación estricta con línea y columna exactas, detección de comas finales, claves sin comillas y escapes Unicode inválidos.'
       },
       {
-        title: 'Listo para Offline y PWA',
-        desc: 'Almacenado en caché automáticamente en tu navegador. Funciona sin conexión en vuelos, trenes o entornos corporativos aislados.'
+        title: 'Sin red tras la carga',
+        desc: 'Una vez abierta la página, formatear, validar y convertir ocurre por completo en tu navegador. La pestaña abierta sigue funcionando en vuelos, trenes o redes corporativas aisladas.'
       }
     ],
     toolsSectionAria: 'Todas las herramientas JSON',
@@ -240,7 +240,7 @@ const esPages: LocalizedPagesBundle = {
       },
       {
         q: '¿JSON2X guarda o registra el código JSON que pego?',
-        a: 'Nunca. No tenemos servidor backend ni base de datos que reciba tu contenido. Puedes comprobar en la pestaña Red (Network) de DevTools que se realizan 0 peticiones al procesar datos.'
+        a: 'Nunca. No tenemos servidor backend ni base de datos que reciba tu contenido. Puedes comprobar en la pestaña Red (Network) de DevTools que ninguna petición incluye tus datos al procesarlos.'
       }
     ],
     hubAria: 'Documentación Técnica y Guías',
@@ -266,9 +266,9 @@ const esPages: LocalizedPagesBundle = {
     ]
   },
   toolsCatalog: {
-    title: 'Catálogo de 21 Herramientas JSON y CSV Gratis Online — JSON2X',
-    description: 'Directorio completo con 21 utilidades gratuitas para JSON y CSV en el navegador: formateador, validador, minificador, comparador diff, conversores YAML/XML/TOML/SQL y generadores TypeScript, Zod, Prisma y GraphQL.',
-    keywords: 'catalogo herramientas json gratis, herramientas json online desarrolladores, conversor json multiple gratis, generador esquemas typescript zod prisma online, utilidades csv json navegador, todas las herramientas json2x sin registro, directorio formateador validador minificador diff json, convertir json a go rust python graphql gratis, generador datos mock y jsonpath online, suite completa desarrolladores api cliente seguro, utilidades datos locales sin enviar servidores, formatear validar json gratis navegador, abrir json grande vista arbol, herramientas json offline pwa españa latinoamerica',
+    title: 'Catálogo de 21 Herramientas JSON y CSV Online — JSON2X',
+    description: '21 herramientas JSON y CSV gratis en tu navegador: formateador, validador, diff, conversores YAML/XML/TOML/SQL y generadores TypeScript, Zod y Prisma.',
+    keywords: 'catalogo herramientas json gratis, herramientas json online desarrolladores, conversor json multiple gratis, generador esquemas typescript zod prisma online, utilidades csv json navegador, todas las herramientas json2x sin registro, directorio formateador validador minificador diff json, convertir json a go rust python graphql gratis, generador datos mock y jsonpath online, suite completa desarrolladores api cliente seguro, utilidades datos locales sin enviar servidores, formatear validar json gratis navegador, abrir json grande vista arbol, herramientas json en español gratis',
     schemaName: 'Suite de Herramientas de Desarrollo JSON2X',
     badgeTemplate: 'Catálogo ({count} Utilidades)',
     h1: 'Catálogo Completo de Herramientas JSON y CSV',
@@ -278,13 +278,13 @@ const esPages: LocalizedPagesBundle = {
     utilitiesUnit: 'Herramientas'
   },
   faq: {
-    title: 'Preguntas Frecuentes (FAQ) sobre Privacidad y Herramientas JSON | JSON2X',
-    description: 'Respuestas detalladas sobre la seguridad local en el navegador, rendimiento con Web Workers, cumplimiento IETF RFC 8259, límites de tamaño y licencia MIT de JSON2X.',
-    keywords: 'preguntas frecuentes json2x, formateador json seguro privado sin servidor, limite tamano archivo json navegador, errores sintaxis json rfc 8259 como solucionar, privacidad rgpd herramientas json locales, como procesar json 100mb en navegador, csv excel tildes utf-8 bom preguntas frecuentes, ayuda coma final y comillas simples json, uso comercial gratuito herramientas json2x, soporte offline vpn corporativo json, diferencia minificar y formatear json, json2x licencia open source mit, enviar feedback o reportar bug json2x, seguridad cliente cero retencion memoria',
+    title: 'Preguntas Frecuentes (FAQ) y Privacidad JSON | JSON2X',
+    description: 'Respuestas sobre seguridad local en navegador, Web Workers, cumplimiento IETF RFC 8259, límites de archivo y licencia MIT de JSON2X.',
+    keywords: 'preguntas frecuentes json2x, formateador json seguro privado sin servidor, limite tamano archivo json navegador, errores sintaxis json rfc 8259 como solucionar, privacidad rgpd herramientas json locales, como procesar json 100mb en navegador, csv excel tildes utf-8 bom preguntas frecuentes, ayuda coma final y comillas simples json, uso comercial gratuito herramientas json2x, json tools para red corporativa vpn, diferencia minificar y formatear json, json2x licencia open source mit, enviar feedback o reportar bug json2x, seguridad cliente cero retencion memoria',
     badge: 'Confianza y Transparencia',
     h1: 'Preguntas Frecuentes (FAQ)',
     desc: 'Respuestas claras sobre el procesamiento 100 % en el cliente, seguridad de tus claves API, Web Workers y estándares RFC 8259 en JSON2X.',
-    lastUpdated: 'Última actualización: Septiembre 2026',
+    lastUpdated: 'Última actualización: diciembre de 2026',
     verifiedTrust: 'Arquitectura Verificada Sin Servidor',
     searchPlaceholder: 'Buscar pregunta (ej: privacidad, Web Worker, CSV, límites)...',
     searchAria: 'Buscar en preguntas frecuentes',
@@ -388,7 +388,7 @@ const esPages: LocalizedPagesBundle = {
           },
           {
             q: '¿Cómo reporto un error o solicito un nuevo conversor?',
-            a: 'Puedes abrir un issue en nuestro repositorio de GitHub (arjunn881/json2x) o escribirnos directamente a support@json2x.com.',
+            a: 'Puedes abrir un issue en nuestro repositorio de GitHub (arjunn881/json2x) o escribirnos directamente a hello@json2x.com.',
             keywords: 'reportar error contacto soporte github'
           }
         ]
@@ -396,12 +396,12 @@ const esPages: LocalizedPagesBundle = {
     ]
   },
   about: {
-    title: 'Sobre JSON2X — Suite Privada y Gratuita de Herramientas JSON y CSV en tu Navegador',
-    description: 'Conoce la arquitectura 100 % client-side de JSON2X: 21 herramientas de desarrollo JSON y CSV sin backend, sin cookies de rastreo y listas para usar offline.',
-    keywords: 'sobre json2x, herramientas json seguras privacidad navegador, arquitectura sin servidor desarrolladores, suite herramientas json open source, por que usar formateador json sin backend, herramienta json codigo abierto licencia mit, procesar claves api y tokens jwt sin riesgo, rendimiento web worker archivos json grandes, alternativa segura a formateadores con publicidad, filosofia privacidad desarrolladores json2x, utilidades json sin cookies de rastreo, suite gratuita offline pwa desarrolladores, diseño veloz cdn global para programar, compromiso cero almacenamiento datos json',
+    title: 'Sobre JSON2X — Herramientas JSON y CSV Gratis en Navegador',
+    description: 'Arquitectura 100% client-side de JSON2X: 21 herramientas de desarrollo JSON y CSV sin backend, sin registro y sin enviar tus datos a ningún servidor.',
+    keywords: 'sobre json2x, herramientas json seguras privacidad navegador, arquitectura sin servidor desarrolladores, suite herramientas json open source, por que usar formateador json sin backend, herramienta json codigo abierto licencia mit, procesar claves api y tokens jwt sin riesgo, rendimiento web worker archivos json grandes, alternativa segura a formateadores con publicidad, filosofia privacidad desarrolladores json2x, utilidades json sin subir archivos, suite gratuita para desarrolladores, diseño veloz cdn global para programar, compromiso cero almacenamiento datos json',
     eyebrow: 'Sobre este proyecto',
     h1: 'Diseñado para desarrolladores que necesitan herramientas rápidas y privadas',
-    lead: 'JSON2X es una colección gratuita y de código abierto con 21 utilidades JSON y CSV ejecutadas al 100 % en el navegador: sin cuentas, sin envíos al servidor y sin rastreo.',
+    lead: 'JSON2X es una colección gratuita y de código abierto con 21 utilidades JSON y CSV ejecutadas al 100 % en el navegador: sin cuentas, sin envíos al servidor: tus datos nunca salen del navegador.',
     whyTitle: '¿Por qué existe JSON2X?',
     whyParagraphs: [
       'Todo desarrollador necesita formatear respuestas JSON minificadas, depurar errores de sintaxis antes de un despliegue o exportar arrays de una API a Excel o SQL. El problema de muchos sitios web es que envían tus datos a un servidor remoto, exigen registro o llenan la pantalla de ventanas emergentes.',
@@ -410,10 +410,10 @@ const esPages: LocalizedPagesBundle = {
     ],
     principlesTitle: 'Principios de Ingeniería',
     principles: [
-      { title: 'Privacidad por arquitectura', text: 'Cero transmisión de datos. Puedes abrir la pestaña Network en DevTools y verificar que no sale ninguna petición mientras formateas o conviertes archivos.' },
+      { title: 'Privacidad por arquitectura', text: 'Tus datos nunca se transmiten. Abre la pestaña Network en DevTools y comprueba que ninguna petición incluye lo que formateas o conviertes.' },
       { title: 'Cero registros obligatorios', text: 'Sin paywalls, sin límites artificiales de caracteres ni barreras de suscripción para usar las 21 herramientas.' },
       { title: 'Ligero y ultrarrápido', text: 'Sin sobrecarga innecesaria en cliente; archivos pesados (>200 KB) se procesan con Web Workers sin congelar tu navegador.' },
-      { title: 'Disponible incluso sin conexión', text: 'Una vez cargados los recursos en caché, puedes validar, convertir y consultar JSON incluso sin acceso a internet.' }
+      { title: 'Sigue funcionando si se corta la conexión', text: 'Una vez abierta la página, las herramientas no usan APIs externas: si pierdes la conexión, la pestaña abierta sigue validando y convirtiendo JSON.' }
     ],
     allToolsTitle: 'Todas las Herramientas para Desarrolladores (21)',
     contactTitle: '¿Dudas, fallos o sugerencias?',
@@ -437,8 +437,8 @@ const esPages: LocalizedPagesBundle = {
     }
   },
   kbHub: {
-    title: 'Base de Conocimiento JSON: Errores, Tutoriales y Referencias | JSON2X',
-    description: 'Índice técnico con más de 50 guías prácticas sobre errores JSON frecuentes, sintaxis de objetos y arrays, validación estricta, escape Unicode y consultas JSONPath.',
+    title: 'Base de Conocimiento JSON: Errores y Guías | JSON2X',
+    description: 'Más de 50 guías técnicas sobre errores JSON frecuentes, objetos y arrays, validación estricta, escape Unicode y consultas JSONPath.',
     keywords: 'base conocimiento errores json, solucionar unexpected token json, tutoriales json arreglos objetos, guia jsonpath y esquemas json, como arreglar coma final trailing comma json, errores escape unicode y saltos de linea json, ejemplos consulta filtro jsonpath listados, guia validacion json schema draft 07, respuestas rapidas sintaxis json desarrolladores, referencia errores comunes parsing api, guia tipos primitivos null boolean json, evitar comillas simples claves json, depurar json mal formado en segundos, tutorial convertir api json a sql typescript',
     schemaName: 'Base de Conocimiento Técnico JSON2X',
     badge: 'Base de Conocimiento',
@@ -501,8 +501,8 @@ const esPages: LocalizedPagesBundle = {
 
 const jaPages: LocalizedPagesBundle = {
   home: {
-    title: 'JSON2X — 無料オンライン JSON 整形・検証・変換開発者ツール（完全ローカル処理）',
-    description: '【登録不要・完全無料】全21種類のブラウザ完結型JSON/CSVツール。JSON整形、RFC 8259検証、圧縮、Diff比較、CSV(Excel文字化け対策BOM対応)・YAML・XML・TOML・SQL・TypeScript・Zod変換に対応。サーバー送信ゼロ。',
+    title: 'JSON2X — JSON整形・検証・変換ツール（完全ローカル処理）',
+    description: '登録不要・完全無料のブラウザ完結型JSON/CSVツール21種。整形、RFC 8259検証、Diff比較、CSV・YAML・SQL・TypeScript・Zod変換に対応。サーバー送信ゼロ。',
     keywords: 'json 整形 オンライン 無料, json バリデーション チェック, json csv 変換 エクセル 文字化け防止, json typescript 自動生成, json 差分比較 diff, ブラウザ完結 json ツール 安全, json yaml xml sql 変換 登録不要, 大容量 json ファイル 解析 web worker, prisma drizzle graphql スキーマ json 生成, go rust python 構造体 json 自動変換, オフライン対応 json 開発者ツール, api レスポンス デバッグ 時短 ユーティリティ, サーバー送信なし 機密 json 処理, 無料 jsonpath クエリ テスト',
     itemListName: 'JSON2X — 全JSON・CSV開発者ツール一覧',
     heroSectionAria: 'JSON2X 概要',
@@ -515,7 +515,7 @@ const jaPages: LocalizedPagesBundle = {
     heroBtnAllTools: '// 全21ツールを見る (21)',
     trustClientSide: '100% ローカル処理',
     trustZeroLatency: 'サーバー遅延ゼロ',
-    trustNoTracking: '登録・トラッキングなし',
+    trustNoTracking: '登録・アップロードなし',
     terminalTitle: 'json2x_engine.ts — 通信量 0 KB',
     terminalComment: '// ブラウザ内リアルタイム解析デモンストレーション',
     terminalStatus: 'ローカル',
@@ -534,8 +534,8 @@ const jaPages: LocalizedPagesBundle = {
         desc: '行番号・列番号の正確な特定に加え、末尾カンマ（ケツカンマ）、クォート漏れキー、制御文字のエスケープ違反を厳密に検出します。'
       },
       {
-        title: 'オフライン ＆ PWA 対応',
-        desc: 'Service Workerによりブラウザにキャッシュ。新幹線や機内、閉域網（VPN・社内ファイアウォール内）の開発環境でも安全に動作します。'
+        title: '読み込み後は通信不要',
+        desc: 'ページを開いた後の整形・検証・変換はすべてブラウザ内で完結します。新幹線や機内、閉域網（VPN・社内ファイアウォール内）でも、開いているタブはそのまま動作します。'
       }
     ],
     toolsSectionAria: '全21種類の開発者ツール',
@@ -601,7 +601,7 @@ const jaPages: LocalizedPagesBundle = {
       },
       {
         q: '入力したJSONデータがサーバーに保存・記録されることはありますか？',
-        a: '一切ありません。バックエンドサーバーへの送信自体を行わない設計です。ブラウザの開発者ツール（Networkタブ）で通信ゼロを確認できます。'
+        a: '一切ありません。バックエンドサーバーへの送信自体を行わない設計です。ブラウザの開発者ツール（Networkタブ）で、入力データを含む通信が発生しないことを確認できます。'
       }
     ],
     hubAria: '技術ドキュメント・ガイド',
@@ -628,7 +628,7 @@ const jaPages: LocalizedPagesBundle = {
   },
   toolsCatalog: {
     title: '全21種 JSON・CSV開発者ツール一覧（無料・登録不要） — JSON2X',
-    description: 'ブラウザで即座に使える全21種類のJSON/CSV開発者ツールカタログ。整形、検証、圧縮、Diff比較、CSV/YAML/XML/TOML/SQL変換、TypeScript/Zod/Prisma/Drizzle/GraphQL生成を網羅。',
+    description: 'ブラウザで使える全21種類のJSON/CSV開発者ツール。整形、検証、Diff比較、CSV/YAML/SQL変換、TypeScript/Zod/Prisma/Drizzle生成に対応。',
     keywords: 'json ツール 一覧 無料, json 変換 ツール まとめ, typescript zod スキーマ 生成ツール, csv json 変換 オンライン, jsonpath テスト ツール, json2x 全21種 開発者ツール カタログ, json 整形 検証 圧縮 diff 比較 まとめ, json go rust python コード 生成 一覧, モック json データ 作成 ツール 無料, json yaml xml toml sql 相互変換, ローカル実行 安全 エンジニア向けツール集, drizzle prisma graphql モデル生成 json, ブラウザ完結 無料 登録なし jsonツール, 日本語 excel csv utf8 bom 対応',
     schemaName: 'JSON2X 開発者ツールカタログ',
     badgeTemplate: 'ツール一覧（全 {count} 種）',
@@ -645,7 +645,7 @@ const jaPages: LocalizedPagesBundle = {
     badge: '信頼性・仕様 FAQ',
     h1: 'よくある質問（FAQ）',
     desc: 'ブラウザ完結型アーキテクチャの安全性、最大ファイルサイズ、Web Workerの高速化、RFC 8259構文仕様に関する詳細回答です。',
-    lastUpdated: '最終更新日: 2026年9月',
+    lastUpdated: '最終更新日: 2026年12月',
     verifiedTrust: 'サーバー送信ゼロ検証済み',
     searchPlaceholder: 'FAQを検索（例：安全性、Web Worker、BOM、TypeScript、上限）...',
     searchAria: 'よくある質問を検索',
@@ -749,7 +749,7 @@ const jaPages: LocalizedPagesBundle = {
           },
           {
             q: '不具合報告や機能リクエストはどこから送れますか？',
-            a: 'GitHubリポジトリ（arjunn881/json2x）のIssue、または support@json2x.com までお気軽にご連絡ください。',
+            a: 'GitHubリポジトリ（arjunn881/json2x）のIssue、または hello@json2x.com までお気軽にご連絡ください。',
             keywords: '不具合 バグ報告 問い合わせ サポート'
           }
         ]
@@ -759,10 +759,10 @@ const jaPages: LocalizedPagesBundle = {
   about: {
     title: 'JSON2Xについて — 完全ブラウザ完結・安全な開発者ツール群',
     description: 'JSON2Xの設計思想、サーバー送信ゼロのプライバシーアーキテクチャ、Web Workerによる高速処理、搭載されている全21種類のJSON/CSVツールをご紹介します。',
-    keywords: 'json2x とは, ブラウザ完結 json ツール 安全性, プライバシー重視 開発者ツール, オフライン json フォーマッタ, サーバー送信ゼロ json 変換 アーキテクチャ, オープンソース mit ライセンス json2x, web worker 高速 json 解析 仕組み, jwt トークン 機密データ 安全処理, ログイン不要 無料 エンジニア ユーティリティ, 高速 cdn 静的ホスティング json ツール, 広告 トラッキング なし json エディタ, 開発者 生産性 向上 無料 ツール群, クライアントサイド json 処理 理念, pwa オフライン 動作 保証',
+    keywords: 'json2x とは, ブラウザ完結 json ツール 安全性, プライバシー重視 開発者ツール, オフライン json フォーマッタ, サーバー送信ゼロ json 変換 アーキテクチャ, オープンソース mit ライセンス json2x, web worker 高速 json 解析 仕組み, jwt トークン 機密データ 安全処理, ログイン不要 無料 エンジニア ユーティリティ, 高速 cdn 静的ホスティング json ツール, アップロード不要 json エディタ, 開発者 生産性 向上 無料 ツール群, クライアントサイド json 処理 理念, 閉域網 vpn json ツール',
     eyebrow: 'JSON2Xについて',
     h1: 'シンプルに速く、安全に使える開発者のためのツール',
-    lead: 'JSON2Xはアカウント不要・サーバーアップロード不要・広告トラッキングゼロで動作する全21種類のブラウザネイティブJSON＆CSV開発者ツールです。',
+    lead: 'JSON2Xはアカウント不要・サーバーアップロード不要・入力データの外部送信ゼロで動作する全21種類のブラウザネイティブJSON＆CSV開発者ツールです。',
     whyTitle: 'なぜJSON2Xを作ったのか',
     whyParagraphs: [
       '開発現場では毎日のように、一行に圧縮されたAPIレスポンスを整形したり、デプロイ前にJSON設定ファイルを検証したり、スプレッドシートやSQL向けに変換したりする作業が発生します。しかし従来のオンラインツールの多くは、入力データをサーバーに送信したり、会員登録を迫ったり、動作が重かったりしました。',
@@ -771,10 +771,10 @@ const jaPages: LocalizedPagesBundle = {
     ],
     principlesTitle: '4つの設計原則',
     principles: [
-      { title: 'アーキテクチャによる完全なプライバシー', text: '処理はすべてブラウザのJavaScriptエンジン内で完結。Networkタブで通信が発生しないことをいつでも確認できます。' },
+      { title: 'アーキテクチャによる完全なプライバシー', text: '処理はすべてブラウザのJavaScriptエンジン内で完結。Networkタブで入力データが送信されていないことをいつでも確認できます。' },
       { title: 'アカウント登録・課金壁ゼロ', text: 'JSONを整形するためだけにログインする必要はありません。全21ツール・全機能が最初から最後まで無料で使えます。' },
       { title: '軽量・Web Worker高速処理', text: '200KB以上の大きなデータでもWeb Workerを活用し、ブラウザの操作感を損なわずに高速処理します。' },
-      { title: 'オフライン環境でも利用可能', text: '一度ページとアセットがキャッシュされれば、インターネット接続のない隔離環境や移動中でもそのまま使えます。' }
+      { title: '接続が切れても作業を継続', text: 'ページを一度開けば、処理に外部APIを使わないため、移動中に回線が切れても開いているツールはそのまま使えます。' }
     ],
     allToolsTitle: '搭載開発者ツール一覧（全21種）',
     contactTitle: 'ご質問・フィードバックはこちら',
@@ -832,7 +832,7 @@ const jaPages: LocalizedPagesBundle = {
     }
   },
   blogHub: {
-    title: 'エンジニアリングブログ ＆ JSON・API設計チュートリアル — JSON2X',
+    title: 'エンジニアリングブログ ＆ JSON・API設計 — JSON2X',
     description: '大規模JSONの高速パース、Kubernetes向けYAML移行、レガシーXMLモダナイズ、TypeScript/Zodスキーマ実践、ゼロサーバー設計に関する技術ブログ。',
     keywords: 'json エンジニアリング ブログ, json 圧縮 ベンチマーク, kubernetes yaml 変換, typescript zod api設計, xml soap から json モダナイゼーション, ゼロサーバー ツール セキュリティ 設計, rest api ペイロード 削減 gzip minify, json 比較 アルゴリズム 実装 解説, orm スキーマ prisma drizzle 自動化 記事, フロントエンド データ処理 最適化 ブログ, json vs yaml vs toml vs xml 徹底比較, web worker で 大容量 json 高速 処理, ajv json schema 実務 活用 ガイド, セキュア な 開発者 ツール の 選び方',
     schemaName: 'JSON2X エンジニアリングブログ',
@@ -862,8 +862,8 @@ const jaPages: LocalizedPagesBundle = {
 
 const frPages: LocalizedPagesBundle = {
   home: {
-    title: 'JSON2X — Outils JSON & CSV Gratuits en Ligne pour Développeurs (100% Local)',
-    description: '21 outils JSON et CSV gratuits exécutés 100% dans votre navigateur : formateur, validateur RFC 8259, minificateur, comparateur diff, arbre JSON et convertisseurs CSV, YAML, XML, TOML, SQL, TypeScript et Zod.',
+    title: 'JSON2X — Outils JSON & CSV Gratuits en Ligne (100% Local)',
+    description: '21 outils JSON & CSV gratuits 100% locaux : formateur, validateur RFC 8259, minificateur, diff, arbre et conversion CSV, YAML, XML, SQL, TS, Zod.',
     keywords: 'outil json en ligne gratuit, formateur json sans serveur, validateur json rfc 8259, convertir json en csv excel, json vers typescript zod en ligne, comparateur json diff, visualiseur arbre json, suite utilitaires json developpeur prive, nettoyer valider json navigateur sans inscription, json vers yaml xml toml sql gratuit, generer modeles prisma drizzle graphql json, exporter go rust python depuis json, ouvrir gros fichiers json web worker, tester requetes jsonpath en ligne gratuit',
     itemListName: 'JSON2X — Tous les Outils Développeur',
     heroSectionAria: 'Présentation JSON2X',
@@ -988,8 +988,8 @@ const frPages: LocalizedPagesBundle = {
     ]
   },
   toolsCatalog: {
-    title: 'Catalogue des 21 Outils JSON & CSV Gratuits en Ligne — JSON2X',
-    description: 'Répertoire complet de 21 utilitaires JSON et CSV locaux : formateur, validateur, minificateur, comparateur diff, convertisseurs YAML/XML/TOML/SQL et générateurs TypeScript, Zod, Prisma, Drizzle et GraphQL.',
+    title: 'Catalogue : 21 Outils JSON & CSV Gratuits — JSON2X',
+    description: '21 outils JSON & CSV locaux : formateur, validateur, minificateur, diff, convertisseurs YAML/XML/TOML/SQL et générateurs TypeScript, Zod et Prisma.',
     keywords: 'catalogue outils json gratuit, suite outils developpeur json csv, generateur typescript zod prisma en ligne, convertisseur json yaml xml sql gratuit, repertoire 21 outils json2x gratuits, formateur validateur minificateur comparateur diff, convertisseur go rust python graphql schema, generer donnees mock test api json, utilitaires csv excel bom navigateur, outils json locaux rgpd sans upload, testeur jsonpath temps reel gratuit, visionneuse arbre json gros fichiers, convertisseur json toml drizzle gratuit, boite outils developpeur web hors ligne',
     schemaName: 'Suite d’Outils Développeur JSON2X',
     badgeTemplate: 'Catalogue ({count} Utilitaires)',
@@ -1000,8 +1000,8 @@ const frPages: LocalizedPagesBundle = {
     utilitiesUnit: 'Outils'
   },
   faq: {
-    title: 'Foire Aux Questions (FAQ) Confidentialité & Outils JSON | JSON2X',
-    description: 'Réponses complètes sur le traitement 100% côté client, la confidentialité RGPD, les Web Workers, les limites de fichiers, le CSV compatible Excel et la norme RFC 8259.',
+    title: 'FAQ : Confidentialité RGPD & Outils JSON | JSON2X',
+    description: 'Réponses sur le traitement 100% client, confidentialité RGPD, Web Workers, limites de fichiers, CSV compatible Excel et norme RFC 8259.',
     keywords: 'faq json2x confidentialite, outil json securise rgpd sans serveur, limite taille json navigateur, corriger erreur json rfc 8259, securite cles api jetons jwt navigateur, csv excel accents utf-8 bom explication, traiter fichiers json 100mo web worker, pourquoi virgule finale interdite json, usage commercial entreprise gratuit json2x, utiliser outil json hors ligne vpn, difference minifier et formater json, corriger erreur unexpected token json, licence open source mit json2x, aucune conservation donnees memoire',
     badge: 'Confiance & Gouvernance',
     h1: 'Foire Aux Questions (FAQ)',
@@ -1119,7 +1119,7 @@ const frPages: LocalizedPagesBundle = {
   },
   about: {
     title: 'À Propos de JSON2X — Outils JSON & CSV Côté Client Gratuits',
-    description: 'Découvrez JSON2X : 21 utilitaires JSON et CSV sans serveur, sans inscription ni suivi publicitaire, propulsés par Web Workers directement dans votre navigateur.',
+    description: 'Découvrez JSON2X : 21 outils JSON et CSV sans serveur, sans inscription ni suivi, propulsés par Web Workers dans votre navigateur.',
     keywords: 'a propos json2x, outils json prives navigateur, architecture sans serveur, utilitaires developpeur open source, pourquoi choisir formateur json local client, projet json open source licence mit, protection secrets api tokens entreprise, performance web worker fichiers json lourds, alternatif propre sans publicite ni compte, manifeste ingenieurie confidentialite json2x, outils developpeur sans cookie traceur, utilisation pwa hors connexion garantie, vitesse execution v8 locale instantanee, engagement confidentialite zero backend',
     eyebrow: 'À propos du projet',
     h1: 'Conçu pour les développeurs qui veulent un outil fiable et immédiat',
@@ -1159,7 +1159,7 @@ const frPages: LocalizedPagesBundle = {
     }
   },
   kbHub: {
-    title: 'Base de Connaissances JSON : Erreurs, Tutoriels & Exemples | JSON2X',
+    title: 'Base de Connaissances JSON : Erreurs & Guides | JSON2X',
     description: 'Plus de 50 guides techniques pour corriger les erreurs de parsing JSON, maîtriser JSONPath, valider des schémas et convertir efficacement vos données.',
     keywords: 'base connaissances json, corriger erreur unexpected token json, tutoriels tableaux objets json, guide jsonpath, resoudre virgule finale guillemets simples json, echappement caracteres controle unicode json, exemples filtres requetes jsonpath api, guide validation json schema draft 07, fiches pratiques syntaxe json developpeur, diagnostic rapide erreurs parsing json, erreur unexpected end of json input solution, syntaxe nombres chaines nulles json, eviter problemes accents csv excel bom, guide conversion api rest vers sql typescript',
     schemaName: 'Base de Connaissances Technique JSON2X',
@@ -1223,9 +1223,9 @@ const frPages: LocalizedPagesBundle = {
 
 const dePages: LocalizedPagesBundle = {
   home: {
-    title: 'JSON2X — Kostenlose JSON & CSV Entwickler-Tools Online (100% Lokal im Browser)',
-    description: '21 kostenlose JSON- & CSV-Tools komplett ohne Server-Upload: Formatter, RFC-8259-Validator, Minifier, Diff-Vergleich, Tree Viewer sowie Konverter für CSV, YAML, XML, TOML, SQL, TypeScript & Zod.',
-    keywords: 'json formatter online kostenlos dsgvo, json validator pruefen rfc 8259, json in csv excel konvertieren, json zu typescript zod generator, json vergleichen diff online, json baumansicht viewer, entwickler werkzeug sammlung json online, json ohne upload im browser pruefen, json zu yaml xml toml sql umwandeln, prisma drizzle graphql modelle aus json, go rust python structs aus json generieren, grosse json dateien mit web worker oeffnen, jsonpath abfragen kostenlos live testen, datenschutz konforme json tools offline',
+    title: 'JSON2X — Kostenlose JSON & CSV Tools Online (100% Lokal)',
+    description: '21 kostenlose JSON- & CSV-Tools ohne Upload: Formatter, RFC-8259-Validator, Minifier, Diff, Tree Viewer & Konverter für CSV, YAML, XML, SQL, TS & Zod.',
+    keywords: 'json formatter online kostenlos dsgvo, json validator pruefen rfc 8259, json in csv excel konvertieren, json zu typescript zod generator, json vergleichen diff online, json baumansicht viewer, entwickler werkzeug sammlung json online, json ohne upload im browser pruefen, json zu yaml xml toml sql umwandeln, prisma drizzle graphql modelle aus json, go rust python structs aus json generieren, grosse json dateien mit web worker oeffnen, jsonpath abfragen kostenlos live testen, json tools ohne server upload',
     itemListName: 'JSON2X — Alle JSON & CSV Werkzeuge',
     heroSectionAria: 'JSON2X Übersicht',
     heroPromptCmd: 'json2x --schnell --privat',
@@ -1237,7 +1237,7 @@ const dePages: LocalizedPagesBundle = {
     heroBtnAllTools: '// alle_tools_ansehen (21)',
     trustClientSide: '100 % Clientseitig',
     trustZeroLatency: 'Null Server-Latenz',
-    trustNoTracking: 'Ohne Login & Tracking',
+    trustNoTracking: 'Ohne Login & Upload',
     terminalTitle: 'json2x_engine.ts — 0 KB Netzwerk',
     terminalComment: '// Live-Demonstration der lokalen Browser-Analyse',
     terminalStatus: 'lokal',
@@ -1256,8 +1256,8 @@ const dePages: LocalizedPagesBundle = {
         desc: 'Strikte Syntaxprüfung mit exakter Zeilen- und Spaltenangabe, Erkennung nachgestellter Kommas und nicht maskierter Steuerzeichen.'
       },
       {
-        title: 'Offline- & PWA-fähig',
-        desc: 'Automatisch per Service Worker zwischengespeichert. Läuft zuverlässig auf Reisen, im ICE oder in abgeschotteten Firmennetzen.'
+        title: 'Nach dem Laden ohne Netz',
+        desc: 'Formatieren, Prüfen und Konvertieren laufen nach dem Laden komplett im Browser. Ein bereits geöffneter Tab arbeitet auch im ICE, im Flugzeug oder in abgeschotteten Firmennetzen weiter.'
       }
     ],
     toolsSectionAria: 'Alle 21 Entwickler-Tools',
@@ -1323,7 +1323,7 @@ const dePages: LocalizedPagesBundle = {
       },
       {
         q: 'Speichert oder protokolliert JSON2X meine eingefügten Daten?',
-        a: 'Niemals. Im Netzwerk-Tab Ihrer Browser-DevTools sehen Sie, dass beim Arbeiten 0 Anfragen nach außen gesendet werden.'
+        a: 'Niemals. Im Netzwerk-Tab Ihrer Browser-DevTools sehen Sie, dass Ihre eingefügten Daten in keiner Anfrage nach außen enthalten sind.'
       }
     ],
     hubAria: 'Dokumentation & Anleitungen',
@@ -1349,9 +1349,9 @@ const dePages: LocalizedPagesBundle = {
     ]
   },
   toolsCatalog: {
-    title: 'Katalog aller 21 kostenlosen JSON & CSV Entwickler-Tools — JSON2X',
-    description: 'Vollständiges Verzeichnis der 21 lokalen JSON- und CSV-Tools: Formatter, Validator, Minifier, Diff-Checker, CSV/YAML/XML/TOML/SQL-Konverter sowie TypeScript, Zod, Prisma & GraphQL Generatoren.',
-    keywords: 'json tools katalog kostenlos, json werkzeugsammlung entwickler, typescript zod prisma generator online, json yaml xml csv konverter, alle 21 json2x tools uebersicht, formatter validator minifier diff checker kostenlos, go rust python graphql schema generator, mock testdaten json und jsonpath tester, csv excel utf-8 bom konvertierung browser, lokale api tools ohne registrierung, json zu drizzle toml schema online, grosser json baum viewer browser, offline entwickler werkzeuge pwa dsgvo, kostenloser api payload konverter',
+    title: 'Katalog: 21 kostenlose JSON & CSV Tools — JSON2X',
+    description: '21 lokale JSON- & CSV-Tools: Formatter, Validator, Minifier, Diff-Checker, CSV/YAML/XML/TOML/SQL-Konverter und TypeScript, Zod & Prisma Generatoren.',
+    keywords: 'json tools katalog kostenlos, json werkzeugsammlung entwickler, typescript zod prisma generator online, json yaml xml csv konverter, alle 21 json2x tools uebersicht, formatter validator minifier diff checker kostenlos, go rust python graphql schema generator, mock testdaten json und jsonpath tester, csv excel utf-8 bom konvertierung browser, lokale api tools ohne registrierung, json zu drizzle toml schema online, grosser json baum viewer browser, lokale entwickler werkzeuge im browser, kostenloser api payload konverter',
     schemaName: 'JSON2X Entwickler-Tool-Suite',
     badgeTemplate: 'Katalog ({count} Werkzeuge)',
     h1: 'JSON & CSV Entwickler-Tool-Suite',
@@ -1361,13 +1361,13 @@ const dePages: LocalizedPagesBundle = {
     utilitiesUnit: 'Tools'
   },
   faq: {
-    title: 'Häufige Fragen (FAQ) Datenschutz, DSGVO & JSON-Tools | JSON2X',
+    title: 'FAQ: Datenschutz, DSGVO & JSON-Tools | JSON2X',
     description: 'Antworten zur clientseitigen Verarbeitung ohne Server, Web-Worker-Leistung, IETF-RFC-8259-Validierung, Excel-BOM-Export und Open-Source-Lizenz von JSON2X.',
     keywords: 'json2x faq fragen, json formatter dsgvo sicher ohne server, maximale dateigroesse json browser, trailing comma rfc 8259 fehler, api schluessel jwt token sicher formatieren, umlaute excel csv utf-8 bom loesung, json 100mb verarbeiten web worker hilfe, unexpected token syntaxfehler beheben, gewerbliche nutzung kostenlos ohne login, offline einsatz im firmennetz vpn, unterschied minifizieren und formatieren json, open source mit lizenz json2x, null datenspeicherung browser arbeitsspeicher, verschachtelte json csv punkt notation',
     badge: 'Sicherheit & Transparenz',
     h1: 'Häufig gestellte Fragen (FAQ)',
     desc: 'Umfassende Antworten zu Datenschutz ohne Server, Web-Worker-Performance, Dateigrößen und RFC-8259-Standards.',
-    lastUpdated: 'Stand: September 2026',
+    lastUpdated: 'Stand: Dezember 2026',
     verifiedTrust: 'Geprüfte Zero-Server-Architektur',
     searchPlaceholder: 'FAQ durchsuchen (z. B. DSGVO, Web Worker, CSV, Zod)...',
     searchAria: 'FAQ durchsuchen',
@@ -1393,7 +1393,7 @@ const dePages: LocalizedPagesBundle = {
           },
           {
             q: 'Funktioniert JSON2X offline oder im Firmennetz hinter einem Proxy?',
-            a: 'Ja. Da keine externen Verarbeitungs-APIs benötigt werden, laufen alle Tools zuverlässig im VPN oder offline.',
+            a: 'Ja. Da keine externen Verarbeitungs-APIs benötigt werden, laufen alle Tools zuverlässig im VPN, und ein einmal geöffneter Tab arbeitet auch weiter, wenn die Verbindung abbricht.',
             keywords: 'offline vpn firmennetz proxy firewall'
           },
           {
@@ -1471,7 +1471,7 @@ const dePages: LocalizedPagesBundle = {
           },
           {
             q: 'Wo melde ich Fehler oder Feature-Wünsche?',
-            a: 'Per GitHub-Issue im Repository arjunn881/json2x oder per E-Mail an support@json2x.com.',
+            a: 'Per GitHub-Issue im Repository arjunn881/json2x oder per E-Mail an hello@json2x.com.',
             keywords: 'bug melden kontakt support'
           }
         ]
@@ -1479,12 +1479,12 @@ const dePages: LocalizedPagesBundle = {
     ]
   },
   about: {
-    title: 'Über JSON2X — Datenschutzfreundliche JSON & CSV Entwickler-Tools',
+    title: 'Über JSON2X — Private JSON & CSV Entwickler-Tools',
     description: 'Erfahren Sie mehr über JSON2X: 21 kostenlose JSON- und CSV-Tools, 100 % lokal im Browser ohne Backend, ohne Cookies und mit Web-Worker-Unterstützung.',
-    keywords: 'ueber json2x, lokale json tools dsgvo, clientseitige entwicklerwerkzeuge, open source json suite, warum json ohne backend server verarbeiten, open source entwicklungstools mit mit lizenz, schutz vertraulicher firmendaten im browser, asynchrone leistung durch web worker threads, werbefreie schnelle entwickler plattform, architektur prinzipien zero server json2x, json tools ohne tracking cookies, schnelle cdn auslieferung pwa offline, entwickler produkte ohne paywall login, transparenz clientseitige datenverarbeitung',
+    keywords: 'ueber json2x, lokale json tools dsgvo, clientseitige entwicklerwerkzeuge, open source json suite, warum json ohne backend server verarbeiten, open source entwicklungstools mit mit lizenz, schutz vertraulicher firmendaten im browser, asynchrone leistung durch web worker threads, werbefreie schnelle entwickler plattform, architektur prinzipien zero server json2x, json tools ohne registrierung, schnelle cdn auslieferung statische seiten, entwickler produkte ohne paywall login, transparenz clientseitige datenverarbeitung',
     eyebrow: 'Über diese Plattform',
     h1: 'Gebaut für Entwickler, die zuverlässige Tools ohne Ballast brauchen',
-    lead: 'JSON2X ist eine kostenlose Open-Source-Sammlung von 21 JSON- und CSV-Werkzeugen direkt im Browser – ohne Login, ohne Server-Upload und ohne Tracking.',
+    lead: 'JSON2X ist eine kostenlose Open-Source-Sammlung von 21 JSON- und CSV-Werkzeugen direkt im Browser – ohne Login und ohne Server-Upload: Ihre eingefügten Daten verlassen den Browser nie.',
     whyTitle: 'Warum JSON2X?',
     whyParagraphs: [
       'Jeder Entwickler formatiert täglich API-Antworten, prüft Konfigurationsdateien vor dem Deployment oder exportiert Daten in CSV oder SQL. Leider übertragen viele Online-Dienste vertrauliche Daten an fremde Server oder überladen die Oberfläche.',
@@ -1493,17 +1493,17 @@ const dePages: LocalizedPagesBundle = {
     ],
     principlesTitle: 'Unsere Architektur-Prinzipien',
     principles: [
-      { title: 'Datenschutz durch Architektur', text: 'Kein Datenversand ins Internet – jederzeit im Network-Tab der DevTools nachprüfbar.' },
+      { title: 'Datenschutz durch Architektur', text: 'Eingefügte Daten werden nie versendet – jederzeit im Network-Tab der DevTools nachprüfbar.' },
       { title: 'Keine Registrierungspflicht', text: 'Alle 21 Tools ohne Paywall, Zeichenlimit oder E-Mail-Zwang.' },
       { title: 'Schlank und reaktionsschnell', text: 'Große Dateien ab 200 KB laufen asynchron im Web Worker ohne UI-Hänger.' },
-      { title: 'Offline einsatzbereit', text: 'Einmal geladen und gecacht, funktionieren die Tools auch komplett ohne Internetverbindung.' }
+      { title: 'Arbeitet bei Verbindungsabbruch weiter', text: 'Einmal geöffnet, nutzen die Tools keine externen APIs. Bricht unterwegs die Verbindung ab, funktioniert der offene Tab weiter.' }
     ],
     allToolsTitle: 'Alle Entwickler-Werkzeuge (21)',
     contactTitle: 'Fragen oder Feedback?',
     contactDesc: 'Fehler entdeckt oder Ideen für ein neues Werkzeug? Wir freuen uns auf Ihre Nachricht.'
   },
   docsHub: {
-    title: 'Entwickler-Dokumentation & IETF RFC 8259 Spezifikationen — JSON2X',
+    title: 'Entwickler-Doku & IETF RFC 8259 Spezifikationen — JSON2X',
     description: 'Technische Dokumentation, RFC-8259-Grammatik, Web-Worker-Architektur und Code-Generierungs-Anleitungen für alle Tools von JSON2X.',
     keywords: 'json rfc 8259 dokumentation, web worker json anleitung, schema inferenz doku, offizielle ietf json grammatik referenz, csv punkt notation abflachung erklaert, typescript zod typinferenz algorithmus, technische spezifikationen json2x werkzeuge, rest api payload validierung leitfaden, performantes json parsing grosse dateien, handbuch datenkonverter und schema builder, semantischer json diff baum vergleich, csv parser spezifikation rfc 4180, jsonpath evaluator syntax architektur, orm modell generierung prisma drizzle',
     schemaName: 'JSON2X Dokumentations-Hub',
@@ -1520,7 +1520,7 @@ const dePages: LocalizedPagesBundle = {
     }
   },
   kbHub: {
-    title: 'JSON Wissensdatenbank: Fehlerhilfe, Beispiele & Tutorials | JSON2X',
+    title: 'JSON Wissensdatenbank: Fehler, Beispiele & Guides | JSON2X',
     description: 'Technisches Nachschlagewerk mit über 50 Anleitungen zu JSON-Fehlern, Arrays, Objekten, Validierung, Escaping und JSONPath.',
     keywords: 'json fehlerhilfe wissensdatenbank, unexpected token json loesen, json tutorials beispiele, nachgestelltes komma einfache anfuehrungszeichen fix, zeilenumbruch unicode escaping in json korrigieren, jsonpath filterausdruecke beispiele praxis, json schema draft 07 validierung anleitung, entwickler spickzettel arrays objekte json, schnelle fehlerdiagnose api json antworten, referenz haeufige json parse fehler, unexpected end of json input beheben, gueltige datentypen zahlen null in json, umlaute excel csv problem vermeiden, leitfaden api json nach sql typescript',
     schemaName: 'JSON2X Wissensdatenbank',
@@ -1584,8 +1584,8 @@ const dePages: LocalizedPagesBundle = {
 
 const ptPages: LocalizedPagesBundle = {
   home: {
-    title: 'JSON2X — Ferramentas JSON e CSV Online Grátis para Desenvolvedores (100% Local)',
-    description: '21 ferramentas JSON e CSV gratuitas no navegador sem enviar dados: formatador, validador RFC 8259, minificador, comparador diff, visualizador de árvore e conversores CSV, YAML, XML, TOML, SQL, TypeScript e Zod.',
+    title: 'JSON2X — Ferramentas JSON e CSV Grátis Online (100% Local)',
+    description: '21 ferramentas JSON e CSV grátis sem upload: formatador, validador RFC 8259, minificador, diff, árvore e conversores CSV, YAML, XML, SQL, TS e Zod.',
     keywords: 'ferramentas json online gratis, formatador json seguro navegador, validador json rfc 8259, converter json para csv excel, json para typescript zod online, comparar dois json diff, visualizador arvore json, suite utilitarios json para programadores, corrigir validar json sem enviar servidor, converter json yaml xml toml sql gratis, gerador prisma drizzle graphql a partir json, exportar go rust python de json online, abrir arquivo json grande com web worker, testar consultas jsonpath gratis navegador',
     itemListName: 'JSON2X — Todas as Ferramentas JSON e CSV',
     heroSectionAria: 'Apresentação JSON2X',
@@ -1598,7 +1598,7 @@ const ptPages: LocalizedPagesBundle = {
     heroBtnAllTools: '// ver_todas_ferramentas (21)',
     trustClientSide: '100% no Navegador',
     trustZeroLatency: 'Zero Latência de Servidor',
-    trustNoTracking: 'Sem Cadastro nem Rastreamento',
+    trustNoTracking: 'Sem cadastro nem upload',
     terminalTitle: 'motor_json2x.ts — 0 KB de rede',
     terminalComment: '// Demonstração ao vivo de processamento local no cliente',
     terminalStatus: 'local',
@@ -1617,8 +1617,8 @@ const ptPages: LocalizedPagesBundle = {
         desc: 'Validação rigorosa apontando linha e coluna exatas, vírgulas sobrando no fim, chaves sem aspas e caracteres inválidos.'
       },
       {
-        title: 'Pronto para Offline e PWA',
-        desc: 'Em cache automático por Service Workers. Funciona perfeitamente sem internet em viagens ou redes corporativas restritas.'
+        title: 'Sem rede depois de carregar',
+        desc: 'Depois que a página abre, formatar, validar e converter acontece todo no navegador. A aba aberta continua funcionando em viagens, aviões ou redes corporativas restritas.'
       }
     ],
     toolsSectionAria: 'Todas as 21 ferramentas de desenvolvimento',
@@ -1684,7 +1684,7 @@ const ptPages: LocalizedPagesBundle = {
       },
       {
         q: 'O JSON2X armazena ou registra o conteúdo que eu colo?',
-        a: 'Nunca. Você pode abrir a aba Rede (Network) do DevTools e confirmar zero requisições externas durante o uso.'
+        a: 'Nunca. Você pode abrir a aba Rede (Network) do DevTools e confirmar que nenhuma requisição leva os seus dados.'
       }
     ],
     hubAria: 'Documentação Técnica e Guias',
@@ -1710,9 +1710,9 @@ const ptPages: LocalizedPagesBundle = {
     ]
   },
   toolsCatalog: {
-    title: 'Catálogo das 21 Ferramentas JSON e CSV Online Grátis — JSON2X',
-    description: 'Diretório completo com 21 ferramentas locais para JSON e CSV: formatador, validador, minificador, diff checker, conversores YAML/XML/TOML/SQL e geradores TypeScript, Zod, Prisma e GraphQL.',
-    keywords: 'catalogo ferramentas json gratis, utilitarios desenvolvedor json csv, gerador typescript zod prisma online, conversor json yaml xml sql, diretorio completo 21 ferramentas json2x, formatador validador minificador comparador diff, gerador modelos go rust python graphql, massa dados mock json e testador jsonpath, exportacao csv excel utf-8 bom acentos, ferramentas dev privadas sem cadastro, json para drizzle toml schema gratis, leitor visualizador arvore json grande, ferramentas json offline pwa brasil portugal, suite completa api payload navegador',
+    title: 'Catálogo: 21 Ferramentas JSON e CSV Grátis — JSON2X',
+    description: '21 ferramentas locais para JSON e CSV: formatador, validador, minificador, diff, conversores YAML/XML/TOML/SQL e geradores TypeScript, Zod e Prisma.',
+    keywords: 'catalogo ferramentas json gratis, utilitarios desenvolvedor json csv, gerador typescript zod prisma online, conversor json yaml xml sql, diretorio completo 21 ferramentas json2x, formatador validador minificador comparador diff, gerador modelos go rust python graphql, massa dados mock json e testador jsonpath, exportacao csv excel utf-8 bom acentos, ferramentas dev privadas sem cadastro, json para drizzle toml schema gratis, leitor visualizador arvore json grande, ferramentas json em português grátis, suite completa api payload navegador',
     schemaName: 'Suíte de Ferramentas JSON2X',
     badgeTemplate: 'Catálogo ({count} Utilitários)',
     h1: 'Suíte Completa de Ferramentas JSON e CSV',
@@ -1724,11 +1724,11 @@ const ptPages: LocalizedPagesBundle = {
   faq: {
     title: 'Perguntas Frequentes (FAQ) Privacidade, LGPD & JSON | JSON2X',
     description: 'Respostas detalhadas sobre segurança no navegador, Web Workers, conformidade RFC 8259, suporte a Excel UTF-8 BOM e licença MIT no JSON2X.',
-    keywords: 'faq json2x privacidade, formatador json seguro lgpd, limite arquivo json navegador, erro sintaxe json rfc 8259, seguranca chaves api tokens jwt cliente, evitar erro acentos csv excel bom portugues, processar json 100mb com web workers, resolver erro unexpected token virgula final, uso comercial corporativo gratuito json2x, usar ferramentas json offline em vpn, diferenca minificar e formatar json, licenca codigo aberto mit json2x, zero retencao servidor memoria navegador, objetos aninhados notacao ponto csv',
+    keywords: 'faq json2x privacidade, formatador json seguro lgpd, limite arquivo json navegador, erro sintaxe json rfc 8259, seguranca chaves api tokens jwt cliente, evitar erro acentos csv excel bom portugues, processar json 100mb com web workers, resolver erro unexpected token virgula final, uso comercial corporativo gratuito json2x, usar ferramentas json em vpn corporativa, diferenca minificar e formatar json, licenca codigo aberto mit json2x, zero retencao servidor memoria navegador, objetos aninhados notacao ponto csv',
     badge: 'Confiança e Transparência',
     h1: 'Perguntas Frequentes (FAQ)',
     desc: 'Respostas objetivas sobre execução local sem servidor, desempenho com Web Workers e regras oficiais RFC 8259.',
-    lastUpdated: 'Última atualização: Setembro de 2026',
+    lastUpdated: 'Última atualização: dezembro de 2026',
     verifiedTrust: 'Arquitetura Sem Servidor Verificada',
     searchPlaceholder: 'Buscar no FAQ (ex: privacidade, Web Worker, CSV, Zod)...',
     searchAria: 'Pesquisar perguntas frequentes',
@@ -1754,7 +1754,7 @@ const ptPages: LocalizedPagesBundle = {
           },
           {
             q: 'Posso usar offline ou atrás de VPN corporativa?',
-            a: 'Sim. Como não fazemos chamadas externas de processamento, você trabalha tranquilamente atrás de firewalls ou sem conexão.',
+            a: 'Sim. Como não fazemos chamadas externas de processamento, você trabalha tranquilamente atrás de firewalls, e a aba já aberta continua funcionando se a conexão cair.',
             keywords: 'offline vpn firewall corporativo empresa'
           },
           {
@@ -1832,7 +1832,7 @@ const ptPages: LocalizedPagesBundle = {
           },
           {
             q: 'Como reporto um bug ou peço uma nova função?',
-            a: 'Abra uma issue no GitHub (arjunn881/json2x) ou escreva para support@json2x.com.',
+            a: 'Abra uma issue no GitHub (arjunn881/json2x) ou escreva para hello@json2x.com.',
             keywords: 'bug suporte contato github'
           }
         ]
@@ -1841,11 +1841,11 @@ const ptPages: LocalizedPagesBundle = {
   },
   about: {
     title: 'Sobre o JSON2X — Ferramentas JSON e CSV 100% no Navegador',
-    description: 'Conheça o JSON2X: 21 ferramentas gratuitas e open-source de JSON e CSV executadas totalmente no navegador, com zero latência e foco absoluto em privacidade.',
-    keywords: 'sobre json2x, ferramentas json seguras navegador, privacidade desenvolvedor zero servidor, suite codigo aberto ferramentas json mit, por que evitar enviar json para servidor terceiro, protecao dados lgpd ao formatar payloads api, velocidade web workers arquivos json grandes, plataforma limpa sem anuncios nem login, arquitetura estatica client side desenvolvedores, historia e principios engenharia json2x, utilitarios dev sem cookies rastreadores, suporte offline pwa apos primeiro acesso, execucao instantanea motor v8 cliente, transparencia total processamento local',
+    description: 'Conheça o JSON2X: 21 ferramentas grátis e open-source de JSON e CSV executadas no navegador, com zero latência e foco total em privacidade.',
+    keywords: 'sobre json2x, ferramentas json seguras navegador, privacidade desenvolvedor zero servidor, suite codigo aberto ferramentas json mit, por que evitar enviar json para servidor terceiro, protecao dados lgpd ao formatar payloads api, velocidade web workers arquivos json grandes, plataforma limpa sem anuncios nem login, arquitetura estatica client side desenvolvedores, historia e principios engenharia json2x, utilitarios dev sem cookies rastreadores, funciona em vpn e rede corporativa, execucao instantanea motor v8 cliente, transparencia total processamento local',
     eyebrow: 'Sobre o projeto',
     h1: 'Feito para desenvolvedores que precisam que a ferramenta apenas funcione',
-    lead: 'O JSON2X reúne 21 utilitários gratuitos e open-source de JSON e CSV que rodam inteiramente no seu navegador. Sem conta, sem envio para servidor e sem rastreamento.',
+    lead: 'O JSON2X reúne 21 utilitários gratuitos e open-source de JSON e CSV que rodam inteiramente no seu navegador. Sem conta e sem envio para servidor: seus dados nunca saem do navegador.',
     whyTitle: 'Por que criamos o JSON2X?',
     whyParagraphs: [
       'Todo programador precisa formatar JSON minificado, validar configurações antes do deploy ou exportar dados de APIs para CSV ou SQL. Infelizmente, muitos serviços online enviam seus dados para servidores terceiros ou atrasam o trabalho com anúncios invasivos.',
@@ -1854,10 +1854,10 @@ const ptPages: LocalizedPagesBundle = {
     ],
     principlesTitle: 'Princípios de Engenharia',
     principles: [
-      { title: 'Privacidade por arquitetura', text: 'Zero requisições de saída durante o uso — confirmável na aba Network do DevTools.' },
+      { title: 'Privacidade por arquitetura', text: 'Seus dados nunca são enviados — confirme na aba Network do DevTools que nenhuma requisição os inclui.' },
       { title: 'Zero cadastro obrigatório', text: 'Sem paywalls, sem limites artificiais e sem barreiras de e-mail para usar todas as 21 ferramentas.' },
       { title: 'Leve e veloz', text: 'Arquivos pesados (>200 KB) são delegados para Web Workers em segundo plano.' },
-      { title: 'Pronto para trabalhar offline', text: 'Após o cache inicial, funciona perfeitamente sem conexão com a internet.' }
+      { title: 'Continua funcionando se a conexão cair', text: 'Depois de aberta a página, as ferramentas não usam APIs externas: se a internet cair, a aba aberta continua validando e convertendo JSON.' }
     ],
     allToolsTitle: 'Todas as Ferramentas de Desenvolvimento (21)',
     contactTitle: 'Dúvidas ou sugestões?',
@@ -1881,7 +1881,7 @@ const ptPages: LocalizedPagesBundle = {
     }
   },
   kbHub: {
-    title: 'Base de Conhecimento JSON: Erros, Tutoriais e Exemplos | JSON2X',
+    title: 'Base de Conhecimento JSON: Erros e Guias | JSON2X',
     description: 'Central de referência com mais de 50 guias sobre correção de erros JSON, arrays, objetos, validação, escape de strings e expressões JSONPath.',
     keywords: 'base conhecimento erros json, resolver unexpected token json, tutoriais jsonpath e schemas, corrigir virgula final e aspas simples json, escapar quebras linha unicode strings json, exemplos filtros consultas jsonpath arrays, guia pratico json schema draft 07 ajv, referencia rapida estruturas arrays objetos json, solucao problemas comuns respostas api, dicas depuracao sintaxe json programadores, resolver erro unexpected end of json input, tipos primitivos null booleano numero json, evitar acentos quebrados excel csv bom, converter api json para sql typescript',
     schemaName: 'Base de Conhecimento JSON2X',
@@ -1945,8 +1945,8 @@ const ptPages: LocalizedPagesBundle = {
 
 const koPages: LocalizedPagesBundle = {
   home: {
-    title: 'JSON2X — 무료 온라인 JSON 포맷터 · 검증기 · 변환기 (100% 브라우저 로컬 처리)',
-    description: '서버 전송 없는 완전 무료 개발자 JSON·CSV 도구 21종! JSON 정렬·RFC 8259 검증·압축·Diff 비교·트리 뷰어와 CSV(엑셀 한글 호환 BOM)·YAML·XML·TOML·SQL·TypeScript·Zod 변환을 즉시 실행하세요.',
+    title: 'JSON2X — 무료 JSON 포맷터·검증기·변환기 (100% 로컬 처리)',
+    description: '서버 전송 없는 무료 JSON·CSV 도구 21종. JSON 정렬, RFC 8259 검증, Diff 비교와 CSV·YAML·SQL·TypeScript·Zod 변환을 브라우저에서 즉시 실행하세요.',
     keywords: 'json 포맷터 온라인 무료, json 유효성 검사, json csv 변환 엑셀 한글 깨짐 방지, json typescript 변환, json 비교 diff, json 트리 뷰어, 서버 전송 없는 json 도구, 개발자용 json 유틸리티 모음 무료, 로그인 없는 브라우저 json 변환기, json yaml xml toml sql 무료 변환, prisma drizzle graphql 스키마 json 생성, go rust python 구조체 json 자동 변환, 대용량 json web worker 빠른 처리, 실시간 jsonpath 쿼리 테스트 도구',
     itemListName: 'JSON2X — 전체 JSON 및 CSV 개발자 도구',
     heroSectionAria: 'JSON2X 소개',
@@ -1959,7 +1959,7 @@ const koPages: LocalizedPagesBundle = {
     heroBtnAllTools: '// 전체_도구_보기 (21)',
     trustClientSide: '100% 브라우저 처리',
     trustZeroLatency: '서버 지연 제로',
-    trustNoTracking: '가입 및 추적 없음',
+    trustNoTracking: '가입·업로드 없음',
     terminalTitle: 'json2x_engine.ts — 네트워크 전송 0 KB',
     terminalComment: '// 클라이언트 사이드 실시간 파싱 데모',
     terminalStatus: '로컬',
@@ -1978,8 +1978,8 @@ const koPages: LocalizedPagesBundle = {
         desc: '정확한 오류 줄과 열 번호를 짚어내며 후행 쉼표(trailing comma), 따옴표 누락 키, 잘못된 이스케이프를 즉시 검출합니다.'
       },
       {
-        title: '오프라인 & PWA 지원',
-        desc: '서비스 워커 캐싱으로 기차, 비행기 또는 폐쇄망(VPN) 개발 환경에서도 인터넷 없이 완벽하게 동작합니다.'
+        title: '로드 후에는 통신 불필요',
+        desc: '페이지를 연 뒤의 정렬·검증·변환은 모두 브라우저 안에서 끝납니다. 기차나 비행기, 폐쇄망(VPN) 환경에서도 이미 열어 둔 탭은 그대로 동작합니다.'
       }
     ],
     toolsSectionAria: '전체 21가지 개발자 도구',
@@ -2072,8 +2072,8 @@ const koPages: LocalizedPagesBundle = {
   },
   toolsCatalog: {
     title: '전체 21종 무료 온라인 JSON & CSV 개발자 도구 모음 — JSON2X',
-    description: '브라우저에서 바로 쓰는 21가지 JSON/CSV 도구 디렉터리: 정렬기, 검증기, 압축기, Diff 비교기, CSV/YAML/XML/TOML/SQL 변환기, TypeScript/Zod/Prisma/Drizzle/GraphQL 생성기.',
-    keywords: 'json 도구 모음, 무료 json 변환기 카탈로그, typescript zod prisma 생성기, json csv yaml xml sql 변환, json2x 21종 전체 개발 도구 디렉터리, json 정렬 검사 압축 diff 비교 유틸리티, go rust python graphql 모델 생성기, 테스트용 목 데이터 json 및 jsonpath 테스터, 엑셀 bom 한글 호환 json csv 내보내기, 서버 업로드 없는 보안 개발 도구 모음, json drizzle toml 스키마 변환기, 대용량 json 접이식 트리 뷰어, 오프라인 pwa 지원 무료 개발 도구, 로그인 없는 브라우저 api 도우미',
+    description: '브라우저에서 바로 쓰는 JSON/CSV 도구 21종: 정렬기, 검증기, Diff 비교기, CSV/YAML/SQL 변환기, TypeScript/Zod/Prisma/Drizzle 생성기.',
+    keywords: 'json 도구 모음, 무료 json 변환기 카탈로그, typescript zod prisma 생성기, json csv yaml xml sql 변환, json2x 21종 전체 개발 도구 디렉터리, json 정렬 검사 압축 diff 비교 유틸리티, go rust python graphql 모델 생성기, 테스트용 목 데이터 json 및 jsonpath 테스터, 엑셀 bom 한글 호환 json csv 내보내기, 서버 업로드 없는 보안 개발 도구 모음, json drizzle toml 스키마 변환기, 대용량 json 접이식 트리 뷰어, 폐쇄망 vpn 무료 개발 도구, 로그인 없는 브라우저 api 도우미',
     schemaName: 'JSON2X 개발자 도구 카탈로그',
     badgeTemplate: '도구 카탈로그 ({count}종)',
     h1: 'JSON & CSV 개발자 도구 스위트',
@@ -2089,7 +2089,7 @@ const koPages: LocalizedPagesBundle = {
     badge: '신뢰성 & 기술 FAQ',
     h1: '자주 묻는 질문 (FAQ)',
     desc: '서버 없는 클라이언트 전용 보안 구조, Web Worker 성능, 최대 처리 용량 및 RFC 8259 표준 규격에 대한 FAQ입니다.',
-    lastUpdated: '최종 업데이트: 2026년 9월',
+    lastUpdated: '최종 업데이트: 2026년 12월',
     verifiedTrust: '제로 서버 보안 아키텍처 검증 완료',
     searchPlaceholder: '질문 검색 (예: 보안, Web Worker, 엑셀, TypeScript, 용량)...',
     searchAria: 'FAQ 검색',
@@ -2193,7 +2193,7 @@ const koPages: LocalizedPagesBundle = {
           },
           {
             q: '버그 제보나 신규 기능 제안은 어떻게 하나요?',
-            a: 'GitHub 저장소(arjunn881/json2x) 이슈 또는 support@json2x.com 으로 연락하실 수 있습니다.',
+            a: 'GitHub 저장소(arjunn881/json2x) 이슈 또는 hello@json2x.com 으로 연락하실 수 있습니다.',
             keywords: '버그 제보 문의 지원 github'
           }
         ]
@@ -2203,22 +2203,22 @@ const koPages: LocalizedPagesBundle = {
   about: {
     title: 'JSON2X 소개 — 서버 전송 없는 100% 브라우저 개발자 도구',
     description: 'JSON2X의 철학과 제로 서버 보안 아키텍처, Web Worker 성능 최적화, 그리고 무료로 제공되는 21종의 JSON·CSV 도구를 확인하세요.',
-    keywords: 'json2x 소개, 보안 json 포맷터, 클라이언트 사이드 개발 도구, 오픈소스 json 툴킷, 제로 서버 json 아키텍처 설계 철학, mit 라이선스 오픈 소스 개발 유틸리티, api 비밀 키 유출 막는 로컬 브라우저 실행, 대용량 json 프리징 없는 web worker 엔진, 광고 추적 없는 쾌적한 개발 도구 플랫폼, 오프라인 pwa 지원 json2x 서비스, 추적 쿠키 없는 깔끔한 개발자 도구, 글로벌 cdn 초고속 정적 로딩, 가입 장벽 무제한 무료 사용 보장, 클라이언트 보안 투명성 network 0건',
+    keywords: 'json2x 소개, 보안 json 포맷터, 클라이언트 사이드 개발 도구, 오픈소스 json 툴킷, 제로 서버 json 아키텍처 설계 철학, mit 라이선스 오픈 소스 개발 유틸리티, api 비밀 키 유출 막는 로컬 브라우저 실행, 대용량 json 프리징 없는 web worker 엔진, 업로드 없는 쾌적한 개발 도구 플랫폼, 폐쇄망 vpn json2x 서비스, 회원가입 없는 깔끔한 개발자 도구, 글로벌 cdn 초고속 정적 로딩, 가입 장벽 무제한 무료 사용 보장, 클라이언트 보안 투명성 network 0건',
     eyebrow: 'JSON2X 소개',
     h1: '군더더기 없이 빠르고 안전하게 일하는 개발자를 위한 도구',
-    lead: 'JSON2X는 계정 가입, 서버 업로드, 추적 스크립트 없이 브라우저에서만 동작하는 21가지 무료 오픈 소스 JSON & CSV 유틸리티 모음입니다.',
+    lead: 'JSON2X는 계정 가입, 서버 업로드 없이, 입력 데이터를 외부로 보내지 않고 브라우저에서만 동작하는 21가지 무료 오픈 소스 JSON & CSV 유틸리티 모음입니다.',
     whyTitle: '왜 JSON2X를 만들었나요?',
     whyParagraphs: [
       '모든 개발자는 압축된 JSON을 보기 좋게 정렬하거나, 배포 전 설정 파일을 검증하고, API 데이터를 CSV나 SQL로 변환해야 하는 순간을 겪습니다. 하지만 많은 기존 사이트는 입력 데이터를 원격 서버로 전송하거나 불필요한 회원가입과 무거운 광고로 작업 흐름을 방해합니다.',
-      'JSON2X는 정반대로 설계되었습니다. 백엔드도, 데이터베이스도, 외부 로깅도 없습니다. API 키나 고객 데이터를 붙여넣어도 단 1바이트도 사용자 PC 밖으로 나가지 않도록 구조적으로 보장합니다.',
+      'JSON2X는 정반대로 설계되었습니다. 백엔드도, 데이터베이스도, 입력 데이터를 기록하는 서버도 없습니다. API 키나 고객 데이터를 붙여넣어도 단 1바이트도 사용자 PC 밖으로 나가지 않도록 구조적으로 보장합니다.',
       '글로벌 CDN을 통해 즉시 로드되며 대용량 작업은 Web Worker로 분리해 지체 없이 바로 결과를 확인할 수 있습니다.'
     ],
     principlesTitle: '4가지 설계 원칙',
     principles: [
-      { title: '아키텍처 기반의 완전한 프라이버시', text: '네트워크 요청 제로. 브라우저 DevTools의 Network 탭으로 언제든 직접 확인 가능합니다.' },
+      { title: '아키텍처 기반의 완전한 프라이버시', text: '입력한 데이터는 어떤 요청에도 실리지 않습니다. 브라우저 DevTools의 Network 탭으로 언제든 직접 확인할 수 있습니다.' },
       { title: '가입 및 결제 장벽 없음', text: '21개 모든 도구를 로그인이나 일일 제한 없이 온전하게 바로 사용할 수 있습니다.' },
       { title: '초경량 · 고속 Web Worker 처리', text: '200KB 이상의 대용량 페이로드도 Web Worker로 처리해 화면 끊김이 없습니다.' },
-      { title: '오프라인 환경 지원', text: '브라우저 캐시 이후에는 인터넷 연결이 없는 환경에서도 동일하게 동작합니다.' }
+      { title: '연결이 끊겨도 작업 계속', text: '페이지를 한 번 열면 외부 API를 쓰지 않으므로, 이동 중 연결이 끊겨도 열어 둔 도구는 그대로 사용할 수 있습니다.' }
     ],
     allToolsTitle: '전체 개발자 도구 목록 (21종)',
     contactTitle: '질문이나 피드백이 있으신가요?',
@@ -2306,8 +2306,8 @@ const koPages: LocalizedPagesBundle = {
 
 const itPages: LocalizedPagesBundle = {
   home: {
-    title: 'JSON2X — Strumenti JSON e CSV Online Gratis per Sviluppatori (100% Locale)',
-    description: '21 strumenti JSON e CSV gratuiti eseguiti interamente nel browser senza inviare dati: formattatore, validatore RFC 8259, minificatore, confronto diff, albero JSON e convertitori CSV, YAML, XML, TOML, SQL, TypeScript e Zod.',
+    title: 'JSON2X — Strumenti JSON e CSV Gratis Online (100% Locale)',
+    description: '21 strumenti JSON e CSV gratis senza invii: formattatore, validatore RFC 8259, minificatore, diff, albero e convertitori CSV, YAML, XML, SQL, TS e Zod.',
     keywords: 'strumenti json online gratis, formattatore json sicuro nel browser, validatore json rfc 8259, convertire json in csv excel, json a typescript zod online, confronto json diff, visualizzatore albero json, suite utility json sviluppatori senza upload, formattare validare json locale senza login, convertitore json yaml xml toml sql gratis, generatore prisma drizzle graphql da json, esportare go rust python struct da json, aprire file json grandi con web worker, testare espressioni jsonpath online gratis',
     itemListName: 'JSON2X — Tutti gli Strumenti JSON e CSV',
     heroSectionAria: 'Introduzione JSON2X',
@@ -2433,7 +2433,7 @@ const itPages: LocalizedPagesBundle = {
   },
   toolsCatalog: {
     title: 'Catalogo dei 21 Strumenti JSON e CSV Online Gratis — JSON2X',
-    description: 'Elenco completo di 21 strumenti locali per JSON e CSV: formattatore, validatore, minificatore, diff checker, convertitori YAML/XML/TOML/SQL e generatori TypeScript, Zod, Prisma e GraphQL.',
+    description: '21 strumenti locali per JSON e CSV: formattatore, validatore, minificatore, diff, convertitori YAML/XML/TOML/SQL e generatori TypeScript, Zod e Prisma.',
     keywords: 'catalogo strumenti json gratis, utility sviluppatore json csv, generatore typescript zod prisma online, convertitore json yaml xml sql, elenco completo 21 strumenti json2x gratuiti, formattatore validatore minificatore diff checker, generatore modelli go rust python graphql, generatore dati mock json e tester jsonpath, esportazione csv excel utf-8 bom accenti, strumenti api locali conformi gdpr, convertitore json drizzle toml schema, visualizzatore albero json file pesanti, strumenti json offline pwa italia, suite completa payload api browser',
     schemaName: 'Suite di Strumenti JSON2X',
     badgeTemplate: 'Catalogo ({count} Utility)',
@@ -2444,7 +2444,7 @@ const itPages: LocalizedPagesBundle = {
     utilitiesUnit: 'Strumenti'
   },
   faq: {
-    title: 'Domande Frequenti (FAQ) Privacy, GDPR e Strumenti JSON | JSON2X',
+    title: 'FAQ Privacy, GDPR e Strumenti JSON | JSON2X',
     description: 'Risposte complete su elaborazione lato client, sicurezza GDPR, Web Worker, esportazione CSV con BOM per Excel e standard IETF RFC 8259.',
     keywords: 'faq json2x privacy, formattatore json sicuro gdpr senza server, limite file json browser, errore sintassi json rfc 8259, sicurezza chiavi api token jwt nel browser, csv excel lettere accentate utf-8 bom guida, elaborare file json 100mb con web worker, risolvere errore unexpected token virgola finale, uso commerciale aziendale gratuito json2x, usare strumenti json offline dietro vpn, differenza tra minificare e formattare json, licenza open source mit json2x, zero salvataggio dati memoria browser, appiattimento oggetti notazione a punto csv',
     badge: 'Affidabilità e Trasparenza',

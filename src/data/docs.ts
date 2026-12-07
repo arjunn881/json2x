@@ -1,10 +1,16 @@
 export interface DocFrontmatter {
+  /** On-page H1, breadcrumb label and TechArticle headline. */
   title: string;
+  /** Exact SERP <title> (45–58 chars, enforced by scripts/check-meta.mjs). Falls back to `title`. */
+  metaTitle?: string;
   description: string;
   category: string;
   tags: string[];
   author: string;
+  /** First published (datePublished). */
   date: string;
+  /** Last substantive update (dateModified); defaults to `date`. */
+  updated?: string;
   primaryTool: string;
 }
 
@@ -18,20 +24,24 @@ export const DOCS: DocItem[] = [
   {
     filename: 'rfc8259-json-specification.mdx',
     frontmatter: {
-      title: 'Complete RFC 8259 JSON Specification & Grammar Reference',
-      description: 'An authoritative developer reference on official RFC 8259 JSON syntax rules, primitive data types, string escaping, and number encoding.',
+      title: 'RFC 8259 JSON Spec: Visual Cheat Sheet & Live Validator',
+      metaTitle: 'RFC 8259 JSON Spec: Visual Cheat Sheet & Live Validator',
+      description: 'Skip the dense IETF text. Read complete RFC 8259 JSON syntax rules with valid/invalid examples, escaping tables, and a live compliance checker.',
       category: 'Format & Validate',
       tags: ['json', 'rfc8259', 'specification', 'syntax', 'validator'],
-      author: 'JSON2X Engineering Team',
+      author: 'JSON2X',
       date: '2026-08-16',
+      updated: '2026-12-07',
       primaryTool: 'json-validator'
     },
     markdown: `
-# Complete RFC 8259 JSON Specification & Grammar Reference
+# RFC 8259 JSON Spec: Visual Cheat Sheet & Live Validator
 
-JSON (JavaScript Object Notation) is governed by **IETF RFC 8259** and **ECMA-404**. It is a lightweight, text-based, language-independent data interchange format.
+JSON (JavaScript Object Notation) is governed by **IETF RFC 8259** and **ECMA-404**. It is a lightweight, text-based, language-independent data interchange format built around six core value types and strict grammar invariants.
 
 ## 1. Core Data Types in RFC 8259
+
+### Allowed Primitives
 
 RFC 8259 defines six fundamental primitive and structural data types:
 
@@ -52,9 +62,25 @@ RFC 8259 defines six fundamental primitive and structural data types:
 }
 \`\`\`
 
-## 2. String Escaping & Special Characters
+<div class="my-3"><a href="/tools/json-validator" class="btn btn--ghost btn--sm" data-rfc-payload='{"name":"JSON2X Enterprise API","version":2.4,"isActive":true,"metadata":null,"tags":["developer","tools","privacy-first"]}'>Test in Validator &rarr;</a></div>
 
-RFC 8259 mandates backslash (\`\\\`) escaping for special control characters:
+## 2. Unordered Collection Name/Value Pairs
+
+Per **RFC 8259 §4**, a JSON object is an **unordered collection** of zero or more name/value pairs, where a name is a double-quoted string and a value can be any JSON type. Parsers are not required to preserve member declaration order, and duplicate object names should never be emitted because behavior across decoders differs.
+
+| Construct | Valid RFC 8259 | Invalid Syntax |
+| :--- | :--- | :--- |
+| Quoted key | \`{"role": "admin"}\` | \`{role: "admin"}\` |
+| Member separator | \`{"a": 1, "b": 2}\` | \`{"a": 1, "b": 2,}\` |
+| Duplicate names | Unique member keys | \`{"id": 1, "id": 2}\` |
+
+<div class="my-3"><a href="/tools/json-validator" class="btn btn--ghost btn--sm" data-rfc-payload='{"a":1,"b":2,}'>Test in Validator &rarr;</a></div>
+
+## 3. String Escaping & Control Characters
+
+### String Escaping Rules
+
+Per **RFC 8259 §7**, all Unicode control characters (\`U+0000\` through \`U+001F\`) including literal tabs and newlines MUST be escaped inside double-quoted strings using backslash (\`\\\`) sequences:
 
 | Character | Escape Sequence | Description |
 | :--- | :--- | :--- |
@@ -68,7 +94,17 @@ RFC 8259 mandates backslash (\`\\\`) escaping for special control characters:
 | Tab | \`\\t\` | Horizontal tab |
 | Unicode code point | \`\\uXXXX\` | 4-hex digit Unicode hex |
 
-## 3. Strict RFC 8259 Parsing Rules
+<div class="my-3"><a href="/tools/json-validator" class="btn btn--ghost btn--sm" data-rfc-payload='{"escaped":"Line1\\nLine2\\t\\"ok\\""}'>Test in Validator &rarr;</a></div>
+
+## 4. Top-Level Array/Value Rules
+
+Per **RFC 8259 §2**, any JSON text can carry **any valid JSON value** at the top level — not only an object (\`{ }\`) or array (\`[ ]\`), but also a standalone string (\`"ok"\`), number (\`42\`), boolean (\`true\`), or \`null\`. Legacy RFC 4627 restricted root values to objects or arrays; modern RFC 8259 lifted that restriction.
+
+<div class="my-3"><a href="/tools/json-validator" class="btn btn--ghost btn--sm" data-rfc-payload='[{"id":1,"status":"active"},{"id":2,"status":"pending"}]'>Test in Validator &rarr;</a></div>
+
+## 5. Strict RFC 8259 Parsing Rules
+
+### Strict Grammar Rules (No Trailing Commas or Comments)
 
 1. **No Single Quotes:** Keys and string values must strictly use double quotes (\`"key": "value"\`).
 2. **No Trailing Commas:** A comma after the final element in an object or array causes a syntax violation.
@@ -76,7 +112,9 @@ RFC 8259 mandates backslash (\`\\\`) escaping for special control characters:
 4. **No Comments:** Comments (\`//\` or \`/* */\`) are prohibited under standard RFC 8259.
 5. **No Leading Zeros:** Numbers like \`0123\` or \`+42\` are invalid in JSON.
 
-## 4. Frequently Asked Questions
+<div class="my-3"><a href="/tools/json-validator" class="btn btn--ghost btn--sm" data-rfc-payload='/* comments disallowed in RFC 8259 */ {"trailingComma": true,}'>Test in Validator &rarr;</a></div>
+
+## 6. Frequently Asked Questions
 
 ### Why does JSON reject single quotes?
 RFC 8259 explicitly standardized on double quotes (\`"\`) to ensure absolute cross-platform interoperability across all programming language parsers (C, Java, Python, Go, Rust).
@@ -89,10 +127,11 @@ Client-side validation runs in the browser's JavaScript engine before network tr
     filename: 'json-formatting-and-linting-architecture.mdx',
     frontmatter: {
       title: 'JSON Formatting & Line-Level Linting Architecture',
-      description: 'In-depth guide on JSON pretty-printing algorithms, recursive AST indentation, syntax highlighting, and exact line/column error pinpointing.',
+      metaTitle: 'JSON Formatter Internals — Indentation & Error Pinpointing',
+      description: 'How JSON pretty-printing works: recursive indentation, syntax highlighting, and exact line and column reporting for "Unexpected token" errors. With code.',
       category: 'Format & Validate',
       tags: ['formatter', 'beautify', 'linter', 'ast', 'formatting'],
-      author: 'Staff Developer Tools Engineer',
+      author: 'JSON2X',
       date: '2026-08-16',
       primaryTool: 'json-formatter'
     },
@@ -144,10 +183,11 @@ function sortObjectKeys(obj) {
     filename: 'json-minification-performance.mdx',
     frontmatter: {
       title: 'High-Performance JSON Minification & Payload Compression',
-      description: 'Engineering guide on JSON payload minification, whitespace elimination algorithms, network bandwidth optimization, and HTTP compression interactions.',
+      metaTitle: 'JSON Minification Performance — Size vs Gzip Savings',
+      description: 'Engineering guide to JSON minification: whitespace-stripping algorithms, byte savings before and after Gzip, and when minifying API payloads pays off.',
       category: 'Format & Validate',
       tags: ['json', 'minification', 'performance', 'bandwidth', 'optimization'],
-      author: 'Staff Developer Tools Engineer',
+      author: 'JSON2X',
       date: '2026-08-16',
       primaryTool: 'json-minifier'
     },
@@ -181,10 +221,11 @@ Minification combined with Brotli or Gzip HTTP transfer compression yields up to
     filename: 'structural-json-diffing-algorithms.mdx',
     frontmatter: {
       title: 'Structural JSON Diffing & Semantic Comparison Algorithms',
-      description: 'Deep-dive into structural JSON diff algorithms, key ordering normalization, LCS diff engines, and visual delta rendering.',
+      metaTitle: 'Semantic JSON Diff Algorithms — Key Order & LCS Arrays',
+      description: 'How structural JSON diffing works: key-order normalization, LCS array matching, and type-change detection that remove false positives in CI. With code.',
       category: 'Format & Validate',
       tags: ['diff', 'comparison', 'algorithms', 'json-diff'],
-      author: 'Staff Developer Tools Engineer',
+      author: 'JSON2X',
       date: '2026-08-16',
       primaryTool: 'json-diff'
     },
@@ -221,10 +262,11 @@ type Delta = {
     filename: 'json-to-csv-flattening-mechanics.mdx',
     frontmatter: {
       title: 'JSON to CSV Flattening Mechanics & Dot-Notation Mapping',
-      description: 'Complete guide on converting nested JSON object arrays to RFC 4180 CSV tables with dot-notation column flattening and delimiter controls.',
+      metaTitle: 'JSON to CSV Flattening — Dot-Notation Column Mapping',
+      description: 'How nested JSON arrays flatten into RFC 4180 CSV: dot-notation column names, array handling, delimiter choice, and quoting rules. Worked examples and code.',
       category: 'Data Converters',
       tags: ['json-to-csv', 'csv', 'converter', 'export', 'data-engineering'],
-      author: 'Staff Developer Tools Engineer',
+      author: 'JSON2X',
       date: '2026-08-16',
       primaryTool: 'json-to-csv'
     },
@@ -264,10 +306,11 @@ Fields containing commas, line breaks, or double quotes must be wrapped in doubl
     filename: 'csv-to-json-parsing-and-type-inference.mdx',
     frontmatter: {
       title: 'CSV to JSON Parsing & Automatic Type Inference',
-      description: 'Comprehensive guide to parsing RFC 4180 CSV documents, auto-detecting delimiters, and inferring boolean, integer, float, and null types.',
+      metaTitle: 'CSV to JSON Parsing — RFC 4180 & Type Inference Rules',
+      description: 'How RFC 4180 CSV is parsed into typed JSON: delimiter auto-detection, quoted fields, and boolean, integer, float, and null inference, with code examples.',
       category: 'Data Converters',
       tags: ['csv-to-json', 'csv', 'parser', 'type-inference', 'converter'],
-      author: 'Staff Developer Tools Engineer',
+      author: 'JSON2X',
       date: '2026-08-16',
       primaryTool: 'csv-to-json'
     },
@@ -301,10 +344,11 @@ Since CSV is pure un-typed text, the engine inspects values against regex patter
     filename: 'json-to-yaml-serialization-rules.mdx',
     frontmatter: {
       title: 'JSON to YAML Serialization & Formatting Guide',
-      description: 'Technical reference on converting JSON structures to clean YAML 1.2 configuration files with custom indentation and block scalar formatting.',
+      metaTitle: 'JSON to YAML 1.2 Serialization — Indentation & Quoting',
+      description: 'How JSON serializes to clean YAML 1.2 for Kubernetes and CI configs: 2-space indentation, block scalars, and the quoting rules that keep values typed.',
       category: 'Data Converters',
       tags: ['json-to-yaml', 'yaml', 'kubernetes', 'docker', 'devops'],
-      author: 'Staff Developer Tools Engineer',
+      author: 'JSON2X',
       date: '2026-08-16',
       primaryTool: 'json-to-yaml'
     },
@@ -339,10 +383,11 @@ Multiline strings in JSON (with \`\\n\`) serialize into clean YAML block scalars
     filename: 'json-to-xml-mapping-and-attributes.mdx',
     frontmatter: {
       title: 'JSON to XML Mapping, Root Elements & Attribute Syntax',
-      description: 'Engineering guide on converting JSON hierarchies to valid XML documents, managing root tags, XML declaration headers, and attribute prefixes.',
+      metaTitle: 'JSON to XML Mapping — Root Elements & Attribute Syntax',
+      description: 'How JSON hierarchies become valid XML: root element choice, repeated array items, attribute prefixes, entity escaping, and XML declarations. With examples.',
       category: 'Data Converters',
       tags: ['json-to-xml', 'xml', 'soap', 'rss', 'markup'],
-      author: 'Staff Developer Tools Engineer',
+      author: 'JSON2X',
       date: '2026-08-16',
       primaryTool: 'json-to-xml'
     },
@@ -374,10 +419,11 @@ While modern web applications utilize JSON, enterprise SOAP services, legacy fin
     filename: 'json-to-toml-specification-guide.mdx',
     frontmatter: {
       title: 'JSON to TOML Transformation & Config Engineering',
-      description: 'Developer guide to transforming JSON documents into TOML v1.0.0 configurations for Rust Cargo, Python pyproject.toml, and Hugo static sites.',
+      metaTitle: 'JSON to TOML v1.0.0 Mapping — Tables, Arrays & Configs',
+      description: 'How JSON maps to TOML v1.0.0: tables, arrays of tables, and inline tables for Rust Cargo.toml, Python pyproject.toml, and Hugo. Copy-paste examples.',
       category: 'Data Converters',
       tags: ['json-to-toml', 'toml', 'rust', 'cargo', 'python'],
-      author: 'Staff Developer Tools Engineer',
+      author: 'JSON2X',
       date: '2026-08-16',
       primaryTool: 'json-to-toml'
     },
@@ -408,10 +454,11 @@ tokio = { version = "1.35", features = ["full"] }
     filename: 'json-to-sql-schema-inference-ddl.mdx',
     frontmatter: {
       title: 'JSON to SQL Schema Inference, DDL & INSERT Generation',
-      description: 'Learn how to generate relational SQL CREATE TABLE schemas and INSERT statement migrations from JSON object collections.',
+      metaTitle: 'JSON to SQL — Infer CREATE TABLE DDL & INSERT Statements',
+      description: 'How JSON objects map to relational SQL: column type inference, CREATE TABLE DDL, and escaped INSERT statements for PostgreSQL, MySQL, and SQLite.',
       category: 'Data Converters',
       tags: ['json-to-sql', 'sql', 'postgres', 'mysql', 'sqlite', 'database'],
-      author: 'Staff Developer Tools Engineer',
+      author: 'JSON2X',
       date: '2026-08-16',
       primaryTool: 'json-to-sql'
     },
@@ -446,10 +493,11 @@ INSERT INTO users (id, name, email, is_active) VALUES
     filename: 'json-multi-converter-architecture.mdx',
     frontmatter: {
       title: '7-in-1 JSON Multi-Converter Architecture & AST Pipelines',
-      description: 'Technical architecture of the 7-in-1 JSON multi-converter: simultaneous synthesis of TypeScript, Zod, Mongoose, SQL, OpenAPI 3.0, and mock data.',
+      metaTitle: 'JSON Multi-Converter Architecture — One Parse, 7 Outputs',
+      description: 'How one JSON parse feeds seven generators: TypeScript, Zod, Mongoose, SQL DDL, JSON Schema, OpenAPI 3.0, and mock data. Pipeline design with examples.',
       category: 'Code & Schema',
       tags: ['json-converter', 'multi-converter', 'typescript', 'zod', 'openapi', 'mongoose'],
-      author: 'Staff Developer Tools Engineer',
+      author: 'JSON2X',
       date: '2026-08-16',
       primaryTool: 'json-converter'
     },
@@ -483,10 +531,11 @@ interface TypeNode {
     filename: 'typescript-zod-generation-guide.mdx',
     frontmatter: {
       title: 'TypeScript Interface & Zod Schema Generation Guide',
-      description: 'Step-by-step tutorial on converting raw JSON API responses into strongly-typed TypeScript declarations and runtime Zod validation schemas.',
+      metaTitle: 'JSON to TypeScript & Zod Schemas — z.infer Code Guide',
+      description: 'Turn raw JSON API responses into TypeScript interfaces and runtime Zod schemas. Covers optional vs nullable fields, z.infer, and nested arrays, with code.',
       category: 'Code & Schema',
       tags: ['typescript', 'zod', 'schema', 'api', 'types'],
-      author: 'Staff Developer Tools Engineer',
+      author: 'JSON2X',
       date: '2026-08-16',
       primaryTool: 'json-to-ts'
     },
@@ -538,10 +587,11 @@ export type UserProfile = z.infer<typeof UserProfileSchema>;
     filename: 'json-to-code-models-go-rust-python.mdx',
     frontmatter: {
       title: 'Generating Idiomatic Code Models: Go, Rust & Python',
-      description: 'Technical guide on synthesizing strongly-typed Go structs with json tags, Rust Serde models with derive macros, and Python Pydantic BaseModel classes.',
+      metaTitle: 'JSON to Go Structs, Rust Serde & Pydantic — Code Guide',
+      description: 'Generate idiomatic Go structs with json tags, Rust Serde models with derive macros, and Python Pydantic BaseModel classes from JSON. Code included.',
       category: 'Code & Schema',
       tags: ['json-to-code', 'go', 'golang', 'rust', 'serde', 'python', 'pydantic'],
-      author: 'Staff Developer Tools Engineer',
+      author: 'JSON2X',
       date: '2026-08-16',
       primaryTool: 'json-to-code'
     },
@@ -598,10 +648,11 @@ class UserPayload(BaseModel):
     filename: 'json-schema-draft-07-inference.mdx',
     frontmatter: {
       title: 'JSON Schema Draft-07 Automated Inference & Validation',
-      description: 'Deep dive into Draft-07 JSON Schema inference, required properties detection, format validators (email, uri, date-time), and contract testing.',
+      metaTitle: 'JSON Schema Draft-07 Inference — Required, Types & Formats',
+      description: 'How Draft-07 JSON Schema is inferred from samples: required-property detection, type unions, and email, uri, and date-time formats. Copy-paste examples.',
       category: 'Code & Schema',
       tags: ['json-schema', 'schema', 'draft-07', 'validation', 'api-contracts'],
-      author: 'Staff Developer Tools Engineer',
+      author: 'JSON2X',
       date: '2026-08-16',
       primaryTool: 'schema'
     },
@@ -638,10 +689,11 @@ The schema generator detects string formats automatically:
     filename: 'synthetic-json-mock-generation.mdx',
     frontmatter: {
       title: 'Generating Realistic Synthetic Mock JSON Datasets',
-      description: 'Complete guide on generating high-fidelity synthetic JSON datasets for API testing, frontend state mockups, and benchmarking without PII compliance risk.',
+      metaTitle: 'Synthetic JSON Mock Data — Zero-PII Test Fixture Guide',
+      description: 'Generate realistic synthetic JSON for API tests, UI mockups, and benchmarks: UUIDs, ISO 8601 dates, and relational IDs with zero real PII. Code included.',
       category: 'Code & Schema',
       tags: ['json-mock-generator', 'mock', 'synthetic-data', 'testing', 'api'],
-      author: 'Staff Developer Tools Engineer',
+      author: 'JSON2X',
       date: '2026-08-16',
       primaryTool: 'json-mock-generator'
     },
@@ -673,10 +725,11 @@ Real-world API testing and frontend prototyping require realistic mock datasets 
     filename: 'jsonpath-syntax-and-evaluator-engine.mdx',
     frontmatter: {
       title: 'JSONPath Query Syntax & Real-Time Evaluator Guide',
-      description: 'Comprehensive developer manual on JSONPath expressions (RFC 9535), recursive descent operators, slice notations, and filter expressions.',
+      metaTitle: 'JSONPath Syntax Reference (RFC 9535) — Filters & Slices',
+      description: 'JSONPath per RFC 9535: root $, recursive descent, wildcards, array slices, and filter expressions, with copy-paste queries and a live evaluator.',
       category: 'Query & Inspection',
       tags: ['jsonpath', 'query', 'filter', 'evaluator', 'rfc9535'],
-      author: 'Staff Developer Tools Engineer',
+      author: 'JSON2X',
       date: '2026-08-16',
       primaryTool: 'jsonpath'
     },
@@ -714,10 +767,11 @@ $.orders[-2:]
     filename: 'json-tree-viewer-virtualization.mdx',
     frontmatter: {
       title: 'JSON Tree Viewer Architecture & DOM Virtualization',
-      description: 'Engineering guide on building collapsible, searchable interactive JSON tree diagrams with node counts, depth management, and memory virtualization.',
+      metaTitle: 'JSON Tree Viewer Virtualization — Render Huge Payloads',
+      description: 'How to render multi-megabyte JSON as a collapsible tree: DOM virtualization, lazy node expansion, depth limits, and search that keep the UI responsive.',
       category: 'Query & Inspection',
       tags: ['json-tree-viewer', 'viewer', 'tree', 'virtualization', 'dom'],
-      author: 'Staff Developer Tools Engineer',
+      author: 'JSON2X',
       date: '2026-08-16',
       primaryTool: 'viewer'
     },
@@ -740,10 +794,11 @@ The search engine traverses node keys and primitive values, automatically expand
     filename: 'parsing-large-json-web-workers.mdx',
     frontmatter: {
       title: 'Parsing 100MB+ JSON Payloads with Web Workers',
-      description: 'Developer guide on offloading heavy JSON parsing and streaming tokenization to dedicated background Web Workers to maintain 60FPS UI performance.',
+      metaTitle: 'Parse 100MB+ JSON with Web Workers — No UI Freezes',
+      description: 'Offload JSON.parse and streaming tokenization to a Web Worker so 100MB+ payloads never block the main thread. postMessage patterns and copy-paste code.',
       category: 'Performance Notes',
       tags: ['web-workers', 'performance', 'parsing', 'javascript'],
-      author: 'Staff Developer Tools Engineer',
+      author: 'JSON2X',
       date: '2026-08-16',
       primaryTool: 'json-formatter'
     },

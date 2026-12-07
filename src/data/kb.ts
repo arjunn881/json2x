@@ -20,21 +20,58 @@ export interface KbTopic {
 export const KB_TOPICS: KbTopic[] = [
   {
     slug: 'json-errors',
-    title: 'JSON Errors Troubleshooting Guide & Line-by-Line Fixes',
+    title: 'Fix JSON Syntax Errors — Every Parse Error & Its Fix',
     h1: 'Complete JSON Syntax Error Reference',
     category: 'Troubleshooting',
-    metaDesc: 'Comprehensive guide to diagnosing and fixing JSON syntax errors including unexpected tokens, trailing commas, invalid characters, and unclosed quotes.',
+    metaDesc: 'Fix "Unexpected token", "Unexpected end of JSON input", trailing commas, and unclosed quotes. Each JSON parse error with its cause and a copy-paste fix.',
     primaryTool: 'json-validator',
     keywords: 'json errors, fix json syntax error, unexpected token json, trailing comma json',
+    answer: 'Almost every JSON parse error comes from one of eight faults: an HTML or empty response parsed as JSON, single quotes, unquoted keys, a trailing comma, a comment, an unescaped control character in a string, a non-JSON value such as undefined or NaN, or a document cut off before its closing bracket. The error message names the position; the table below maps each message to its fix.',
     content: `
       <h2>Diagnosing Common JSON Syntax Errors</h2>
-      <p>JSON parse errors occur when data fails strict RFC 8259 syntax validation. Because JSON is commonly passed through network payloads, single-character syntax errors can break client applications.</p>
-      <h3>Most Frequent Error Types:</h3>
-      <ul>
-        <li><strong>SyntaxError: Unexpected token:</strong> Triggered by single quotes, unquoted keys, or missing colons.</li>
-        <li><strong>Trailing Comma in Array or Object:</strong> Strict JSON disallows commas after the final element.</li>
-        <li><strong>Unescaped Control Characters:</strong> Newlines and raw tabs inside strings must be escaped as <code>\\n</code> or <code>\\t</code>.</li>
-      </ul>
+      <p>JSON parse errors occur when text fails strict RFC 8259 syntax. JSON has far fewer rules than JavaScript, so text that looks fine to a developer, such as an object literal copied from source code, is often invalid JSON. Every parser stops at the first character it cannot accept and reports that position, which is why the same root cause produces different messages in Chrome, Firefox, Python or Go.</p>
+
+      <h3>Error Messages Mapped to Their Cause</h3>
+      <p>Find the message you are seeing, then jump to the fix. Wording varies by runtime and version; the cause does not.</p>
+      <table>
+        <thead><tr><th>Message (runtime)</th><th>Usual cause</th><th>Fix</th></tr></thead>
+        <tbody>
+          <tr><td><code>Unexpected token '&lt;', "&lt;!DOCTYPE "... is not valid JSON</code> (Chrome, Node.js)</td><td>An HTML page, usually a 404, 500 or login redirect, was parsed as JSON</td><td>Check <code>response.ok</code> and the <code>Content-Type</code> header before parsing</td></tr>
+          <tr><td><code>Unexpected end of JSON input</code> (Chrome, Node.js, Go)</td><td>Empty string, empty response body, or a truncated document</td><td>Guard against empty bodies; find the unclosed <code>{</code> or <code>[</code></td></tr>
+          <tr><td><code>Expected double-quoted property name</code> (Chrome, Node.js)</td><td>Trailing comma before <code>}</code>, or an unquoted or single-quoted key</td><td>Remove the last comma; wrap every key in double quotes</td></tr>
+          <tr><td><code>Bad control character in string literal</code> (Chrome, Node.js)</td><td>A raw newline or tab inside a string</td><td>Escape it as <code>\\n</code> or <code>\\t</code>, or build the JSON with <code>JSON.stringify</code></td></tr>
+          <tr><td><code>JSON.parse: unexpected character at line 1 column 1</code> (Firefox)</td><td>Same as the HTML case above, or a byte order mark</td><td>Inspect the raw response body; strip a leading BOM</td></tr>
+          <tr><td><code>JSON Parse error: Unrecognized token '&lt;'</code> (Safari)</td><td>HTML or another non-JSON body</td><td>Same as the HTML case</td></tr>
+          <tr><td><code>Expecting value: line 1 column 1 (char 0)</code> (Python)</td><td>Empty input or a non-JSON body</td><td>Print <code>repr(text[:200])</code> before calling <code>json.loads</code></td></tr>
+          <tr><td><code>Expecting property name enclosed in double quotes</code> (Python)</td><td>Single-quoted keys or a trailing comma</td><td>Quote keys with <code>"</code>; for Python dict text use <code>ast.literal_eval</code>, not <code>json.loads</code></td></tr>
+          <tr><td><code>Extra data: line N column M</code> (Python)</td><td>Two JSON documents back to back, such as JSON Lines</td><td>Parse line by line, or wrap the values in an array</td></tr>
+          <tr><td><code>invalid character '&lt;' looking for beginning of value</code> (Go)</td><td>HTML or plain text where JSON was expected</td><td>Check the status code before <code>json.Unmarshal</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>The Eight Root Causes</h3>
+      <ol>
+        <li><strong>A non-JSON response:</strong> the server returned an error page, a redirect to a login form, or plain text. The parser fails on the very first character, position 0. See <a href="/kb/json-unexpected-token">Unexpected token in JSON</a>.</li>
+        <li><strong>Empty or truncated input:</strong> a 204 No Content response, an empty file, or a stream cut off mid-document. See <a href="/kb/json-unexpected-end-of-input">Unexpected end of JSON input</a>.</li>
+        <li><strong>Single quotes:</strong> JSON strings, keys included, must use double quotes.</li>
+        <li><strong>Unquoted keys:</strong> <code>{name: "Alice"}</code> is a valid JavaScript object literal but invalid JSON.</li>
+        <li><strong>Trailing commas:</strong> a comma after the last array item or object member is rejected.</li>
+        <li><strong>Comments:</strong> neither <code>//</code> nor <code>/* */</code> exist in JSON. Config formats that allow them are JSONC or JSON5, not JSON.</li>
+        <li><strong>Unescaped characters in strings:</strong> raw newlines, tabs and other control characters below U+0020 must be escaped, as must <code>"</code> and <code>\\</code>. See <a href="/kb/json-escaping">JSON escaping</a>.</li>
+        <li><strong>Values JSON does not have:</strong> <code>undefined</code>, <code>NaN</code>, <code>Infinity</code>, dates, and functions. Use <code>null</code>, a number, or an ISO 8601 string instead.</li>
+      </ol>
+
+      <h3>A Debugging Routine That Always Works</h3>
+      <ol>
+        <li>Log the raw text, not the parsed value: the first 200 characters usually reveal an HTML page or an empty body immediately.</li>
+        <li>Check the HTTP status and the <code>Content-Type</code> header. JSON APIs answer with <code>application/json</code>.</li>
+        <li>Paste the text into the <a href="/tools/json-validator">JSON Validator</a>. It reports the exact line and column of the first fault, which is more precise than the character offset most runtimes print.</li>
+        <li>Fix the first error, then validate again: a single missing quote can produce a cascade of later errors that disappear once it is fixed.</li>
+        <li>If you generate JSON yourself, stop concatenating strings and use the language serializer (<code>JSON.stringify</code>, <code>json.dumps</code>, <code>json.Marshal</code>), which cannot produce invalid syntax.</li>
+      </ol>
+
+      <h3>Preventing Parse Errors in Production</h3>
+      <p>Wrap every parse of external input in error handling, and treat a parse failure as a data problem to log with context rather than a crash. Validate structure as well as syntax: a payload can be valid JSON and still miss required fields, which a <a href="/tools/json-schema-generator">JSON Schema</a> or a <a href="/tools/json-to-zod">Zod schema</a> catches at the boundary. For configuration files, run a JSON lint step in CI so a stray comma never reaches a deploy.</p>
     `,
     codeExample: `// Invalid JSON
 {
@@ -49,15 +86,17 @@ export const KB_TOPICS: KbTopic[] = [
 }`,
     faqs: [
       { q: 'Why does JSON throw an unexpected token error?', a: 'Unexpected token errors happen when a JSON parser finds single quotes, unquoted keys, or invalid characters not allowed by RFC 8259.' },
-      { q: 'Can I use trailing commas in JSON?', a: 'No. Unlike JavaScript object literals, strict JSON forbids trailing commas.' }
+      { q: 'Can I use trailing commas in JSON?', a: 'No. Unlike JavaScript object literals, strict JSON forbids trailing commas.' },
+      { q: 'Why does the same JSON error read differently in Chrome, Firefox and Python?', a: 'Each parser words its errors differently and reports position differently: V8 prints a character offset, Firefox and Python print a line and column. The underlying fault, such as a trailing comma or an HTML body, is the same.' },
+      { q: 'Is a JSON file with comments invalid?', a: 'Yes for standard JSON parsers. Comments are allowed only in variants such as JSONC (used by VS Code settings) and JSON5, which need their own parsers.' }
     ]
   },
   {
     slug: 'json-tutorials',
-    title: 'JSON Developer Tutorials & Data Engineering Guide',
+    title: 'JSON Tutorials — Parse, Convert & Validate with Code',
     h1: 'Mastering JSON Data Workflows & Pipelines',
     category: 'Tutorials',
-    metaDesc: 'Step-by-step developer tutorials on parsing, formatting, converting, and validating JSON data for REST APIs, microservices, and databases.',
+    metaDesc: 'Step-by-step JSON tutorials with copy-paste code: parse API responses, convert JSON to CSV or SQL, generate TypeScript types, and validate payloads.',
     primaryTool: 'json-formatter',
     keywords: 'json tutorials, learn json, json step-by-step guide, backend json pipeline',
     content: `
@@ -84,10 +123,10 @@ async function fetchPayload(url) {
   },
   {
     slug: 'json-examples',
-    title: 'JSON Examples & Sample Payloads for API Testing',
+    title: 'JSON Examples — Copy-Paste Sample Payloads for Testing',
     h1: 'Real-World JSON Code Examples & Structures',
     category: 'Examples',
-    metaDesc: 'Copy-paste valid JSON examples including user objects, product lists, nested arrays, configuration files, and REST API response payloads.',
+    metaDesc: 'Copy-paste valid JSON examples: user objects, product lists, nested arrays, config files, and REST API responses. Every sample is RFC 8259 compliant.',
     primaryTool: 'json-formatter',
     keywords: 'json examples, json sample payloads, valid json snippet, api payload example',
     content: `
@@ -117,10 +156,10 @@ async function fetchPayload(url) {
   },
   {
     slug: 'json-keywords',
-    title: 'JSON Reserved Keywords & Syntax Rules',
+    title: 'JSON Literals — true, false, null & Reserved Syntax Rules',
     h1: 'Understanding JSON Keywords & Literals',
     category: 'Reference',
-    metaDesc: 'Learn about JSON literal values: true, false, null, numbers, strings, and object keys under RFC 8259 guidelines.',
+    metaDesc: 'Which literals are valid JSON under RFC 8259: true, false, null, numbers, and strings. Why undefined, NaN, and comments break parsers, with fixes.',
     primaryTool: 'json-validator',
     keywords: 'json keywords, json literals, json true false null, json syntax reference',
     content: `
@@ -144,10 +183,10 @@ async function fetchPayload(url) {
   },
   {
     slug: 'json-arrays',
-    title: 'JSON Arrays Guide — Syntax, Nesting & Manipulation',
+    title: 'JSON Arrays — Syntax, Nesting & Array of Objects Code',
     h1: 'Working with JSON Arrays',
     category: 'Structures',
-    metaDesc: 'Master JSON arrays: ordered lists of values, array of objects, multidimensional arrays, and CSV export strategies.',
+    metaDesc: 'JSON array syntax explained: arrays of objects, nested and multidimensional arrays, looping in JavaScript and Python, and exporting arrays to CSV.',
     primaryTool: 'json-to-csv',
     keywords: 'json array, array of objects json, nested json array, json to csv array',
     content: `
@@ -170,10 +209,10 @@ async function fetchPayload(url) {
   },
   {
     slug: 'json-objects',
-    title: 'JSON Objects Reference — Key-Value Pairs & Schemas',
+    title: 'JSON Objects — Key-Value Syntax, Nesting & Valid Keys',
     h1: 'Mastering JSON Objects',
     category: 'Structures',
-    metaDesc: 'Complete guide to JSON objects: key-value pairs, nested structures, valid keys, and schema definition techniques.',
+    metaDesc: 'JSON object syntax explained: key-value pairs, valid key rules, nested objects, and defining object shapes with JSON Schema. Valid and invalid examples.',
     primaryTool: 'json-schema-generator',
     keywords: 'json object, json key value pair, nested json object, json structure',
     content: `
@@ -193,10 +232,10 @@ async function fetchPayload(url) {
   },
   {
     slug: 'json-validation',
-    title: 'JSON Validation Best Practices & Online Syntax Checkers',
+    title: 'JSON Validation — Syntax Checks vs Schema Validation',
     h1: 'Automated JSON Validation',
     category: 'Validation',
-    metaDesc: 'Learn how JSON validation works. Check payload syntax, enforce draft-07 schemas, and pinpoint errors at runtime.',
+    metaDesc: 'Validate JSON in two layers: RFC 8259 syntax checks that pinpoint the error line, then Draft-07 schema rules for types and required fields. With examples.',
     primaryTool: 'json-validator',
     keywords: 'json validation, validate json online, json schema validator, json error checker',
     content: `
@@ -218,10 +257,10 @@ function isValidJson(text) {
   },
   {
     slug: 'json-escaping',
-    title: 'JSON Escaping Rules — Quotes, Newlines & Special Characters',
+    title: 'JSON Escaping Rules — Quotes, Backslashes & Unicode',
     h1: 'Proper Character Escaping in JSON',
     category: 'Formatting',
-    metaDesc: 'How to escape quotes, backslashes, control characters, and Unicode sequences in valid JSON strings, with a reference list and a copy-paste example.',
+    metaDesc: 'Escape double quotes, backslashes, newlines, control characters, and Unicode sequences in JSON strings. Full RFC 8259 escape table and copy-paste examples.',
     primaryTool: 'json-formatter',
     keywords: 'json escaping, escape double quotes in json, json newline escape, json unicode sequence',
     content: `
@@ -244,10 +283,10 @@ function isValidJson(text) {
   },
   {
     slug: 'json-formatting',
-    title: 'JSON Formatting Guide — Pretty Print & Indentation Rules',
+    title: 'JSON Formatting Guide — 2 vs 4 Space Indent & Pretty Print',
     h1: 'Formatting & Prettifying JSON',
     category: 'Formatting',
-    metaDesc: 'How to format JSON with 2-space or 4-space indentation for readable code reviews and API debugging, plus a free browser-based JSON formatter.',
+    metaDesc: 'Format JSON with 2- or 4-space indentation for readable code reviews and API debugging. Code for JSON.stringify and Python json.dumps included.',
     primaryTool: 'json-formatter',
     keywords: 'json formatting, format json online, pretty print json, indent json 2 spaces',
     content: `
@@ -262,10 +301,10 @@ const pretty = JSON.stringify(data, null, 2);`,
   },
   {
     slug: 'json-to-sql-guide',
-    title: 'JSON to SQL Schema & Query Generation Guide',
+    title: 'JSON to SQL Guide — CREATE TABLE & INSERT Generation',
     h1: 'Converting JSON to SQL DDL and DML Queries',
     category: 'Databases',
-    metaDesc: 'Complete engineering guide to parsing JSON objects into SQL CREATE TABLE DDL schemas and INSERT INTO DML statements for PostgreSQL, MySQL, and SQLite.',
+    metaDesc: 'Turn JSON objects into SQL CREATE TABLE DDL and INSERT statements for PostgreSQL, MySQL, and SQLite. Type-mapping rules, escaping, and copy-paste output.',
     primaryTool: 'json-to-sql',
     keywords: 'json to sql, convert json to sql table, postgresql json create table, mysql json insert, sqlite json conversion',
     content: `
@@ -294,10 +333,10 @@ INSERT INTO "users" ("id", "name", "is_admin", "created_at") VALUES (101, 'Alice
   },
   {
     slug: 'json-to-code-guide',
-    title: 'JSON to Go, Rust & Python Struct Generator Guide',
+    title: 'JSON to Go, Rust & Python Models — Generator Guide',
     h1: 'Generating Strongly-Typed Backend Models from JSON',
     category: 'Backend',
-    metaDesc: 'Learn how to generate strongly-typed Go structs, Rust Serde structs, and Python Pydantic models from raw JSON payloads with client-side privacy.',
+    metaDesc: 'Generate Go structs with json tags, Rust Serde structs, and Python Pydantic models from raw JSON. Type-mapping rules and copy-paste output included.',
     primaryTool: 'json-to-code',
     keywords: 'json to go struct, json to rust serde, json to python pydantic, backend model generator, json type inference',
     content: `
@@ -324,10 +363,10 @@ type AutoGenerated struct {
   },
   {
     slug: 'json-mock-generator-guide',
-    title: 'Synthetic JSON Mock Data Generator & API Testing Guide',
+    title: 'JSON Mock Data Guide — Fake Users, Orders & Event Logs',
     h1: 'Generating Synthetic JSON Datasets for API Testing',
     category: 'Testing',
-    metaDesc: 'Developer guide to generating synthetic JSON mock data for users, products, transactions, and logs to test REST APIs without leaking PII.',
+    metaDesc: 'Generate synthetic JSON mock data for users, products, transactions, and logs to test REST APIs without leaking PII. Copy-paste fixture examples.',
     primaryTool: 'json-mock-generator',
     keywords: 'json mock generator, fake json dataset, synthetic test data, mock api payload, dummy json generator',
     content: `
@@ -359,10 +398,10 @@ type AutoGenerated struct {
   },
   {
     slug: 'json-parsing',
-    title: 'High-Performance JSON Parsing & Memory Management',
+    title: 'JSON Parsing Performance — Streaming & Web Workers',
     h1: 'JSON Parsing Engine Architecture',
     category: 'Performance',
-    metaDesc: 'Technical overview of JSON parsing: streaming tokenizers, Web Worker threading, and memory optimization for large payloads.',
+    metaDesc: 'Parse large JSON without freezing the UI or running out of memory: streaming tokenizers, Web Worker offloading, and memory tuning for big payloads.',
     primaryTool: 'json-formatter',
     keywords: 'json parsing, fast json parser, web worker json, json parse memory limits',
     content: `
@@ -378,10 +417,10 @@ worker.postMessage(rawJsonString);`,
   },
   {
     slug: 'json-apis',
-    title: 'REST & GraphQL JSON API Design Standards',
+    title: 'JSON API Design — REST & GraphQL Payload Standards',
     h1: 'Designing JSON APIs',
     category: 'APIs',
-    metaDesc: 'Best practices for designing REST and GraphQL JSON APIs: status codes, envelope patterns, and content-type headers.',
+    metaDesc: 'Design REST and GraphQL JSON APIs well: status codes, envelope vs bare responses, error objects, and Content-Type headers, with payload examples.',
     primaryTool: 'typescript-generator',
     keywords: 'json apis, rest api json format, graphql json response, json api specification',
     content: `
@@ -403,10 +442,10 @@ worker.postMessage(rawJsonString);`,
   },
   {
     slug: 'json-schema',
-    title: 'JSON Schema Draft-07 Guide & Generator',
+    title: 'JSON Schema Draft-07 Guide — Validate API Payloads',
     h1: 'JSON Schema Specification & Generation',
     category: 'Schemas',
-    metaDesc: 'How to define, generate, and validate Draft-07 JSON Schemas for reliable API contracts, with a worked example and a free online schema generator.',
+    metaDesc: 'Define, generate, and validate Draft-07 JSON Schemas for API contracts: type, required, properties, and format keywords, with a worked example to copy.',
     primaryTool: 'json-schema-generator',
     keywords: 'json schema, generate json schema, draft-07 json schema, json type validation',
     content: `
@@ -427,10 +466,10 @@ worker.postMessage(rawJsonString);`,
   },
   {
     slug: 'jsonpath',
-    title: 'JSONPath Expression Reference & Query Tester',
+    title: 'JSONPath Syntax Cheat Sheet — $, .., Filters & Slices',
     h1: 'Querying Data with JSONPath',
     category: 'Querying',
-    metaDesc: 'JSONPath syntax reference: the root $ operator, wildcard selectors, array slicing, and filter expressions — with query examples and a free online tester.',
+    metaDesc: 'JSONPath cheat sheet: the root $ operator, wildcards, recursive descent, array slices, and filter expressions, with copy-paste queries and a live tester.',
     primaryTool: 'jsonpath',
     keywords: 'jsonpath, jsonpath evaluator, query json online, jsonpath expression example',
     content: `
@@ -446,10 +485,10 @@ $.store.book[?(@.price < 10)] // Filter books under $10`,
   },
   {
     slug: 'rest-api-json',
-    title: 'REST API JSON Payloads — Performance & Optimization',
+    title: 'REST API JSON Payloads — Shrink Size & Speed Responses',
     h1: 'Optimizing REST API JSON Payloads',
     category: 'APIs',
-    metaDesc: 'Optimize REST API JSON payloads for mobile and web: payload minification, gzip compression, and field filtering.',
+    metaDesc: 'Cut REST API JSON payload size for mobile and web clients: field filtering, minification, and gzip compression, with before-and-after examples.',
     primaryTool: 'json-minifier',
     keywords: 'rest api json, minified api response, json payload size, optimize rest api',
     content: `
@@ -460,15 +499,15 @@ $.store.book[?(@.price < 10)] // Filter books under $10`,
 // Unminified (112 bytes) vs Minified (52 bytes)
 {"status":200,"message":"OK"}`,
     faqs: [
-      { q: 'How much bandwidth does JSON minification save?', a: 'Minification typically saves 20% to 40% of uncompressed byte size.' }
+      { q: 'How much smaller does minification make an API response?', a: 'Minification typically saves 20% to 40% of uncompressed byte size.' }
     ]
   },
   {
     slug: 'nested-json',
-    title: 'Nested JSON Structures — Flattening & Tree Traversal',
+    title: 'Nested JSON — Traverse, Flatten & View Deep Objects',
     h1: 'Handling Deeply Nested JSON',
     category: 'Structures',
-    metaDesc: 'Working with deeply nested JSON: collapsible tree navigation, recursive parsing, and flattening to CSV — with a free browser-based JSON tree viewer.',
+    metaDesc: 'Work with deeply nested JSON: recursive traversal, collapsible tree navigation, and flattening to dot-notation columns for CSV, with a local tree viewer.',
     primaryTool: 'json-tree-viewer',
     keywords: 'nested json, flatten nested json, deep json tree, traverse json object',
     content: `
@@ -488,10 +527,10 @@ $.store.book[?(@.price < 10)] // Filter books under $10`,
   },
   {
     slug: 'pretty-print',
-    title: 'Pretty Print JSON Online — Instant Beautification',
+    title: 'Pretty Print JSON — Indent Minified JSON in One Paste',
     h1: 'Pretty Print & Beautify JSON',
     category: 'Formatting',
-    metaDesc: 'Pretty print JSON online instantly. Paste minified or ugly JSON and get formatted, syntax-highlighted output you can copy in one click. Free, no signup.',
+    metaDesc: 'Pretty print minified JSON with clean indentation and syntax highlighting, then copy it in one click. Runs 100% client-side with no signup and no upload.',
     primaryTool: 'json-formatter',
     keywords: 'pretty print json, beautify json, json beautifier online, format minified json',
     content: `
@@ -512,10 +551,10 @@ $.store.book[?(@.price < 10)] // Filter books under $10`,
   },
   {
     slug: 'json-minification',
-    title: 'JSON Minification & Whitespace Stripping Guide',
+    title: 'JSON Minification — How Stripping Whitespace Cuts Size',
     h1: 'Minifying & Compressing JSON Payloads',
     category: 'Performance',
-    metaDesc: 'Learn how JSON minification removes unnecessary whitespace, newlines, and indentation to reduce API payload size by up to 40%.',
+    metaDesc: 'How JSON minification removes whitespace, newlines, and indentation to cut API payload size by up to 40%, with before-and-after examples you can copy.',
     primaryTool: 'json-minifier',
     keywords: 'json minifier, minify json online, json whitespace removal, compress json api',
     content: `
@@ -537,10 +576,10 @@ const minified = JSON.stringify(JSON.parse(rawJson));`,
   },
   {
     slug: 'json-diff-checker',
-    title: 'JSON Diff Checker & Structural Comparison Guide',
+    title: 'JSON Diff Checker Guide — Compare Objects Structurally',
     h1: 'Comparing & Diffing JSON Documents',
     category: 'Comparison',
-    metaDesc: 'Compare two JSON objects or files line-by-line. Spot added, deleted, and modified keys or values with visual color highlighting.',
+    metaDesc: 'Compare two JSON objects or files without false positives: ignore key order, spot added, deleted, and changed values, and diff API responses side by side.',
     primaryTool: 'json-diff',
     keywords: 'json diff, compare json online, json difference checker, deep json diff, unordered json compare',
     content: `
@@ -562,10 +601,10 @@ const minified = JSON.stringify(JSON.parse(rawJson));`,
   },
   {
     slug: 'json-to-csv-guide',
-    title: 'JSON to CSV Converter — Exporting Data to Excel',
+    title: 'JSON to CSV for Excel — Export & Flatten Nested Data',
     h1: 'Converting JSON Arrays to CSV',
     category: 'Conversion',
-    metaDesc: 'Export JSON array objects to downloadable CSV files compatible with Microsoft Excel, Google Sheets, and data analytics tools.',
+    metaDesc: 'Export JSON arrays to CSV files that open cleanly in Excel, Google Sheets, and analytics tools: flatten nested objects and pick the right delimiter.',
     primaryTool: 'json-to-csv',
     keywords: 'json to csv, convert json to csv, json array to csv, json excel converter, download json csv',
     content: `
@@ -585,10 +624,10 @@ Bob,88`,
   },
   {
     slug: 'csv-to-json-guide',
-    title: 'CSV to JSON Converter — Header Detection & Array Parsing',
+    title: 'CSV to JSON Guide — Headers, Delimiters & Typed Values',
     h1: 'Converting CSV Spreadsheets to JSON',
     category: 'Conversion',
-    metaDesc: 'Parse CSV files and text into structured JSON array objects with auto-detected header rows, delimiter recognition, and typed numbers.',
+    metaDesc: 'Parse CSV into JSON arrays of objects: header detection, comma, semicolon, and tab delimiters, quoted fields, and typed numbers and booleans.',
     primaryTool: 'csv-to-json',
     keywords: 'csv to json, convert csv to json, csv file to json array, parse csv online',
     content: `
@@ -609,10 +648,10 @@ id,product,price
   },
   {
     slug: 'json-unescape-fixer',
-    title: 'JSON Escape & Unescape Guide — Fixing Backslashes & Quotes',
+    title: 'Unescape JSON Strings — Fix Double-Escaped Backslashes',
     h1: 'Escaping & Unescaping JSON Strings',
     category: 'Fixing',
-    metaDesc: 'Fix double-escaped JSON strings, remove unnecessary backslashes, escape quote characters, and sanitize raw payload strings.',
+    metaDesc: 'Fix double-escaped JSON strings, strip unnecessary backslashes, unwrap stringified payloads from logs, and escape quote characters correctly.',
     primaryTool: 'json-formatter',
     keywords: 'json unescape, remove backslashes json, json escape quotes, json fixer online',
     content: `
@@ -632,10 +671,10 @@ id,product,price
   },
   {
     slug: 'json-editors-plugins',
-    title: 'JSON Formatting in VSCode, Notepad++, Extensions & IDEs',
+    title: 'Format JSON in VS Code, Notepad++ & IDEs — Shortcuts',
     h1: 'JSON Formatting for VSCode, Notepad++, Chrome & IDEs',
     category: 'Editors & Plugins',
-    metaDesc: 'Complete guide to formatting JSON in VSCode, Notepad++, Chrome extensions, Sublime Text, IntelliJ, and browser devtools with zero data tracking.',
+    metaDesc: 'Format JSON in VS Code, Notepad++, Sublime Text, IntelliJ, and Chrome DevTools: the shortcuts and plugins that work, plus a no-install browser option.',
     primaryTool: 'json-formatter',
     keywords: 'json formatter vscode, json formatter notepad++, json formatter chrome extension, json formatter edge extension, json formatting shortcuts',
     content: `
@@ -662,10 +701,10 @@ id,product,price
   },
   {
     slug: 'programming-languages-json',
-    title: 'JSON in Python, JavaScript, Java, C#, Go & Rust',
+    title: 'JSON in 6 Languages — Python, JS, Java, C#, Go & Rust',
     h1: 'JSON Developer Guide for Python, JavaScript, Java & C#',
     category: 'Languages',
-    metaDesc: 'Learn how to parse, minify, validate, and format JSON in Python (json.dumps), JavaScript (JSON.parse), Java (Jackson/Gson), C# (System.Text.Json), Go, and Rust.',
+    metaDesc: 'Parse, serialize, and pretty print JSON in Python, JavaScript, Java, C#, Go, and Rust. Side-by-side copy-paste snippets for each standard library.',
     primaryTool: 'json-validator',
     keywords: 'json formatter python, json formatter javascript, json formatter java, json formatter c#, json formatter golang, json dumps pretty',
     content: `
@@ -692,10 +731,10 @@ print(pretty_json)`,
   },
   {
     slug: 'json-tools-comparison',
-    title: 'JSON Tools Compared: Formatter vs Validator vs Diff',
+    title: 'JSON Formatter vs Validator vs Diff — Which Tool When',
     h1: 'Comparing Online JSON Developer Utilities',
     category: 'Comparison',
-    metaDesc: 'Compare JSON formatters, validators, minifiers, diff checkers, and schema generators. Discover zero-server client-side developer tooling.',
+    metaDesc: 'Compare JSON formatters, validators, minifiers, diff checkers, and schema generators: what each one catches, when to use it, and why client-side is safer.',
     primaryTool: 'json-formatter',
     keywords: 'json formatter online free, json formatter and validator, best json formatter, json diff checker, client side json tool',
     content: `
@@ -723,10 +762,10 @@ print(pretty_json)`,
   },
   {
     slug: 'json-to-yaml-guide',
-    title: 'JSON to YAML Conversion Guide — Kubernetes & CI/CD Configs',
+    title: 'JSON to YAML Guide — Kubernetes, Compose & CI Configs',
     h1: 'Converting JSON to Clean YAML Configurations',
     category: 'Converters',
-    metaDesc: 'Master JSON to YAML conversion: transform API payloads and JSON trees into clean, indented YAML 1.2 manifests for Kubernetes, Docker Compose, and Ansible.',
+    metaDesc: 'Convert JSON API payloads into clean YAML 1.2 manifests for Kubernetes, Docker Compose, and Ansible. Indentation and quoting rules with examples.',
     primaryTool: 'json-to-yaml',
     keywords: 'json to yaml, convert json to yaml online, kubernetes json to yaml, docker compose yaml converter, json2yaml',
     content: `
@@ -762,10 +801,10 @@ spec:
   },
   {
     slug: 'json-to-xml-guide',
-    title: 'JSON to XML Conversion Guide — SOAP, RSS & Enterprise Markup',
+    title: 'JSON to XML Guide — SOAP, RSS & Enterprise Markup',
     h1: 'Converting JSON to Structured XML Documents',
     category: 'Converters',
-    metaDesc: 'Complete guide on converting JSON payloads to XML with custom root elements, item tags, attributes, and XML declaration headers.',
+    metaDesc: 'Convert JSON payloads to XML for SOAP, RSS, and enterprise systems: custom root elements, item tags, attributes, and XML declaration headers.',
     primaryTool: 'json-to-xml',
     keywords: 'json to xml, convert json to xml online, json to xml tree, soap xml payload, json2xml converter',
     content: `
@@ -797,10 +836,10 @@ spec:
   },
   {
     slug: 'json-to-toml-guide',
-    title: 'JSON to TOML Guide — Rust, Python & Hugo Configs',
+    title: 'JSON to TOML Guide — Cargo, pyproject & Hugo Configs',
     h1: 'Transforming JSON into Clean TOML Documents',
     category: 'Converters',
-    metaDesc: 'Learn how to transform JSON documents into human-readable TOML v1.0.0 configurations for Rust Cargo, Python pyproject.toml, and Hugo static generators.',
+    metaDesc: 'Convert JSON documents into TOML v1.0.0 for Rust Cargo.toml, Python pyproject.toml, and Hugo configs. Tables, arrays of tables, and nesting explained.',
     primaryTool: 'json-to-toml',
     keywords: 'json to toml, convert json to toml online, cargo toml generator, pyproject toml, toml configuration converter',
     content: `
@@ -823,16 +862,16 @@ authors = ["JSON2X Core Team"]
 serde = { version = "1.0", features = ["derive"] }
 tokio = { version = "1.35", features = ["full"] }`,
     faqs: [
-      { q: 'What is TOML used for?', a: 'TOML is used for configuration in Rust Cargo, Python pyproject.toml, Hugo, and GitLab CI.' },
+      { q: 'Which tools use TOML for configuration?', a: 'TOML is used for configuration in Rust Cargo, Python pyproject.toml, Hugo, and GitLab CI.' },
       { q: 'Does JSON to TOML run 100% client-side?', a: 'Yes! All parsing and serialization occurs in your browser without server transfers.' }
     ]
   },
   {
     slug: 'json-multi-converter-guide',
-    title: 'JSON Multi-Converter 7-in-1 Guide — Types, Models & Schemas',
+    title: 'JSON Multi-Converter Guide — TypeScript, Zod, SQL & More',
     h1: '7-in-1 Multi-Format JSON Conversion Architecture',
     category: 'Generators',
-    metaDesc: 'Inside the 7-in-1 JSON Multi-Converter: synthesize TypeScript interfaces, Zod schemas, Mongoose models, SQL DDL, OpenAPI 3.0, and mock data in one click.',
+    metaDesc: 'Generate TypeScript interfaces, Zod schemas, Mongoose models, SQL DDL, OpenAPI 3.0, and mock data from one JSON sample. Walkthrough with example output.',
     primaryTool: 'json-converter',
     keywords: 'json multi converter, 7 in 1 json converter, json to typescript zod mongoose sql openapi, all in one json tool',
     answer: 'The JSON2X 7-in-1 Multi-Converter parses your JSON once and simultaneously generates TypeScript interfaces, Zod schemas, Mongoose models, SQL DDL, OpenAPI 3.0 specs, JSON Schema Draft-07, and synthetic mock data — all 100% client-side with no data upload.',
@@ -871,10 +910,10 @@ export type User = z.infer<typeof UserSchema>;`,
   ═══════════════════════════════════════════════════════════ */
   {
     slug: 'json-in-python',
-    title: 'JSON in Python — Parsing, Formatting & Validation Guide',
+    title: 'JSON in Python — json.loads, json.dumps & Error Fixes',
     h1: 'Working with JSON in Python: Complete Developer Guide',
     category: 'Languages',
-    metaDesc: 'Master JSON in Python: json.loads(), json.dumps(), pretty printing with indent=2, custom encoders, and validating JSON payloads in Python 3.',
+    metaDesc: 'Copy-paste Python JSON code: json.loads, json.dumps with indent=2, custom encoders, and validating payloads so JSONDecodeError never reaches production.',
     primaryTool: 'json-formatter',
     keywords: 'json python, json.loads python, json.dumps python, python parse json, python pretty print json, python json format, python json indent',
     answer: 'In Python, use json.loads(text) to parse a JSON string into a dict and json.dumps(obj, indent=2) to serialize it back to a pretty-printed JSON string. The built-in json module requires no installation.',
@@ -919,7 +958,7 @@ with open("data.json", "r") as f:
 with open("output.json", "w") as f:
     json.dump(obj, f, indent=2)`,
     faqs: [
-      { q: 'How do I pretty print JSON in Python?', a: 'Pass indent=2 or indent=4 to json.dumps(). Example: json.dumps(data, indent=2).' },
+      { q: 'Which json.dumps() argument pretty prints JSON?', a: 'Pass indent=2 or indent=4 to json.dumps(). Example: json.dumps(data, indent=2).' },
       { q: 'How do I parse a JSON string in Python?', a: 'Use json.loads(text) to convert a JSON string into a Python dict or list.' },
       { q: 'How do I handle JSON decode errors in Python?', a: 'Wrap json.loads() in a try/except json.JSONDecodeError block.' },
       { q: 'Does Python support trailing commas or comments in JSON?', a: 'No. Python\'s json module strictly follows RFC 8259, which forbids trailing commas and comments.' }
@@ -927,10 +966,10 @@ with open("output.json", "w") as f:
   },
   {
     slug: 'json-in-javascript',
-    title: 'JSON in JavaScript & Node.js — Parse, Stringify & Validate',
+    title: 'JSON in JavaScript — JSON.parse & stringify Examples',
     h1: 'Working with JSON in JavaScript and Node.js',
     category: 'Languages',
-    metaDesc: 'Complete guide to JSON in JavaScript: JSON.parse(), JSON.stringify(), pretty printing, safe parsing patterns, and handling large JSON payloads in Node.js.',
+    metaDesc: 'Copy-paste JavaScript JSON code: JSON.parse with try/catch, JSON.stringify with indentation, safe parsing patterns, and handling large payloads in Node.js.',
     primaryTool: 'json-formatter',
     keywords: 'json javascript, json.parse javascript, json.stringify javascript, javascript parse json, json stringify pretty print, node.js json, javascript json format',
     answer: 'In JavaScript, use JSON.parse(text) to convert a JSON string to an object and JSON.stringify(obj, null, 2) to serialize it back with 2-space indentation. Both methods are built into all modern JavaScript environments.',
@@ -985,10 +1024,10 @@ async function fetchJSON(url) {
   },
   {
     slug: 'json-in-java',
-    title: 'JSON in Java — Jackson, Gson & System.Text.Json Guide',
+    title: 'JSON in Java — Jackson & Gson Parse/Serialize Examples',
     h1: 'Parsing & Generating JSON in Java with Jackson and Gson',
     category: 'Languages',
-    metaDesc: 'Complete guide to JSON in Java: parsing with Jackson ObjectMapper and Gson, serializing with @JsonProperty, and pretty printing with a default printer.',
+    metaDesc: 'Copy-paste Java JSON code: Jackson ObjectMapper and Gson parsing, @JsonProperty field mapping, and pretty printing with the default pretty printer.',
     primaryTool: 'json-formatter',
     keywords: 'json java, jackson json, gson json, objectmapper java, java parse json, java json pretty print, spring boot json',
     answer: 'In Java, Jackson is the most widely used JSON library. Use ObjectMapper.readValue(json, Class.class) to parse JSON and objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(obj) to pretty print.',
@@ -1035,10 +1074,10 @@ String serialized = gson.toJson(parsed);`,
   },
   {
     slug: 'json-in-csharp',
-    title: 'JSON in C# & .NET — System.Text.Json and Newtonsoft Guide',
+    title: 'JSON in C# — System.Text.Json & Newtonsoft Code Examples',
     h1: 'Parsing & Serializing JSON in C# with System.Text.Json',
     category: 'Languages',
-    metaDesc: 'Complete C# JSON guide: JsonSerializer.Deserialize, JsonSerializer.Serialize with WriteIndented, and Newtonsoft.Json alternatives for .NET 6, 7, 8.',
+    metaDesc: 'Copy-paste C# JSON code: JsonSerializer.Deserialize, Serialize with WriteIndented, property naming, and Newtonsoft.Json equivalents for .NET 6, 7, and 8.',
     primaryTool: 'json-formatter',
     keywords: 'json c#, system.text.json, jsonserializer c#, newtonsoft json, c# parse json, c# json pretty print, .net json',
     answer: 'In C#, use System.Text.Json.JsonSerializer.Deserialize<T>(json) to parse JSON and JsonSerializer.Serialize(obj, new JsonSerializerOptions { WriteIndented = true }) to produce pretty-printed JSON.',
@@ -1081,10 +1120,10 @@ try {
   },
   {
     slug: 'json-in-go',
-    title: 'JSON in Go — encoding/json Marshal, Unmarshal & Struct Tags',
+    title: 'JSON in Go — Marshal, Unmarshal & Struct Tag Examples',
     h1: 'Working with JSON in Go: encoding/json Guide',
     category: 'Languages',
-    metaDesc: 'Complete Go JSON guide: json.Unmarshal, json.Marshal, struct field tags, MarshalIndent for pretty printing, and handling optional fields in Go JSON.',
+    metaDesc: 'Copy-paste Go JSON code: json.Unmarshal, json.Marshal, struct field tags, omitempty, MarshalIndent for pretty printing, and handling optional fields.',
     primaryTool: 'json-formatter',
     keywords: 'json go, golang json, json.unmarshal go, json.marshal go, go struct json tags, go json pretty print, encoding json go',
     answer: 'In Go, use json.Unmarshal([]byte(text), &obj) to parse JSON and json.MarshalIndent(obj, "", "  ") to produce pretty-printed JSON output using the standard library encoding/json package.',
@@ -1134,10 +1173,10 @@ func main() {
   },
   {
     slug: 'json-in-rust',
-    title: 'JSON in Rust — serde_json Serialize & Deserialize',
+    title: 'JSON in Rust — serde_json Serialize & Deserialize Code',
     h1: 'Working with JSON in Rust using serde_json',
     category: 'Languages',
-    metaDesc: 'Complete Rust JSON guide: serde_json parsing with serde::Deserialize, serializing via Serialize derive macros, and dynamic serde_json::Value.',
+    metaDesc: 'Copy-paste Rust JSON code: serde_json::from_str with derive(Deserialize), Serialize derive macros, and dynamic serde_json::Value access.',
     primaryTool: 'json-formatter',
     keywords: 'json rust, serde_json rust, rust parse json, serde deserialize json, rust json struct, rust json value, cargo serde',
     answer: 'In Rust, use the serde_json crate. Derive #[derive(Serialize, Deserialize)] on your structs, then call serde_json::from_str(&text) to parse and serde_json::to_string_pretty(&obj) to produce formatted JSON.',
@@ -1189,10 +1228,10 @@ fn main() -> Result<(), serde_json::Error> {
   },
   {
     slug: 'json-in-php',
-    title: 'JSON in PHP — json_encode, json_decode & Errors',
+    title: 'JSON in PHP — json_encode, json_decode & Error Fixes',
     h1: 'Working with JSON in PHP: json_encode & json_decode',
     category: 'Languages',
-    metaDesc: 'Complete PHP JSON guide: json_encode() with JSON_PRETTY_PRINT, json_decode() into associative arrays, JSON_THROW_ON_ERROR, and PHP 8 best practices.',
+    metaDesc: 'Copy-paste PHP JSON code: json_encode with JSON_PRETTY_PRINT, json_decode into associative arrays, JSON_THROW_ON_ERROR, and PHP 8 error handling.',
     primaryTool: 'json-formatter',
     keywords: 'json php, json_encode php, json_decode php, php parse json, php json pretty print, json_throw_on_error php, php8 json',
     answer: 'In PHP, use json_decode($text, true) to parse a JSON string into an associative array and json_encode($array, JSON_PRETTY_PRINT) to produce formatted JSON output. Both functions are built into PHP 5.2+.',
@@ -1239,10 +1278,10 @@ try {
   ═══════════════════════════════════════════════════════════ */
   {
     slug: 'json-in-react',
-    title: 'JSON in React — Fetching, Parsing & Displaying API Data',
+    title: 'JSON in React — Fetch, Parse & Render API Data with Code',
     h1: 'Working with JSON Data in React Applications',
     category: 'Frameworks',
-    metaDesc: 'Complete guide to fetching, parsing, and displaying JSON API data in React using fetch(), useEffect, useState, and TypeScript interface generation.',
+    metaDesc: 'Copy-paste React JSON code: fetch API data in useEffect, store it with useState, handle loading and parse errors, and type responses with TypeScript.',
     primaryTool: 'typescript-generator',
     keywords: 'json react, fetch json react, react api data, usestate json, useeffect fetch json, react json display, react typescript json',
     answer: 'In React, use the fetch() API inside useEffect() to load JSON data, then call response.json() to parse it. Store the result in useState() and render it in your component JSX.',
@@ -1292,10 +1331,10 @@ export function UserList() {
   },
   {
     slug: 'json-in-nodejs',
-    title: 'JSON in Node.js — File I/O, APIs & Streaming Guide',
+    title: 'JSON in Node.js — Read, Write & Stream Files with Code',
     h1: 'Working with JSON in Node.js: File, Fetch & Streams',
     category: 'Frameworks',
-    metaDesc: 'Complete Node.js JSON guide: reading/writing JSON files with fs.readFileSync, streaming large JSON with JSONStream, and type-safe parsing with Zod.',
+    metaDesc: 'Copy-paste Node.js JSON code: read and write JSON files with fs, stream large JSON without exhausting memory, and validate parsed input with Zod.',
     primaryTool: 'json-formatter',
     keywords: 'json nodejs, node.js json file, fs.readfilesync json, node.js fetch json, node.js json parse, jsonstream node, node json api',
     answer: 'In Node.js, use fs.readFileSync() with JSON.parse() to read JSON files, or require() to import JSON directly. For API responses, use fetch (Node 18+) and call response.json() to parse the result.',
@@ -1343,10 +1382,10 @@ app.post('/api/data', (req, res) => {
   },
   {
     slug: 'json-in-nextjs',
-    title: 'JSON in Next.js — API Routes, fetch & SSR Guide',
+    title: 'JSON in Next.js — API Routes, fetch & SSR Code Examples',
     h1: 'Working with JSON in Next.js: Server & Client Patterns',
     category: 'Frameworks',
-    metaDesc: 'Complete Next.js JSON guide: building JSON API routes, fetching in getServerSideProps and getStaticProps, Server Components, and SWR on the client.',
+    metaDesc: 'Copy-paste Next.js JSON code: API routes that return JSON, fetching in getServerSideProps and getStaticProps, Server Components, and SWR on the client.',
     primaryTool: 'typescript-generator',
     keywords: 'json nextjs, next.js api route json, getServerSideProps json, fetch json nextjs, next.js server component json, swr json nextjs',
     answer: 'In Next.js, create JSON API routes by exporting a handler function from app/api/ that calls res.json(). Fetch data server-side in Server Components with async fetch() or client-side with SWR.',
@@ -1401,10 +1440,10 @@ function ClientUsers() {
   ═══════════════════════════════════════════════════════════ */
   {
     slug: 'json-to-mongodb',
-    title: 'JSON to MongoDB — Inserting, Querying & Schema Design Guide',
+    title: 'JSON to MongoDB — Insert, $elemMatch Queries & Schemas',
     h1: 'Working with JSON Documents in MongoDB',
     category: 'Databases',
-    metaDesc: 'Complete guide to inserting JSON into MongoDB: query nested documents with $elemMatch and $regex, design Mongoose schemas, and validate before insert.',
+    metaDesc: 'Insert JSON into MongoDB, query nested documents with $elemMatch and $regex, design Mongoose schemas, and validate payloads before insert. With code.',
     primaryTool: 'json-schema-generator',
     keywords: 'json mongodb, mongodb json insert, mongodb json query, mongoose json schema, json to mongodb, mongodb document json',
     answer: 'MongoDB stores documents in BSON format (binary JSON). Use insertOne({...}) or insertMany([...]) to insert JSON objects directly. MongoDB collections are schemaless by default — use Mongoose or JSON Schema for validation.',
@@ -1449,10 +1488,10 @@ const admins = await db.collection('users')
   },
   {
     slug: 'json-to-postgresql',
-    title: 'JSON in PostgreSQL — JSONB Columns & Indexing',
+    title: 'JSON in PostgreSQL — JSONB Columns, Indexes & Queries',
     h1: 'Storing & Querying JSON in PostgreSQL with JSONB',
     category: 'Databases',
-    metaDesc: 'Complete guide to PostgreSQL JSONB: store JSON data, query with -> and ->> operators, add GIN indexes, and convert JSON into typed SQL columns.',
+    metaDesc: 'Store JSON in PostgreSQL the right way: JSONB columns, -> and ->> operators, GIN indexes, and converting JSON into typed SQL columns. Copy-paste SQL.',
     primaryTool: 'json-to-sql',
     keywords: 'json postgresql, postgresql jsonb, jsonb query, jsonb index, postgres json column, postgresql json operator, json to postgres',
     answer: 'PostgreSQL supports native JSON storage via the JSONB column type. Use the -> operator to extract objects and ->> to extract text values. GIN indexes make JSONB queries as fast as regular column queries.',
@@ -1507,10 +1546,10 @@ CREATE INDEX idx_orders_payload ON orders USING GIN (payload);`,
   ═══════════════════════════════════════════════════════════ */
   {
     slug: 'json-vs-xml',
-    title: 'JSON vs XML — Key Differences, Performance & Use Cases',
+    title: 'JSON vs XML — Syntax, Payload Size & Speed Compared',
     h1: 'JSON vs XML: Which Format Should You Use?',
     category: 'Comparison',
-    metaDesc: 'JSON vs XML comparison: syntax differences, performance benchmarks, browser support, and when to use JSON (REST APIs) vs XML (SOAP, RSS, document formats).',
+    metaDesc: 'JSON vs XML: syntax, payload size, parse speed, and browser support compared. When JSON fits REST APIs and when XML wins for SOAP, RSS, and documents.',
     primaryTool: 'json-to-xml',
     keywords: 'json vs xml, json or xml, json xml difference, xml to json, rest json vs soap xml, json xml comparison',
     answer: 'JSON is more compact, faster to parse, and natively supported by JavaScript. XML supports attributes, namespaces, comments, and rich schemas (XSD/DTD). Use JSON for REST APIs; use XML for SOAP services, RSS feeds, and document formats like Office XML.',
@@ -1563,10 +1602,10 @@ CREATE INDEX idx_orders_payload ON orders USING GIN (payload);`,
   },
   {
     slug: 'json-vs-yaml',
-    title: 'JSON vs YAML — Differences, Compatibility & When to Use Each',
+    title: 'JSON vs YAML — Syntax Differences & When to Use Each',
     h1: 'JSON vs YAML: Syntax, Features & Use Cases Compared',
     category: 'Comparison',
-    metaDesc: 'JSON vs YAML comparison: syntax differences, YAML superset relationship, when to use JSON (APIs, config) vs YAML (Kubernetes, CI/CD, Docker Compose).',
+    metaDesc: 'JSON vs YAML: YAML is a JSON superset, but indentation and implicit typing differ. When to pick JSON for APIs and YAML for Kubernetes, CI/CD, and Compose.',
     primaryTool: 'json-to-yaml',
     keywords: 'json vs yaml, yaml vs json, json yaml difference, json to yaml, yaml json comparison, kubernetes json yaml, which is better json or yaml',
     answer: 'JSON is a strict subset of YAML 1.2, meaning every valid JSON document is valid YAML. YAML adds comments (#), multiline strings, custom data types, and more readable syntax — ideal for config files. JSON is preferred for APIs and data interchange.',
@@ -1605,17 +1644,17 @@ ports:
   - 8080
   - 8443`,
     faqs: [
-      { q: 'Is JSON valid YAML?', a: 'Yes. JSON is a strict subset of YAML 1.2, so every valid JSON document is structurally valid YAML.' },
+      { q: 'Can a YAML parser read a JSON file?', a: 'Yes. JSON is a strict subset of YAML 1.2, so every valid JSON document is structurally valid YAML.' },
       { q: 'Can I convert JSON to YAML automatically?', a: 'Yes. Use our free JSON to YAML converter at json2x.com/tools/json-to-yaml.' },
       { q: 'Why do Kubernetes and Docker use YAML instead of JSON?', a: 'YAML is more human-readable for multi-line configuration files and supports comments, making it easier to annotate infrastructure manifests.' }
     ]
   },
   {
     slug: 'json-vs-csv',
-    title: 'JSON vs CSV — When to Use Each Format for Data Exchange',
+    title: 'JSON vs CSV — Nested API Data vs Flat Tables, Compared',
     h1: 'JSON vs CSV: Choosing the Right Data Format',
     category: 'Comparison',
-    metaDesc: 'JSON vs CSV comparison: when to use JSON (hierarchical, nested data, APIs) vs CSV (tabular analytics, Excel, Pandas), and how to convert between them.',
+    metaDesc: 'JSON vs CSV: when nested, typed JSON fits APIs and when flat CSV fits Excel and Pandas. Size, types, and tooling compared, plus how to convert.',
     primaryTool: 'json-to-csv',
     keywords: 'json vs csv, csv vs json, json or csv, json csv difference, when to use json vs csv, json to csv, csv to json',
     answer: 'Use JSON for hierarchical, nested, or API data with mixed types. Use CSV for flat, tabular data that needs to be opened in Excel, Google Sheets, or Pandas. JSON2X can convert between both formats instantly.',
@@ -1659,10 +1698,10 @@ id,name,address.city,score
   },
   {
     slug: 'json-vs-toml',
-    title: 'JSON vs TOML — Config Format Comparison for Developers',
+    title: 'JSON vs TOML — Comments, Dates & Config Use Cases',
     h1: 'JSON vs TOML: Choosing the Right Config Format',
     category: 'Comparison',
-    metaDesc: 'JSON vs TOML comparison: syntax, comments, dates, type support, and when to use TOML (Cargo.toml, pyproject.toml, Hugo) vs JSON (package.json, tsconfig.json).',
+    metaDesc: 'JSON vs TOML compared: comments, native dates, and types. When to choose TOML (Cargo.toml, pyproject.toml, Hugo) over JSON (package.json, tsconfig.json).',
     primaryTool: 'json-to-toml',
     keywords: 'json vs toml, toml vs json, toml json difference, cargo toml json, pyproject toml json, toml configuration, json to toml',
     answer: 'TOML is designed for human-readable configuration with native support for comments, dates, and times. JSON is better for machine-generated config and API exchange. Rust uses TOML for Cargo.toml; Node.js uses JSON for package.json.',
@@ -1718,10 +1757,10 @@ serde = "1.0"`,
   ═══════════════════════════════════════════════════════════ */
   {
     slug: 'json-unexpected-token',
-    title: 'Fix "Unexpected Token" JSON Error — Causes & Solutions',
+    title: 'Fix "Unexpected Token in JSON at Position 0" — Causes',
     h1: 'How to Fix JSON SyntaxError: Unexpected Token',
     category: 'Troubleshooting',
-    metaDesc: 'Fix the "SyntaxError: Unexpected token" JSON parse error. Every cause explained: single quotes, unquoted keys, trailing commas, and HTML in the response.',
+    metaDesc: 'Fix "SyntaxError: Unexpected token in JSON at position 0": HTML error pages, single quotes, unquoted keys, and trailing commas, each with a copy-paste fix.',
     primaryTool: 'json-validator',
     keywords: 'unexpected token json, json syntaxerror unexpected token, json parse unexpected token, fix json error unexpected token, json unexpected token in position',
     answer: '"SyntaxError: Unexpected token" in JSON is caused by invalid syntax such as single quotes instead of double quotes, unquoted object keys, trailing commas, JavaScript comments, or an HTML error page being parsed as JSON. Paste the text into our JSON Validator to pinpoint the exact line.',
@@ -1738,8 +1777,38 @@ serde = "1.0"`,
         <li><strong>Undefined or NaN values:</strong> <code>{"value": undefined}</code> or <code>{"num": NaN}</code> → invalid JSON primitives.</li>
         <li><strong>BOM character:</strong> A Byte Order Mark (﻿) at the start of a UTF-8 file can cause an unexpected token at position 0.</li>
       </ol>
+      <h3>Read the Character and the Position</h3>
+      <p>The message tells you two things: which character the parser rejected and where. Recent Chrome and Node.js versions print <code>Unexpected token 'X', "...snippet..." is not valid JSON</code>; older ones print <code>Unexpected token X in JSON at position N</code>. Firefox reports a line and column, and Safari says <code>Unrecognized token</code>. The character narrows the cause at once:</p>
+      <table>
+        <thead><tr><th>Rejected character</th><th>Position</th><th>Almost always means</th></tr></thead>
+        <tbody>
+          <tr><td><code>&lt;</code></td><td>0</td><td>An HTML page: a 404, a 500, a proxy error, or a login redirect</td></tr>
+          <tr><td><code>'</code></td><td>any</td><td>Single-quoted strings or keys</td></tr>
+          <tr><td>a letter, such as <code>n</code> in <code>name</code></td><td>after <code>{</code> or <code>,</code></td><td>An unquoted key</td></tr>
+          <tr><td><code>}</code> or <code>]</code></td><td>any</td><td>A trailing comma just before it</td></tr>
+          <tr><td><code>/</code></td><td>any</td><td>A <code>//</code> or <code>/* */</code> comment</td></tr>
+          <tr><td><code>u</code>, <code>N</code> or <code>I</code></td><td>after <code>:</code></td><td><code>undefined</code>, <code>NaN</code> or <code>Infinity</code></td></tr>
+          <tr><td><code>o</code> in <code>object</code></td><td>1</td><td>The string <code>"[object Object]"</code>: an object was coerced to a string before parsing</td></tr>
+          <tr><td>an invisible character</td><td>0</td><td>A UTF-8 byte order mark at the start of a file</td></tr>
+        </tbody>
+      </table>
+
+      <h3>Fixing "Unexpected token &lt;" in fetch()</h3>
+      <p>The most common case is calling <code>response.json()</code> on a response that is not JSON. Check the status and content type first, and read the body as text so you can log what actually arrived:</p>
+      <pre><code>const res = await fetch('/api/users');
+const type = res.headers.get('content-type') || '';
+if (!res.ok || !type.includes('application/json')) {
+  const body = await res.text();
+  throw new Error('Expected JSON, got ' + res.status + ': ' + body.slice(0, 200));
+}
+const users = await res.json();</code></pre>
+      <p>In development this error often means the request hit the dev server instead of the API, because a proxy rule or base URL is wrong, so the server answered with the app's own <code>index.html</code>.</p>
+
+      <h3>Fixing "[object Object]" Errors</h3>
+      <p><code>JSON.parse</code> expects a string. Passing it an object that is already parsed makes JavaScript convert the object to the text <code>[object Object]</code>, which fails at position 1. Remove the extra parse: <code>response.json()</code>, Axios and most HTTP clients already return parsed data.</p>
+
       <h3>Diagnosing the Error</h3>
-      <p>Paste your JSON into our <a href="/tools/json-validator" style="color:var(--accent)">JSON Validator</a> to get the exact line number and character position of the unexpected token.</p>
+      <p>Paste your JSON into our <a href="/tools/json-validator" style="color:var(--accent)">JSON Validator</a> to get the exact line number and character position of the unexpected token. For a full list of parse errors across runtimes, see the <a href="/kb/json-errors">JSON syntax error reference</a>.</p>
     `,
     codeExample: `// Invalid JSON — All will throw "Unexpected token"
 {
@@ -1761,15 +1830,16 @@ serde = "1.0"`,
       { q: 'What does "Unexpected token < in JSON at position 0" mean?', a: 'This means your code received an HTML page (starting with <) instead of JSON. Check that your API returns Content-Type: application/json and handle HTTP errors before calling JSON.parse.' },
       { q: 'How do I find which line has the unexpected token?', a: 'Use our JSON Validator tool which reports the exact line number and character position of every syntax error.' },
       { q: 'Can I use single quotes in JSON?', a: 'No. RFC 8259 requires all strings (both keys and values) to be wrapped in double quotes only.' },
-      { q: 'Are comments allowed in JSON?', a: 'No. Comments are not part of the JSON standard. If you need a JSON variant with comments, consider JSONC or JSON5, but standard parsers reject them.' }
+      { q: 'Are comments allowed in JSON?', a: 'No. Comments are not part of the JSON standard. If you need a JSON variant with comments, consider JSONC or JSON5, but standard parsers reject them.' },
+      { q: 'Why does JSON.parse fail with "Unexpected token o"?', a: 'You passed an object instead of a string, so JavaScript turned it into the text [object Object] before parsing. The data is already parsed; remove the extra JSON.parse call.' }
     ]
   },
   {
     slug: 'json-unexpected-end-of-input',
-    title: 'Fix "Unexpected End of Input" JSON Error — Causes & Fixes',
+    title: 'Fix "Unexpected End of JSON Input" — Causes & Code',
     h1: 'How to Fix JSON SyntaxError: Unexpected End of Input',
     category: 'Troubleshooting',
-    metaDesc: 'Fix "SyntaxError: Unexpected end of JSON input" errors caused by unclosed brackets, truncated responses, empty strings, and incomplete API payloads.',
+    metaDesc: 'Fix "SyntaxError: Unexpected end of JSON input": empty responses, truncated payloads, unclosed brackets, and empty strings passed to JSON.parse.',
     primaryTool: 'json-validator',
     keywords: 'unexpected end of json input, json parse unexpected end, json unclosed bracket, truncated json, json incomplete payload, json end of input error',
     answer: '"SyntaxError: Unexpected end of JSON input" means the JSON parser reached the end of the text before the structure was complete. The most common causes are unclosed { or [ brackets, a truncated API response, or passing an empty string to JSON.parse().',
@@ -1784,6 +1854,40 @@ serde = "1.0"`,
         <li><strong>Partial file read:</strong> Only part of a JSON file was read before parsing began.</li>
         <li><strong>Premature stream close:</strong> A server-sent event or WebSocket stream closed mid-JSON.</li>
       </ol>
+
+      <h3>The Same Error in Other Runtimes</h3>
+      <table>
+        <thead><tr><th>Runtime</th><th>Message</th></tr></thead>
+        <tbody>
+          <tr><td>Chrome, Edge, Node.js</td><td><code>SyntaxError: Unexpected end of JSON input</code></td></tr>
+          <tr><td>Firefox</td><td><code>JSON.parse: unexpected end of data at line 1 column 1 of the JSON data</code></td></tr>
+          <tr><td>Safari</td><td><code>JSON Parse error: Unexpected EOF</code></td></tr>
+          <tr><td>Python</td><td><code>JSONDecodeError: Expecting value: line 1 column 1 (char 0)</code> for empty input</td></tr>
+          <tr><td>Go</td><td><code>unexpected end of JSON input</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>Empty Body or Broken Document?</h3>
+      <p>Log the length of the text you are parsing. A length of 0 means the problem is upstream: the request returned no body. A length greater than 0 means the document itself is incomplete, and the last characters show where it stops.</p>
+      <ul>
+        <li><strong>Length 0 from fetch:</strong> the endpoint returned <code>204 No Content</code>, a <code>HEAD</code> response, or an error with no body. Only call <code>response.json()</code> when the status is not 204 and the body is non-empty.</li>
+        <li><strong>Length 0 from a file:</strong> the file is empty or was read before a writer finished. Write to a temporary file and rename it when complete, so readers never see a half-written file.</li>
+        <li><strong>Ends mid-value:</strong> the response was truncated by a timeout, a proxy size limit, or a crashed server process. Compare the <code>Content-Length</code> header with the bytes received.</li>
+        <li><strong>Ends after a complete-looking value:</strong> a bracket is missing. Paste the text into the <a href="/tools/json-validator">JSON Validator</a>, which marks the position where the parser expected <code>}</code> or <code>]</code>, or use the <a href="/tools/json-formatter">JSON Formatter</a> to see which nested block never closes.</li>
+      </ul>
+
+      <h3>Handling Empty Responses in fetch()</h3>
+      <pre><code>async function getJson(url) {
+  const res = await fetch(url);
+  if (res.status === 204) return null;
+  const text = await res.text();
+  if (!text.trim()) return null;
+  return JSON.parse(text);
+}</code></pre>
+      <p>Reading the body as text first costs nothing and turns an opaque parse error into a clear check you control. In Python the equivalent guard is <code>if not resp.content: return None</code> before <code>resp.json()</code>.</p>
+
+      <h3>Streaming and Chunked Data</h3>
+      <p>When data arrives in chunks, from a WebSocket, server-sent events or a file stream, never parse each chunk on its own: a single JSON document can span several chunks. Buffer until a complete message is available, or switch to newline-delimited JSON (one document per line) so each line can be parsed independently. More causes and messages are listed in the <a href="/kb/json-errors">JSON syntax error reference</a>.</p>
     `,
     codeExample: `// Causes of "Unexpected End of JSON Input"
 
@@ -1810,15 +1914,16 @@ const data = JSON.parse(text);`,
     faqs: [
       { q: 'What does "unexpected end of JSON input" mean?', a: 'It means the JSON parser reached the end of the input string before the JSON structure was complete — usually caused by a missing closing bracket, brace, or quote.' },
       { q: 'How do I fix a truncated JSON response?', a: 'Check your server logs for timeout errors. Add response length validation before calling JSON.parse. Use our JSON Validator to identify exactly where the structure is incomplete.' },
-      { q: 'Can JSON.parse() throw on an empty string?', a: 'Yes. JSON.parse("") throws SyntaxError: Unexpected end of JSON input. Always check that the string is non-empty before parsing.' }
+      { q: 'Can JSON.parse() throw on an empty string?', a: 'Yes. JSON.parse("") throws SyntaxError: Unexpected end of JSON input. Always check that the string is non-empty before parsing.' },
+      { q: 'Why does response.json() fail on a 204 No Content response?', a: 'A 204 response has no body, so response.json() parses an empty string and throws. Check for status 204 or an empty body before parsing.' }
     ]
   },
   {
     slug: 'json-circular-reference',
-    title: 'Fix JSON Circular Reference Error — JSON.stringify Solutions',
+    title: 'Fix "Converting Circular Structure to JSON" — 4 Fixes',
     h1: 'Handling Circular References in JSON.stringify()',
     category: 'Troubleshooting',
-    metaDesc: 'Fix "TypeError: Converting circular structure to JSON" from JSON.stringify(). Detection techniques, replacer functions, and the flatted library explained.',
+    metaDesc: 'Fix "TypeError: Converting circular structure to JSON" from JSON.stringify(). Detect cycles, use a WeakSet replacer, or the flatted library. Code inside.',
     primaryTool: 'json-formatter',
     keywords: 'json circular reference, circular structure json, json stringify circular, json serialize circular, converting circular structure to json, json cycle error',
     answer: '"TypeError: Converting circular structure to JSON" occurs when you call JSON.stringify() on an object that contains a reference back to itself or to a parent object. Use a custom replacer function or a library like flatted to handle circular references.',
@@ -1866,10 +1971,10 @@ const restored = parse(json);          // Restores structure`,
   ═══════════════════════════════════════════════════════════ */
   {
     slug: 'what-is-json',
-    title: 'What is JSON? Definition, Syntax, History & Use Cases',
+    title: 'What Is JSON? Syntax Rules, 6 Data Types & Examples',
     h1: 'What is JSON? The Complete Definition & Guide',
     category: 'Reference',
-    metaDesc: 'What JSON (JavaScript Object Notation) is: the definition, RFC 8259 syntax rules, all 6 data types, and real-world use in web APIs and config files.',
+    metaDesc: 'What JSON (JavaScript Object Notation) is: RFC 8259 syntax rules, its six data types, valid vs invalid examples, and how APIs and config files use it.',
     primaryTool: 'json-validator',
     keywords: 'what is json, json definition, json meaning, json explained, json stands for, json syntax, json format, json data type',
     answer: 'JSON (JavaScript Object Notation) is a lightweight, text-based data interchange format defined by RFC 8259 and ECMA-404. It represents data as key-value pairs, arrays, and six primitive types: strings, numbers, booleans, null, objects, and arrays.',
@@ -1918,10 +2023,10 @@ const restored = parse(json);          // Restores structure`,
   },
   {
     slug: 'what-is-json-schema',
-    title: 'What is JSON Schema? Definition, Draft-07 & Use Cases',
+    title: 'What Is JSON Schema? Draft-07 Keywords & Examples',
     h1: 'What is JSON Schema? The Complete Guide',
     category: 'Reference',
-    metaDesc: 'What JSON Schema is: the definition, Draft-07 keywords (type, required, properties, format), how validation works, and how to generate a schema automatically.',
+    metaDesc: 'JSON Schema defined: Draft-07 keywords (type, required, properties, format), how validation works, and how to generate a schema automatically.',
     primaryTool: 'json-schema-generator',
     keywords: 'what is json schema, json schema definition, json schema draft 07, json schema validation, json schema guide, json schema generator, json schema properties',
     answer: 'JSON Schema is a vocabulary for annotating and validating JSON documents, defined by the json-schema.org specification. Draft-07 is the most widely supported version, used by OpenAPI, Swagger, Ajv, and Postman to validate API payloads against expected data types and formats.',
@@ -1981,10 +2086,10 @@ const restored = parse(json);          // Restores structure`,
   },
   {
     slug: 'what-is-jsonpath',
-    title: 'What is JSONPath? RFC 9535 Query Language Guide',
+    title: 'What Is JSONPath? RFC 9535 Query Syntax Explained',
     h1: 'What is JSONPath? The Complete RFC 9535 Guide',
     category: 'Reference',
-    metaDesc: 'What JSONPath is: the definition, RFC 9535 standardization, query syntax (root $, recursive .., filter [?()]), and how to test expressions online.',
+    metaDesc: 'JSONPath defined: the RFC 9535 standard for querying JSON with root $, recursive descent, and filter expressions. Syntax table and a live tester.',
     primaryTool: 'jsonpath',
     keywords: 'what is jsonpath, jsonpath definition, jsonpath rfc 9535, jsonpath syntax, jsonpath query, jsonpath examples, jsonpath tester',
     answer: 'JSONPath is a query language for extracting data from JSON documents, standardized by IETF RFC 9535. The root of a JSON document is represented by $ and paths use dot notation ($.user.name) or bracket notation ($["user"]["name"]) to navigate nested structures.',
@@ -2031,10 +2136,10 @@ $.store.books[?(@.category == "classic")].title // Classic book titles`,
   },
   {
     slug: 'what-is-json-rfc8259',
-    title: 'What is RFC 8259? The Official JSON Standard Explained',
+    title: 'What Is RFC 8259? The Official JSON Standard Explained',
     h1: 'RFC 8259: The Official JSON Specification Guide',
     category: 'Reference',
-    metaDesc: 'Learn what RFC 8259 is: the official IETF JSON standard defining syntax rules, data types, string escaping, number encoding, and strict parser requirements.',
+    metaDesc: 'RFC 8259 is the IETF JSON standard: grammar, the six data types, string escaping, number encoding, and the UTF-8 rules strict parsers enforce.',
     primaryTool: 'json-validator',
     keywords: 'rfc 8259, json rfc 8259, what is rfc 8259, json standard, json specification, json ietf standard, json ecma 404',
     answer: 'RFC 8259 is the official IETF Internet Standard defining the JSON data interchange format. Published in December 2017, it supersedes RFC 7159 and RFC 4627. It mandates UTF-8 encoding, strict double quotes, no comments, no trailing commas, and no leading zeros in numbers.',

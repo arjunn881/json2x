@@ -6,6 +6,7 @@ import '../styles/global.css';
 import { defaultLang, LANGUAGE_META, type Lang } from '../i18n/ui';
 import { getLocalizedTools } from '../i18n/tools';
 import { useTranslatedPath, useTranslations } from '../i18n/utils';
+import { isNoindexLocale, isNoindexLocalePath } from '../i18n/indexing.mjs';
 
 export interface Props {
   title: string;
@@ -57,6 +58,11 @@ const translatePath = useTranslatedPath(lang);
 const langMeta = LANGUAGE_META[lang] || LANGUAGE_META[defaultLang];
 const localizedTools = getLocalizedTools(lang);
 
+// Concentrate crawl budget & internal PageRank on core routes by adding
+// noindex, follow to the locales listed in src/i18n/indexing.mjs.
+const isPrunedLocale = isNoindexLocale(lang) || isNoindexLocalePath(Astro.url.pathname);
+const resolvedRobots = isPrunedLocale ? 'noindex, follow' : robots;
+
 const searchIndexData = [
   ...localizedTools.map((tool) => ({
     name: tool.name,
@@ -98,7 +104,10 @@ const searchIndexJson = JSON.stringify(searchIndexData);
   <link rel="manifest" href="/site.webmanifest?v=3" />
 
   <!-- Preload fonts for max speed & zero layout shifts -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <!-- Non-render-blocking web fonts: fetched early, applied when ready (font-display: swap) -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" /></noscript>
 
   <!-- Instant Theme Initializer (prevents flash) -->
   <script is:inline>
@@ -120,7 +129,7 @@ const searchIndexJson = JSON.stringify(searchIndexData);
     keywords={keywords}
     ogImage={ogImage}
     ogType={ogType}
-    robots={robots}
+    robots={resolvedRobots}
     publishedTime={publishedTime}
     author={author}
     schema={schema}
@@ -128,7 +137,8 @@ const searchIndexJson = JSON.stringify(searchIndexData);
     contentLength={contentLength}
     lang={lang}
   />
-  {needsToolRuntime && <script src="/assets/js/common.js" is:inline></script>}
+  <slot name="head" />
+  {needsToolRuntime && <script src="/assets/js/common.js?v=20261208" is:inline></script>}
 </head>
 <body>
   <Header currentId={currentId} lang={lang} />
@@ -158,8 +168,9 @@ const searchIndexJson = JSON.stringify(searchIndexData);
   <script id="quick-search-data" type="application/json" set:html={searchIndexJson} />
 
   <!-- Shared Utility Scripts -->
-  <script src="/assets/js/i18n.js" defer></script>
-  {!needsToolRuntime && <script src="/assets/js/common.js" defer is:inline></script>}
+  <!-- /assets/js/i18n.js (99 KB) is no longer loaded: every page is translated at build time
+       (data-ssr-i18n), where that script exits without doing anything. -->
+  {!needsToolRuntime && <script src="/assets/js/common.js?v=20261208" defer is:inline></script>}
 
   <!-- Quick Search Controller -->
   <script is:inline>

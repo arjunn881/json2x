@@ -21,13 +21,13 @@ const canonical = isEn ? '/' : `/${lang}`;
 const canonicalAbsolute = getCanonicalUrl(canonical, 'https://json2x.com');
 
 const siteTitle = isEn
-  ? 'JSON2X — Free Online JSON & CSV Developer Tools'
+  ? 'JSON2X — Private JSON Formatter, Validator & Converters'
   : home!.title;
 const siteDesc = isEn
-  ? '21 free, browser-only JSON tools: formatter, validator, minifier, diff checker, tree viewer, and CSV, YAML, XML, TOML & SQL converters. Nothing uploaded.'
+  ? 'Fast, 100% client-side JSON developer suite. Format, validate (RFC 8259), diff, and convert JSON to Drizzle, Zod, TypeScript, and CSV with zero uploads.'
   : home!.description;
 const enHomeKeywords =
-  'json tools, json formatter, json validator, json to typescript, json converter, csv to json, json diff, free online json tools, client side json formatter no upload, browser only json utilities, json beautifier online free, json to csv excel utf8 bom, json to zod schema generator, json to prisma schema, rfc 8259 json syntax checker, offline pwa json toolkit, large json web worker formatter';
+  'json tools, json formatter, json validator, json to typescript, json converter, csv to json, json diff, free online json tools, client side json formatter no upload, browser only json utilities, json beautifier online free, json to csv excel utf8 bom, json to zod schema generator, json to prisma schema, rfc 8259 json syntax checker, offline pwa json toolkit, large json web worker formatter, offline json formatter, json to drizzle orm schema, semantic json diff, json developer suite no upload';
 const keywords = isEn ? enHomeKeywords : home!.keywords;
 
 const itemListSchema = {
@@ -104,7 +104,7 @@ const orderedLocalizedTools = SHOWCASE_ORDER
                 open_formatter()
               </a>
               <a href="#all-tools" class="btn btn--ghost dev-btn dev-btn--sec">
-                // view_all_tools (17)
+                // view_all_tools (21)
               </a>
             </div>
             <div class="dev-trust-strip">
@@ -125,7 +125,7 @@ const orderedLocalizedTools = SHOWCASE_ORDER
               <span class="dev-trust-item">
                 <svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M8 2l6 2v4c0 3.5-2.5 6.5-6 7.5C4.5 14.5 2 11.5 2 8V4l6-2z" stroke="currentColor" stroke-width="1.3" />
-                </svg> No Tracking or Signup
+                </svg> No Upload or Signup
               </span>
             </div>
           </div>
@@ -196,7 +196,7 @@ const orderedLocalizedTools = SHOWCASE_ORDER
         <div class="container">
           <div class="tools-section__header">
             <div class="tools-section__tag">$ ls ./tools/</div>
-            <h2 class="tools-section__title">Developer Utilities (17)</h2>
+            <h2 class="tools-section__title">Developer Utilities (21)</h2>
           </div>
 
           <div class="dev-tools-grid">
@@ -342,6 +342,38 @@ const orderedLocalizedTools = SHOWCASE_ORDER
               </div>
               <div class="dev-card__snippet">object [3 keys] &rarr; user</div>
               <div class="dev-card__desc">Navigate complex payloads as an interactive, searchable tree diagram with node counts.</div>
+            </a>
+
+            <a class="dev-tool-card" href="/tools/json-to-zod" aria-label="JSON to Zod">
+              <div class="dev-card__head">
+                <span class="dev-card__title">JSON to Zod</span>
+              </div>
+              <div class="dev-card__snippet">z.object(&#123; id: z.number() &#125;)</div>
+              <div class="dev-card__desc">Generate Zod runtime validation schemas and inferred TypeScript types from a JSON sample.</div>
+            </a>
+
+            <a class="dev-tool-card" href="/tools/json-to-prisma" aria-label="JSON to Prisma">
+              <div class="dev-card__head">
+                <span class="dev-card__title">JSON to Prisma</span>
+              </div>
+              <div class="dev-card__snippet">model User &#123; id Int @id &#125;</div>
+              <div class="dev-card__desc">Turn JSON records into Prisma schema models with ids, defaults and relations.</div>
+            </a>
+
+            <a class="dev-tool-card" href="/tools/json-to-drizzle" aria-label="JSON to Drizzle">
+              <div class="dev-card__head">
+                <span class="dev-card__title">JSON to Drizzle</span>
+              </div>
+              <div class="dev-card__snippet">pgTable("users", &#123; ... &#125;)</div>
+              <div class="dev-card__desc">Generate Drizzle ORM table definitions for PostgreSQL, MySQL or SQLite from JSON.</div>
+            </a>
+
+            <a class="dev-tool-card" href="/tools/json-to-graphql" aria-label="JSON to GraphQL">
+              <div class="dev-card__head">
+                <span class="dev-card__title">JSON to GraphQL</span>
+              </div>
+              <div class="dev-card__snippet">type User &#123; id: ID! &#125;</div>
+              <div class="dev-card__desc">Infer GraphQL SDL types, inputs and queries from a JSON response.</div>
             </a>
           </div>
         </div>

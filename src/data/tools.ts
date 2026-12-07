@@ -116,8 +116,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['formatter', 'json-beautifier', 'json-prettifier', 'json-fixer', 'json-online-formatter', 'format-json'],
     name: 'JSON Formatter',
     h1: 'JSON Formatter, Beautifier & Parser Online',
-    title: 'JSON Formatter Online — Free JSON Beautifier & Validator',
-    metaDesc: 'Free online JSON formatter, beautifier and validator. Pretty-print minified JSON with 2/4-space or tab indent, live error line numbers, and zero uploads.',
+    title: 'JSON Formatter & Prettifier — Private, Fast & Ad-Free',
+    metaDesc: 'Format, beautify, and minify large JSON files directly in your browser. Zero server uploads (100% private) with line-by-line syntax error detection.',
     keywords: 'json formatter, json formatter online, online json formatter, free json formatter, free online json formatter, json formatter online free, json formatter tool, pretty json formatter, format json, json format, json beautifier, beautify json, json beautify, beautify json online, online json beautifier, free json beautifier, pretty print json, json prettify, json prettifier, json parser, parse json, online json parser, json parse online, json parser tool, free json parser, json formatter and validator, online json formatter and validator, best json formatter, text to json formatter, string to json formatter, json formatter example',
     desc: 'Prettify, validate & syntax-highlight JSON',
     category: 'format-validate',
@@ -189,8 +189,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['validator', 'json-checker', 'json-lint', 'json-syntax-checker'],
     name: 'JSON Validator',
     h1: 'JSON Validator, Lint & Syntax Checker Online',
-    title: 'JSON Validator Online — Free JSON Lint & Syntax Checker',
-    metaDesc: 'Free online JSON validator and lint tool. Catch trailing commas, single quotes and unquoted keys with the exact line and column of every error. No upload.',
+    title: 'RFC 8259 JSON Validator & Linter — Pinpoint Syntax Errors',
+    metaDesc: 'Validate JSON against strict RFC 8259 rules. Instantly catch trailing commas, unescaped quotes, and bracket mismatches locally in your browser.',
     keywords: 'json validator, json validator online, online json validator, json validator tool, online json validator tool, free json validator online, json validator formatter, json validator and formatter, json validator and fixer, json validator with schema, json validator schema, schema json validator, json lint, json lint online, jsonlint, json checker, json checker online, json repair, json fixer, fix json online, validate json, json syntax checker, json linter, json error checker, rfc 8259 validator',
     desc: 'RFC 8259 validation with exact line errors',
     category: 'format-validate',
@@ -243,6 +243,14 @@ export const TOOLS: ToolItem[] = [
       {
         q: 'What RFC specification does this JSON validator enforce?',
         a: 'It strictly enforces IETF RFC 8259 (and ECMA-404), which defines the universal grammar for JavaScript Object Notation data exchange.'
+      },
+      {
+        q: 'What is the difference between JSON linting and JSON validation?',
+        a: 'JSON linting often refers to checking style and whitespace formatting, while JSON validation strictly verifies RFC 8259 syntax rules. JSON2X validates both syntax and structure while reporting exact parse error lines.'
+      },
+      {
+        q: 'Can I validate JSON directly from a REST API response?',
+        a: 'Yes. Copy the raw response body from browser DevTools, curl, or Postman and paste it into the validator input for instant local checking without sending tokens anywhere.'
       }
     ]
   },
@@ -252,8 +260,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['minifier', 'minify-json', 'json-compressor'],
     name: 'JSON Minifier',
     h1: 'JSON Minifier & Compressor Online',
-    title: 'JSON Minifier Online — Free JSON Compressor & Size Reducer',
-    metaDesc: 'Free online JSON minifier and compressor. Minify JSON to cut payload size up to 60% — every space, tab and newline outside strings stripped, data identical.',
+    title: 'JSON Minifier & Compressor — Strip Whitespace Locally',
+    metaDesc: 'Compress and minify JSON payloads to reduce API bandwidth and storage size. 100% client-side execution with instant byte-savings calculation.',
     keywords: 'json minifier, json minifier online, online json minifier, free json minifier, minify json, json minify, json minify tool, json minify online, json compressor, compress json, json compression, reduce json size, strip json whitespace, json one line, minify json for curl command, minify json without uploading, json one line string converter, json whitespace remover online, minify large json file browser',
     desc: 'Strip whitespace & compress payload size',
     category: 'format-validate',
@@ -299,8 +307,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['diff', 'json-compare', 'json-diff-checker', 'compare-json'],
     name: 'JSON Diff',
     h1: 'JSON Compare & JSON Diff Checker Online',
-    title: 'JSON Compare Online — Free JSON Diff Checker & Viewer',
-    metaDesc: 'Compare two JSON files online with a free JSON diff checker. Semantic compare ignores key order and formatting, highlighting added, removed and modified keys.',
+    title: 'Semantic JSON Diff & Compare — Highlight Key/Value Changes',
+    metaDesc: 'Compare two JSON objects or API responses side-by-side. Ignores key ordering to show true structural diffs, added fields, and type mismatches.',
     keywords: 'json compare, json diff, json diff checker, json diff checker online, online json diff checker, compare json, json compare online, online json compare, json compare tool, json comparison tool, json difference checker, json file difference checker, compare two json files, compare json differences, json diff viewer, json diff online, diff json online, semantic json diff, json comparator, json difference',
     desc: 'Compare two JSON objects & highlight diffs',
     category: 'format-validate',
@@ -340,8 +348,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['json2csv', 'json-csv-converter'],
     name: 'JSON to CSV',
     h1: 'JSON to CSV Converter Online',
-    title: 'JSON to CSV Converter Online — Free JSON to Excel Export',
-    metaDesc: 'Free JSON to CSV converter online. Flattens nested objects into dot-notation columns, auto-detects headers and exports RFC 4180 CSV, TSV or Excel files.',
+    title: 'JSON to CSV Converter — Flatten Nested Arrays & Objects',
+    metaDesc: 'Transform complex nested JSON arrays into clean, Excel-ready CSV spreadsheets in seconds. Handles custom delimiters locally without uploading data.',
     keywords: 'json to csv, convert json to csv, json to csv converter, json to csv online, online json to csv converter, json to csv converter online, convert json to csv online, free json to csv converter, json to csv converter free, convert json to csv format, json to excel, json to tsv, json to spreadsheet, export json to csv, json2csv, convert json array to csv, json to csv with utf8 bom, nested json to flat csv columns, json to csv online no upload, convert api response json to csv, rfc 4180 json csv converter',
     desc: 'Export JSON arrays to downloadable CSV',
     category: 'converters',
@@ -370,6 +378,10 @@ export const TOOLS: ToolItem[] = [
       {
         q: 'What is the maximum file size for browser CSV conversion?',
         a: 'The converter handles tens of thousands of rows smoothly within client memory.'
+      },
+      {
+        q: 'What CSV delimiters are supported?',
+        a: 'Comma (standard RFC 4180 CSV), semicolon (European locale Excel), tab (TSV), and pipe delimiters are all supported via the toolbar dropdown.'
       }
     ]
   },
@@ -379,8 +391,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['csv2json', 'csv-json-converter'],
     name: 'CSV to JSON',
     h1: 'CSV to JSON Converter Online',
-    title: 'CSV to JSON Converter Online — Free CSV & TSV to JSON',
-    metaDesc: 'Free CSV to JSON converter online. Turn spreadsheet, TSV or Excel-exported rows into a typed JSON array — numbers, booleans and nulls detected for you.',
+    title: 'CSV to JSON Converter — Auto-Detect Types & Delimiters',
+    metaDesc: 'Convert CSV spreadsheets into structured JSON arrays or objects in your browser. Automatically infers numbers, booleans, and nested headers offline.',
     keywords: 'csv to json, convert csv to json, csv to json converter, csv to json online, online csv to json converter, free csv to json converter, csv to json converter online, excel to json, excel to json converter, tsv to json, tsv to json converter, spreadsheet to json, csv2json, parse csv to json online, convert csv to json array, semicolon csv to json online, tab delimited csv to json, csv with quotes and newlines to json, csv to json auto detect numbers booleans, convert excel csv to json no upload',
     desc: 'Parse CSV into JSON with type auto-detect',
     category: 'converters',
@@ -422,8 +434,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['yaml-to-json', 'json2yaml', 'yaml2json'],
     name: 'JSON to YAML',
     h1: 'JSON to YAML & YAML to JSON Converter',
-    title: 'JSON to YAML & YAML to JSON Converter — Free Online',
-    metaDesc: 'Free online JSON to YAML and YAML to JSON converter. Clean 2-space indentation for Kubernetes manifests, Docker Compose and CI pipelines. No upload.',
+    title: 'JSON to YAML Converter — Kubernetes Configs, Both Ways',
+    metaDesc: 'Convert JSON to YAML 1.2 and YAML back to JSON for Kubernetes manifests, Docker Compose, and CI workflows. 2-space indentation, 100% client-side.',
     keywords: 'json to yaml, convert json to yaml, json to yaml converter, json to yaml online, yaml to json, convert yaml to json, yaml to json converter, yaml to json online, free json to yaml converter, online yaml to json converter, json yaml converter, json2yaml, yaml2json, convert json to k8s yaml, convert json to docker compose yaml, convert json to github actions yaml, kubernetes manifest json to yaml, bidirectional json yaml converter online, json to yaml no upload',
     desc: 'Convert JSON to clean YAML and vice versa',
     category: 'converters',
@@ -465,8 +477,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['xml-to-json', 'json2xml', 'xml2json'],
     name: 'JSON to XML',
     h1: 'JSON to XML & XML to JSON Converter',
-    title: 'JSON to XML & XML to JSON Converter — Free Online',
-    metaDesc: 'Free online JSON to XML and XML to JSON converter. Custom root tag, indented well-formed output and repeated array siblings for SOAP, RSS and legacy APIs.',
+    title: 'JSON to XML Converter — Custom Root & SOAP-Ready | JSON2X',
+    metaDesc: 'Convert JSON to well-formed XML and back. Set a custom root element, wrap repeated array items, and escape entities for SOAP and legacy APIs. No uploads.',
     keywords: 'json to xml, convert json to xml, json to xml converter, json to xml online, xml to json, convert xml to json, xml to json converter, xml to json online, online xml to json converter, free xml to json converter, json xml converter, json2xml, xml2json, json to soap xml, xml parser to json, convert json array to xml with root tag, escape xml special characters json, json to xml client side no upload, xml to json attribute parser, well formed xml generator from json',
     desc: 'Convert JSON objects into valid XML trees',
     category: 'converters',
@@ -508,8 +520,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['json2toml'],
     name: 'JSON to TOML',
     h1: 'JSON to TOML Converter Online',
-    title: 'JSON to TOML Converter Online — Free TOML Config Tool',
-    metaDesc: 'Free online JSON to TOML converter for Cargo.toml, pyproject.toml and Hugo config. Nested objects become [table] headers and arrays stay inline. No upload.',
+    title: 'JSON to TOML Converter — Cargo.toml & pyproject | JSON2X',
+    metaDesc: 'Convert JSON configs into valid TOML v1.0.0 for Rust Cargo.toml, Python pyproject.toml, and Hugo. Nested objects become tables. Zero server uploads.',
     keywords: 'json to toml, convert json to toml, json to toml converter, json to toml online, online json to toml converter, free json to toml converter, json to toml config, json2toml, toml converter online, pyproject.toml generator, cargo.toml json converter, convert json to hugo config toml, nested json to toml table section, json to python poetry toml, free json to toml no upload',
     desc: 'Convert JSON into TOML configuration files',
     category: 'converters',
@@ -547,8 +559,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['json2sql', 'json-sql-converter'],
     name: 'JSON to SQL',
     h1: 'JSON to SQL Table & INSERT Converter',
-    title: 'JSON to SQL Online — Free CREATE TABLE & INSERT Generator',
-    metaDesc: 'Free online JSON to SQL converter. Infers column types and generates CREATE TABLE plus escaped INSERT statements for PostgreSQL, MySQL and SQLite. No upload.',
+    title: 'JSON to SQL Converter — CREATE TABLE & INSERT DDL',
+    metaDesc: 'Convert JSON arrays into CREATE TABLE DDL and escaped INSERT statements for PostgreSQL, MySQL, and SQLite with inferred column types. 100% client-side.',
     keywords: 'json to sql, convert json to sql, json to sql converter, json to sql online, online json to sql converter, free json to sql converter, json to sql insert, json to insert statement, json to create table, json to postgresql, json to mysql, json to sqlite, json sql generator, json array to sql table, convert json array to sql create table and insert, infer sql column types from json, escaped sql insert from json online, json to sql migration seed script, json to sql no upload',
     desc: 'Generate CREATE TABLE & INSERT statements',
     category: 'converters',
@@ -592,8 +604,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['multi-converter', 'json-to-all', 'converter'],
     name: 'JSON Multi-Converter',
     h1: 'JSON Multi-Converter: 7-in-1 Code & Schema Generator',
-    title: 'JSON Converter Online — 7-in-1 TS, Zod, SQL & Schema',
-    metaDesc: 'One JSON in, seven outputs: TypeScript interfaces, Zod schemas, Mongoose models, SQL DDL, JSON Schema, OpenAPI and mock data. Free and fully client-side.',
+    title: 'JSON Multi-Converter — TS, Zod, SQL & OpenAPI at Once',
+    metaDesc: 'Paste one JSON payload and get TypeScript, Zod, Mongoose, SQL DDL, JSON Schema, OpenAPI 3.0, and mock data together. 100% client-side, no signup.',
     keywords: 'json converter, json converter online, online json converter, free json converter, convert json, json multi converter, all in one json converter, json to typescript, json to zod, json to mongoose, json to openapi, json to schema, json to sql, convert json to multiple formats, convert json to typescript and zod together, api response to schema and types converter, zero upload json multi converter',
     desc: 'TS, Zod, Mongoose, SQL, OpenAPI, Schema & Mock',
     category: 'generators',
@@ -632,8 +644,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['json-to-ts', 'json-to-typescript'],
     name: 'JSON to TypeScript',
     h1: 'JSON to TypeScript Interface & Type Generator',
-    title: 'JSON to TypeScript Online — Free Interface & Type Generator',
-    metaDesc: 'Generate TypeScript interfaces from JSON in one paste. Infers nested types, unions, optional keys and arrays from any API response. Free, no upload.',
+    title: 'JSON to TypeScript Interface Generator — Strict & Fast',
+    metaDesc: 'Generate clean, idiomatic TypeScript interfaces and types from any JSON payload instantly. Handles nested objects, union types, and optional fields.',
     keywords: 'json to typescript, json to typescript online, online json to typescript converter, free json to typescript converter, json to ts, convert json to typescript, json to interface, json to interface generator, typescript interface generator, typescript interface from json, json to ts type, quicktype online, ts interface generator from json, nested json to typescript interfaces, json array to typescript union types, infer optional properties typescript json, react nextjs json to typescript generator, generate d.ts types from json api, json to typescript offline no upload',
     desc: 'Generate TS interfaces, types & Zod schemas',
     category: 'generators',
@@ -675,8 +687,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['json-to-go', 'json-to-rust', 'json-to-python'],
     name: 'JSON to Code',
     h1: 'JSON to Go Structs, Rust Serde & Python Models',
-    title: 'JSON to Go, Rust & Python — Free Struct & Model Generator',
-    metaDesc: 'Convert JSON to Go structs, Rust Serde structs or Python Pydantic models online. Correct types, json tags and serde attributes included. Free, no upload.',
+    title: 'JSON to Go, Rust & Python — Typed Model Generator',
+    metaDesc: 'Convert JSON into Go structs with json tags, Rust Serde models with derive macros, and Python Pydantic classes. Nested objects handled. 100% client-side.',
     keywords: 'json to go, json to go struct, json to golang, json to rust, json to rust struct, json to python, json to pydantic, json to dataclass, json to code, json to struct online, free json to go converter, convert json to golang, serde struct generator, json to go struct with json tags, json to rust serde derive serialize deserialize, json to python pydantic v2 basemodel, generate backend models from json free, json to go rust python no upload',
     desc: 'Generate Go, Rust Serde & Python Pydantic models',
     category: 'generators',
@@ -713,8 +725,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['schema', 'json-schema', 'schema-generator'],
     name: 'JSON Schema Generator',
     h1: 'JSON Schema Generator Online (Draft-07)',
-    title: 'JSON Schema Generator Online — Free Draft-07 From JSON',
-    metaDesc: 'Free online JSON schema generator. Turn sample JSON into a Draft-07 schema with inferred types, a required array and optional example values. Nothing uploaded.',
+    title: 'JSON Schema Generator (Draft-07) — Instant & Private',
+    metaDesc: 'Infer valid Draft-07 JSON Schemas from sample payloads automatically. Detects required fields, data types, and formats 100% locally in browser.',
     keywords: 'json schema generator, json schema generator online, online json schema generator, free json schema generator, generate json schema, generate json schema from json, json schema generator from json, json to json schema, json schema online, infer json schema, json schema draft-07, json schema draft 07 generator, schema json validator, json validator with schema, json schema draft 07 from api response, ajv json schema generator from json, generate json schema with required properties, openapi schema inference from json example',
     desc: 'Infer Draft-07 JSON Schema specifications',
     category: 'generators',
@@ -747,6 +759,10 @@ export const TOOLS: ToolItem[] = [
       {
         q: 'Is this JSON schema generator free, and is my sample uploaded?',
         a: 'It is free with no account, and nothing is uploaded. Inference runs in your browser, so a real API response used as the sample stays on your machine.'
+      },
+      {
+        q: 'Can I use the generated schema directly with AJV or OpenAPI validation?',
+        a: 'Yes. The generated Draft-07 schema works immediately with AJV, Joi, Fastify validation hooks, Python jsonschema, and OpenAPI 3 component definitions.'
       }
     ]
   },
@@ -756,8 +772,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['fake-json', 'mock-json'],
     name: 'JSON Mock Generator',
     h1: 'JSON Generator: Free Mock & Example JSON Data',
-    title: 'JSON Generator Online — Free Mock & Example JSON Data',
-    metaDesc: 'Free online JSON generator for mock and example data. Pick users, products, orders or transactions, set a row count, and get UUIDs, names, dates and geo fields.',
+    title: 'JSON Mock Data Generator — Zero-PII Fixtures | JSON2X',
+    metaDesc: 'Generate synthetic JSON arrays of users, products, orders, and transactions with UUIDs and ISO 8601 dates. Zero real PII, 100% client-side, no signup.',
     keywords: 'json generator, json generator online, online json generator, free json generator, json data generator, json example generator, json mock generator, json mock data generator, mock json generator, fake json generator, generate json data, generate mock json, random json generator, dummy json generator, fake api json, mock data generator, generate mock json users products orders, synthetic json test fixtures no pii, seed json data for jest vitest tests, mock json generator with uuid iso dates',
     desc: 'Generate realistic synthetic test datasets',
     category: 'generators',
@@ -795,8 +811,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['zod-schema-generator', 'json-zod'],
     name: 'JSON to Zod',
     h1: 'JSON to Zod Schema Generator Online',
-    title: 'JSON to Zod Online — Free Zod Schema Generator',
-    metaDesc: 'Convert JSON to a Zod schema online. Infers z.string(), z.number(), z.array() and nested z.object() calls with optional keys, ready to paste into TypeScript.',
+    title: 'JSON to Zod Schema Generator — Infer TypeScript Types',
+    metaDesc: 'Generate strict Zod validation schemas and TypeScript interfaces from any JSON object. Supports .nullable(), .optional(), and nested arrays.',
     keywords: 'json to zod, json to zod online, online json to zod converter, free json to zod converter, zod schema generator, zod schema generator online, zod schema from json, convert json to zod, zod type inference, typescript runtime validation, json to zod z.infer typescript, nextjs api response to zod validator, trpc zod schema from json example, react hook form zod schema from json, generate zod strict nullable schema from json, free json to zod no upload, convert nested json to zod object',
     desc: 'Generate Zod runtime validation schemas from JSON',
     category: 'generators',
@@ -829,6 +845,14 @@ export const TOOLS: ToolItem[] = [
       {
         q: 'Is this Zod schema generator free, and is my payload uploaded?',
         a: 'It is free with no signup, and nothing is uploaded — generation runs entirely in your browser tab.'
+      },
+      {
+        q: 'How does the generator detect email, URL, and UUID formats in Zod?',
+        a: 'The generator inspects each string value against patterns for email addresses (z.string().email()), HTTP/HTTPS URLs (z.string().url()), UUIDs (z.string().uuid()), and ISO-8601 datetimes (z.string().datetime()).'
+      },
+      {
+        q: 'Does the generated Zod schema work with Next.js API routes and tRPC?',
+        a: 'Yes. Paste the exported z.object() validator into Next.js App Router handlers or tRPC .input() router procedures and call schema.parse() or .safeParse() immediately.'
       }
     ]
   },
@@ -838,8 +862,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['prisma-schema-generator'],
     name: 'JSON to Prisma',
     h1: 'JSON to Prisma Schema Model Generator',
-    title: 'JSON to Prisma Online — Free Prisma Schema Generator',
-    metaDesc: 'Convert JSON to Prisma schema models online. Infers Int, String, Boolean and DateTime columns, marks @id primary keys and optional fields. Free, no upload.',
+    title: 'JSON to Prisma Schema Generator — Models & Relations',
+    metaDesc: 'Transform raw JSON objects into clean Prisma schema models with inferred scalar types, @id attributes, and nested relations. Runs 100% client-side.',
     keywords: 'json to prisma, json to prisma online, online json to prisma converter, free json to prisma converter, prisma schema generator, prisma schema generator online, prisma model generator, convert json to prisma, orm schema from json, schema.prisma generator, json to prisma schema postgresql mongodb, generate prisma model with @id @default, convert api json to schema.prisma model, json to prisma mysql sqlite table, prisma composite types from nested json, infer optional fields prisma from json, json to prisma orm no upload',
     desc: 'Generate Prisma ORM schema models from JSON',
     category: 'generators',
@@ -881,8 +905,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['drizzle-schema-generator'],
     name: 'JSON to Drizzle',
     h1: 'JSON to Drizzle ORM Schema Generator',
-    title: 'JSON to Drizzle Online — Free Drizzle ORM Schema Generator',
-    metaDesc: 'Convert JSON to Drizzle ORM tables online. Emits pgTable, mysqlTable or sqliteTable definitions with typed columns and primary keys. Free, no upload.',
+    title: 'JSON to Drizzle ORM Schema Generator (PG, MySQL, SQLite)',
+    metaDesc: 'Convert raw JSON payloads into type-safe Drizzle ORM tables instantly. Supports pgTable, mysqlTable, relations, and Zod inference. 100% client-side.',
     keywords: 'json to drizzle, json to drizzle online, online json to drizzle converter, free json to drizzle converter, drizzle orm schema generator, drizzle schema generator online, drizzle table generator, convert json to drizzle, typescript drizzle schema, pgtable generator, json to drizzle pgtable mysqltable sqlitetable, drizzle orm postgresql schema from json, generate drizzle kit table definition from json, nextjs drizzle schema generator from json, free json to drizzle no upload, convert api response to drizzle table',
     desc: 'Generate Drizzle ORM TypeScript table definitions',
     category: 'generators',
@@ -915,6 +939,10 @@ export const TOOLS: ToolItem[] = [
       {
         q: 'Is this Drizzle schema generator free, and is my JSON uploaded?',
         a: 'It is free with no signup, and nothing is uploaded — the table definition is generated in your browser.'
+      },
+      {
+        q: 'How do I switch between PostgreSQL, MySQL, and SQLite in Drizzle?',
+        a: 'Click the pgTable, mysqlTable, or sqliteTable dialect toggle directly inside the toolbar above the editor. Column helpers, JSONB/JSON mapping, and the drizzle-orm core import update immediately.'
       }
     ]
   },
@@ -924,8 +952,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['graphql-type-generator'],
     name: 'JSON to GraphQL',
     h1: 'JSON to GraphQL Schema SDL Generator',
-    title: 'JSON to GraphQL Online — Free GraphQL Schema SDL Generator',
-    metaDesc: 'Convert JSON to a GraphQL schema online. Maps values to String, Int, Float, Boolean and ID scalars and nests composite types. Free, no upload.',
+    title: 'JSON to GraphQL SDL Generator — Types, Inputs & Queries',
+    metaDesc: 'Turn any JSON response into GraphQL SDL: object types, Input types, and Query and Mutation stubs with matching scalars. Zero server uploads, no signup.',
     keywords: 'json to graphql, json to graphql online, online json to graphql converter, free json to graphql converter, graphql schema generator, graphql schema generator online, graphql type generator, convert json to graphql, json to sdl, graphql sdl from json, graphql type definitions from json, json to graphql input and query types, json to graphql non null schema, infer graphql id scalar from json, rest api json response to graphql sdl, apollo graphql schema generator from json, free json to graphql no upload',
     desc: 'Generate GraphQL SDL type definitions from JSON',
     category: 'generators',
@@ -969,8 +997,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['jsonpath-evaluator', 'jsonpath-tester'],
     name: 'JSONPath Tester',
     h1: 'JSONPath Evaluator & Query Tester Online',
-    title: 'JSONPath Tester Online — Free Evaluator & Cheat Sheet',
-    metaDesc: 'Test JSONPath expressions online with live results. Supports $, *, recursive descent, array slices and filters, plus a built-in syntax cheat sheet. Free.',
+    title: 'JSONPath Tester — Live RFC 9535 Query Evaluator | JSON2X',
+    metaDesc: 'Test JSONPath expressions against your JSON with live match results. Supports $, recursive descent, wildcards, array slices, and filters. Runs offline.',
     keywords: 'jsonpath, jsonpath tester, jsonpath tester online, online jsonpath tester, free jsonpath tester, jsonpath evaluator, jsonpath evaluator online, jsonpath online, jsonpath expression tester, test jsonpath online, query json, json path query, json query tool, jsonpath cheat sheet, jsonpath recursive descent tester, jsonpath array filter expression evaluator, test postman jsonpath query online, aws step functions jsonpath evaluator, extract nested json fields with jsonpath',
     desc: 'Test & debug JSONPath queries interactively',
     category: 'query-view',
@@ -1012,8 +1040,8 @@ export const TOOLS: ToolItem[] = [
     aliases: ['viewer', 'json-viewer', 'json-tree'],
     name: 'JSON Tree Viewer',
     h1: 'JSON Viewer: Online JSON File & Tree Viewer',
-    title: 'JSON Viewer Online — Free JSON File & Tree Viewer',
-    metaDesc: 'Free online JSON viewer for large JSON files. Expand or collapse any node in the tree, search keys and values, and read type badges and child counts.',
+    title: 'JSON Tree Viewer — Collapse & Search Large Files | JSON2X',
+    metaDesc: 'Open large JSON files as a collapsible tree with type badges, child counts, and key and value search. Inspect nested payloads locally with no upload.',
     keywords: 'json viewer, json viewer online, online json viewer, free json viewer, json file viewer, json tree viewer, json document viewer, large json viewer, json viewer and formatter, json viewer editor, json visualizer, interactive json tree, collapsible json tree, explore json, inspect json online, json tree search keys and values, view minified json as expandable tree, inspect large json api response in browser, open large json file without freezing',
     desc: 'Explore JSON as an interactive collapsible tree',
     category: 'query-view',

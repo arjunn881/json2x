@@ -1,6 +1,8 @@
 ---
 import { defaultLang, LANGUAGE_META, normalizeCleanPath, type Lang } from '../../i18n/ui';
 import { getCanonicalUrl, getHreflangAlternates } from '../../i18n/utils';
+import { isNoindexLocale, isNoindexLocalePath } from '../../i18n/indexing.mjs';
+import { CONTENT_AUTHOR } from '../../data/author';
 
 export interface Props {
   title: string;
@@ -27,7 +29,7 @@ const {
   ogType = 'website',
   robots = 'index, follow',
   publishedTime,
-  author = 'JSON2X Engineering Team',
+  author = CONTENT_AUTHOR.name,
   schema,
   isSecondary = false,
   contentLength,
@@ -65,11 +67,12 @@ const alternateOgLocales = hreflangAlternates.filter(
 );
 
 // Secondary threshold check: Automatically drop 'noindex, follow' if secondary, variation parameter, or below content threshold
-// Protects against GSC "Discovered - currently not indexed" bloat and AdSense Low Value Content penalties
+// Also concentrate crawl budget by enforcing noindex, follow on the locales in src/i18n/indexing.mjs
+const isPrunedLocaleRoute = isNoindexLocale(lang) || isNoindexLocalePath(canonicalPathname);
 const hasTrackingOrVariantParams = Astro.url.searchParams.size > 0;
 const isMinorVariation = isSecondary || hasTrackingOrVariantParams;
 const meetsContentThreshold = isMinorVariation ? false : (contentLength !== undefined ? contentLength >= 250 : true);
-const thresholdRobots = (!meetsContentThreshold) ? 'noindex, follow' : robots;
+const thresholdRobots = (isPrunedLocaleRoute || !meetsContentThreshold) ? 'noindex, follow' : robots;
 
 // Force noindex on ALL *.pages.dev hostnames (main staging + every unique deployment preview)
 const isStaging = Astro.url.hostname.endsWith('.pages.dev');
@@ -86,11 +89,8 @@ const WEBSITE_DESCRIPTIONS: Record<Lang, string> = {
   it: 'Toolkit universale JSON e CSV per sviluppatori — privacy al 100% nel browser.',
 };
 
-const searchTargetBase = lang === defaultLang
-  ? `${siteUrl}/tools`
-  : `${siteUrl}/${lang}/tools`;
-
-// Base Schema.org WebSite & Organization
+// Base Schema.org WebSite, WebPage & Organization.
+// No SearchAction: the catalog has no ?q= search and Google retired the sitelinks search box (Nov 2024).
 const baseSchemas = [
   {
     '@context': 'https://schema.org',
@@ -98,16 +98,18 @@ const baseSchemas = [
     'name': 'JSON2X',
     'url': lang === defaultLang ? 'https://json2x.com' : `https://json2x.com/${lang}`,
     'inLanguage': langMeta.bcp47,
-    'description': WEBSITE_DESCRIPTIONS[lang] || WEBSITE_DESCRIPTIONS.en,
-    'potentialAction': {
-      '@type': 'SearchAction',
-      'target': `${searchTargetBase}?q={search_term_string}`,
-      'query-input': 'required name=search_term_string'
-    },
-    // GEO: speakable — marks key page sections for AI voice/summary extraction
+    'description': WEBSITE_DESCRIPTIONS[lang] || WEBSITE_DESCRIPTIONS.en
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    'url': canonicalUrl,
+    'name': title,
+    'inLanguage': langMeta.bcp47,
+    // GEO: speakable belongs on WebPage/Article — marks the sections answer engines should read out
     'speakable': {
       '@type': 'SpeakableSpecification',
-      'cssSelector': ['h1', '.tool-hero__desc', '#direct-answer', '#blog-intro', '.tool-hero__title']
+      'cssSelector': ['h1', '#direct-answer', '#blog-intro', '.tool-hero__desc']
     }
   },
   {
@@ -115,7 +117,7 @@ const baseSchemas = [
     '@type': 'Organization',
     'name': 'JSON2X',
     'url': 'https://json2x.com',
-    'logo': 'https://json2x.com/favicon.svg',
+    'logo': 'https://json2x.com/favicon-192.png',
     'sameAs': [
       'https://github.com/arjunn881/json2x'
     ],

@@ -1,0 +1,269 @@
+---
+import type { Lang } from '../../i18n/ui';
+
+export interface Props {
+  isEn?: boolean;
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+
+const EN_PATTERNS = [
+  {
+    id: 'unexpected-token-pos-0',
+    heading: 'Unexpected token in JSON at position 0',
+    badge: 'SyntaxError · Byte 0',
+    cause:
+      'Occurs when the parser expects `{`, `[`, or a JSON primitive at byte index 0 but receives HTML (`<!DOCTYPE html>` from an HTTP 502/404 response), a leading UTF-8 BOM (`0xFEFF`), single quotes (`\'`), or an unquoted JavaScript identifier (`undefined`).',
+    fix: 'Verify the HTTP Content-Type header is application/json, strip any leading BOM, and replace single quotes with double quotes (`"`).',
+    brokenSample: "<!DOCTYPE html>\n<html><body>502 Bad Gateway</body></html>"
+  },
+  {
+    id: 'unexpected-end-of-input',
+    heading: 'Unexpected end of JSON input',
+    badge: 'Truncated Stream',
+    cause:
+      'Triggered when `JSON.parse()` hits EOF before matching an opening `{`, `[`, or opening double quote `"`. Common culprits are an empty HTTP body (`res.text() === ""`), network timeout mid-stream, or a missing closing bracket `}`.',
+    fix: 'Check `response.ok` and non-empty body before parsing, and balance every opening `{` and `[` bracket pair.',
+    brokenSample: '{\n  "requestId": "req_8821",\n  "items": [\n    { "sku": "PRO-1", "qty": 2\n'
+  },
+  {
+    id: 'trailing-comma-rfc8259',
+    heading: 'Trailing comma invalid RFC 8259',
+    badge: 'RFC 8259 §4',
+    cause:
+      'JavaScript, TypeScript, and Python permit trailing commas after the last element of an object or array, but IETF RFC 8259 strictly rejects commas immediately preceding `}` or `]` (`SyntaxError: Expected double-quoted property name`).',
+    fix: 'Delete the comma following the final member inside every `{ ... }` object and `[ ... ]` array.',
+    brokenSample: '{\n  "host": "api.json2x.com",\n  "port": 443,\n  "tls": true,\n}'
+  },
+  {
+    id: 'comments-not-allowed-json',
+    heading: 'Comments not allowed in JSON',
+    badge: 'JSON vs JSONC/JSON5',
+    cause:
+      'Standard RFC 8259 JSON has zero comment syntax. Files containing `// single-line` or `/* block */` comments (such as VS Code JSONC configs) immediately throw a token exception in strict `JSON.parse()`, Go `encoding/json`, Python `json.loads()`, and Rust `serde_json`.',
+    fix: 'Strip comments before parsing or move commented config files to JSONC, YAML, or TOML.',
+    brokenSample: '{\n  // Production database pool settings\n  "maxPoolSize": 25,\n  "ssl": true\n}'
+  }
+];
+
+// Native Japanese copy: the error strings themselves stay in English because that is what
+// runtimes print and what people paste into search.
+const JA_PATTERNS = [
+  {
+    ...EN_PATTERNS[0],
+    badge: 'SyntaxError・先頭バイト',
+    cause: 'パーサーは先頭で `{`・`[`・JSONの値を期待していますが、HTTP 502/404のHTMLページ（`<!DOCTYPE html>`）、UTF-8のBOM（`0xFEFF`）、シングルクォート、クォートのない `undefined` などを受け取ると発生します。fetchで「JSON.parse エラー」が出たら、まずこれを疑ってください。',
+    fix: 'レスポンスのContent-Typeが application/json か確認し、先頭のBOMを取り除き、シングルクォートをダブルクォートに置き換えます。'
+  },
+  {
+    ...EN_PATTERNS[1],
+    badge: '途中で途切れたデータ',
+    cause: '開いた `{`・`[`・ダブルクォートが閉じる前に `JSON.parse()` が入力の終わりに達すると発生します。よくある原因は、空のHTTPレスポンス（`res.text() === ""`）、通信の途中でのタイムアウト、閉じ括弧 `}` の書き忘れです。',
+    fix: '解析前に `response.ok` と本文が空でないことを確認し、すべての `{` と `[` に対応する閉じ括弧があるかチェックします。'
+  },
+  {
+    ...EN_PATTERNS[2],
+    heading: '末尾カンマ（ケツカンマ）はRFC 8259違反',
+    cause: 'JavaScript・TypeScript・Pythonではオブジェクトや配列の最後の要素の後ろにカンマを書けますが、RFC 8259では `}` や `]` の直前のカンマは不正です（`SyntaxError: Expected double-quoted property name`）。',
+    fix: 'すべての `{ ... }` と `[ ... ]` で、最後の要素の後ろのカンマを削除します。'
+  },
+  {
+    ...EN_PATTERNS[3],
+    heading: 'JSONにコメントは書けない',
+    cause: '標準のJSONにはコメントの構文がありません。`// 1行コメント` や `/* ブロック */` を含むファイル（VS CodeのJSONC設定など）は、`JSON.parse()`・Goの `encoding/json`・Pythonの `json.loads()`・Rustの `serde_json` ですぐにエラーになります。',
+    fix: '解析前にコメントを取り除くか、コメントが必要な設定はJSONC・YAML・TOMLに移します。'
+  }
+];
+
+const KO_PATTERNS = [
+  {
+    ...EN_PATTERNS[0],
+    badge: 'SyntaxError · 첫 바이트',
+    cause: '파서는 맨 앞에서 `{`, `[`, 또는 JSON 값을 기대하지만 HTTP 502/404 HTML 페이지(`<!DOCTYPE html>`), UTF-8 BOM(`0xFEFF`), 작은따옴표, 따옴표 없는 `undefined` 등을 받으면 발생합니다. fetch에서 "JSON.parse 오류"가 나면 가장 먼저 의심해야 할 원인입니다.',
+    fix: '응답의 Content-Type이 application/json인지 확인하고, 맨 앞의 BOM을 제거하고, 작은따옴표를 큰따옴표로 바꿉니다.'
+  },
+  {
+    ...EN_PATTERNS[1],
+    badge: '중간에 잘린 데이터',
+    cause: '열린 `{`, `[`, 큰따옴표가 닫히기 전에 `JSON.parse()`가 입력 끝에 도달하면 발생합니다. 흔한 원인은 빈 HTTP 응답(`res.text() === ""`), 전송 중 타임아웃, 닫는 괄호 `}` 누락입니다.',
+    fix: '파싱 전에 `response.ok`와 본문이 비어 있지 않은지 확인하고, 모든 `{`와 `[`에 짝이 맞는 닫는 괄호가 있는지 점검합니다.'
+  },
+  {
+    ...EN_PATTERNS[2],
+    heading: '후행 쉼표(trailing comma)는 RFC 8259 위반',
+    cause: 'JavaScript, TypeScript, Python에서는 객체나 배열의 마지막 요소 뒤에 쉼표를 쓸 수 있지만, RFC 8259에서는 `}`나 `]` 바로 앞의 쉼표가 허용되지 않습니다(`SyntaxError: Expected double-quoted property name`).',
+    fix: '모든 `{ ... }`와 `[ ... ]`에서 마지막 요소 뒤의 쉼표를 지웁니다.'
+  },
+  {
+    ...EN_PATTERNS[3],
+    heading: 'JSON에는 주석을 쓸 수 없음',
+    cause: '표준 JSON에는 주석 문법이 없습니다. `// 한 줄 주석`이나 `/* 블록 */`이 들어간 파일(VS Code JSONC 설정 등)은 `JSON.parse()`, Go `encoding/json`, Python `json.loads()`, Rust `serde_json`에서 바로 오류가 납니다.',
+    fix: '파싱 전에 주석을 제거하거나, 주석이 필요한 설정은 JSONC, YAML, TOML로 옮깁니다.'
+  }
+];
+
+const DE_PATTERNS = [
+  {
+    ...EN_PATTERNS[0],
+    badge: 'SyntaxError · Byte 0',
+    cause: 'Tritt auf, wenn der Parser an Position 0 `{`, `[` oder einen JSON-Wert erwartet, aber eine HTML-Seite (`<!DOCTYPE html>` aus einer 502- oder 404-Antwort), ein UTF-8-BOM (`0xFEFF`), einfache Anführungszeichen oder ein unquotiertes `undefined` erhält. Wenn fetch einen JSON.parse-Fehler meldet, ist das die erste Ursache, die Sie prüfen sollten.',
+    fix: 'Prüfen Sie, ob der Content-Type der Antwort application/json ist, entfernen Sie ein führendes BOM und ersetzen Sie einfache durch doppelte Anführungszeichen.'
+  },
+  {
+    ...EN_PATTERNS[1],
+    badge: 'Abgeschnittene Daten',
+    cause: 'Tritt auf, wenn `JSON.parse()` das Ende der Eingabe erreicht, bevor ein geöffnetes `{`, `[` oder Anführungszeichen geschlossen wurde. Typische Ursachen: ein leerer HTTP-Body (`res.text() === ""`), ein Timeout mitten in der Übertragung oder eine fehlende schließende Klammer `}`.',
+    fix: 'Prüfen Sie vor dem Parsen `response.ok` und ob der Body leer ist, und stellen Sie sicher, dass jedes `{` und `[` geschlossen wird.'
+  },
+  {
+    ...EN_PATTERNS[2],
+    heading: 'Trailing Comma verstößt gegen RFC 8259',
+    cause: 'JavaScript, TypeScript und Python erlauben ein Komma nach dem letzten Element eines Objekts oder Arrays, RFC 8259 dagegen nicht: Ein Komma direkt vor `}` oder `]` ist ungültig (`SyntaxError: Expected double-quoted property name`).',
+    fix: 'Entfernen Sie in jedem `{ ... }`-Objekt und `[ ... ]`-Array das Komma nach dem letzten Element.'
+  },
+  {
+    ...EN_PATTERNS[3],
+    heading: 'Kommentare sind in JSON nicht erlaubt',
+    cause: 'Standard-JSON kennt keine Kommentare. Dateien mit `// Zeilenkommentar` oder `/* Block */` (etwa JSONC-Konfigurationen aus VS Code) führen in `JSON.parse()`, Go `encoding/json`, Pythons `json.loads()` und Rusts `serde_json` sofort zu einem Fehler.',
+    fix: 'Entfernen Sie Kommentare vor dem Parsen oder verschieben Sie kommentierte Konfigurationen nach JSONC, YAML oder TOML.'
+  }
+];
+
+const ES_PATTERNS = [
+  {
+    ...EN_PATTERNS[0],
+    badge: 'SyntaxError · byte 0',
+    cause: 'Ocurre cuando el parser espera `{`, `[` o un valor JSON en la posición 0 pero recibe una página HTML (`<!DOCTYPE html>` de una respuesta 502 o 404), un BOM UTF-8 (`0xFEFF`), comillas simples o un `undefined` sin comillas. Si fetch te da un error de JSON.parse, es lo primero que debes revisar.',
+    fix: 'Comprueba que el Content-Type de la respuesta sea application/json, elimina el BOM inicial y cambia las comillas simples por dobles.'
+  },
+  {
+    ...EN_PATTERNS[1],
+    badge: 'Datos cortados',
+    cause: 'Ocurre cuando `JSON.parse()` llega al final de la entrada antes de cerrar un `{`, un `[` o unas comillas abiertas. Las causas típicas son un cuerpo HTTP vacío (`res.text() === ""`), un timeout a mitad de la transferencia o una llave de cierre `}` olvidada.',
+    fix: 'Antes de analizar, comprueba `response.ok` y que el cuerpo no esté vacío, y asegúrate de que cada `{` y `[` tenga su cierre.'
+  },
+  {
+    ...EN_PATTERNS[2],
+    heading: 'La coma final no es válida según la RFC 8259',
+    cause: 'JavaScript, TypeScript y Python permiten una coma después del último elemento de un objeto o array, pero la RFC 8259 la prohíbe: una coma justo antes de `}` o `]` no es válida (`SyntaxError: Expected double-quoted property name`).',
+    fix: 'Elimina la coma que sigue al último elemento en cada objeto `{ ... }` y array `[ ... ]`.'
+  },
+  {
+    ...EN_PATTERNS[3],
+    heading: 'JSON no admite comentarios',
+    cause: 'El JSON estándar no tiene sintaxis de comentarios. Los archivos con `// comentario de línea` o `/* bloque */` (como las configuraciones JSONC de VS Code) fallan de inmediato en `JSON.parse()`, en `encoding/json` de Go, en `json.loads()` de Python y en `serde_json` de Rust.',
+    fix: 'Elimina los comentarios antes de analizar o pasa las configuraciones comentadas a JSONC, YAML o TOML.'
+  }
+];
+
+const PT_PATTERNS = [
+  {
+    ...EN_PATTERNS[0],
+    badge: 'SyntaxError · byte 0',
+    cause: 'Acontece quando o parser espera `{`, `[` ou um valor JSON na posição 0, mas recebe uma página HTML (`<!DOCTYPE html>` de uma resposta 502 ou 404), um BOM UTF-8 (`0xFEFF`), aspas simples ou um `undefined` sem aspas. Se o fetch der erro de JSON.parse, esta é a primeira coisa a verificar.',
+    fix: 'Confira se o Content-Type da resposta é application/json, remova o BOM do início e troque as aspas simples por duplas.'
+  },
+  {
+    ...EN_PATTERNS[1],
+    badge: 'Dados cortados',
+    cause: 'Acontece quando `JSON.parse()` chega ao fim da entrada antes de fechar um `{`, um `[` ou aspas abertas. As causas típicas são um corpo HTTP vazio (`res.text() === ""`), um timeout no meio da transferência ou uma chave de fechamento `}` esquecida.',
+    fix: 'Antes de analisar, confira `response.ok` e se o corpo não está vazio, e garanta que cada `{` e `[` tenha o seu fechamento.'
+  },
+  {
+    ...EN_PATTERNS[2],
+    heading: 'Vírgula final é inválida pela RFC 8259',
+    cause: 'JavaScript, TypeScript e Python aceitam vírgula depois do último elemento de um objeto ou array, mas a RFC 8259 proíbe: uma vírgula logo antes de `}` ou `]` é inválida (`SyntaxError: Expected double-quoted property name`).',
+    fix: 'Remova a vírgula depois do último elemento em cada objeto `{ ... }` e array `[ ... ]`.'
+  },
+  {
+    ...EN_PATTERNS[3],
+    heading: 'JSON não aceita comentários',
+    cause: 'O JSON padrão não tem sintaxe de comentários. Arquivos com `// comentário de linha` ou `/* bloco */` (como as configurações JSONC do VS Code) falham na hora em `JSON.parse()`, no `encoding/json` do Go, no `json.loads()` do Python e no `serde_json` do Rust.',
+    fix: 'Remova os comentários antes de analisar ou passe as configurações comentadas para JSONC, YAML ou TOML.'
+  }
+];
+
+const LABELS = {
+  en: { eyebrow: 'Runtime Diagnostics & Troubleshooting', title: 'Instant JSON.parse() Error Decoder', spec: 'RFC 8259 Grammar Spec', fix: 'Fix:', test: 'Test Error in Validator' },
+  pt: { eyebrow: 'Diagnóstico e solução de erros', title: 'Erros de JSON.parse(): causas e soluções', spec: 'Especificação RFC 8259 (em inglês)', fix: 'Solução:', test: 'Testar este erro no validador' },
+  es: { eyebrow: 'Diagnóstico y solución de errores', title: 'Errores de JSON.parse(): causas y soluciones', spec: 'Especificación RFC 8259 (en inglés)', fix: 'Solución:', test: 'Probar este error en el validador' },
+  de: { eyebrow: 'Fehlerdiagnose & Lösungen', title: 'JSON.parse()-Fehler: Ursachen und Lösungen', spec: 'RFC-8259-Spezifikation (Englisch)', fix: 'Lösung:', test: 'Fehler im Validator testen' },
+  ko: { eyebrow: '오류 진단 및 해결', title: 'JSON.parse() 오류 원인과 해결 방법', spec: 'RFC 8259 문법 명세(영어)', fix: '해결 방법:', test: '이 오류를 검사기에서 테스트' },
+  ja: { eyebrow: 'エラー診断とトラブルシューティング', title: 'JSON.parse() エラーの原因と直し方', spec: 'RFC 8259 文法仕様（英語）', fix: '対処法：', test: 'このエラーをバリデータで試す' },
+};
+const PATTERNS_BY_LANG: Partial<Record<Lang, typeof EN_PATTERNS>> = { ja: JA_PATTERNS, ko: KO_PATTERNS, de: DE_PATTERNS, es: ES_PATTERNS, pt: PT_PATTERNS };
+const ERROR_PATTERNS = PATTERNS_BY_LANG[lang] ?? EN_PATTERNS;
+const L = (LABELS as Record<string, typeof LABELS.en>)[lang] ?? LABELS.en;
+---
+
+<section
+  id="json-error-decoder"
+  class="mt-8 mb-8 p-5 rounded-xl border border-zinc-800 bg-zinc-950 font-sans"
+  aria-labelledby="error-decoder-heading"
+>
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+    <div>
+      <span class="text-[11px] font-mono uppercase tracking-wider text-rose-400 font-semibold block mb-1">
+        {L.eyebrow}
+      </span>
+      <h2 id="error-decoder-heading" class="text-lg font-bold text-zinc-100 m-0">
+        {L.title}
+      </h2>
+    </div>
+    <a
+      href="/docs/rfc8259-json-specification"
+      class="text-xs font-mono text-indigo-400 hover:text-indigo-300 underline underline-offset-2"
+    >
+      {L.spec} &rarr;
+    </a>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {ERROR_PATTERNS.map((item) => (
+      <article class="rounded-lg border border-zinc-800/90 bg-zinc-900/60 p-4 flex flex-col justify-between">
+        <div>
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <h3 class="text-sm font-semibold text-zinc-100 font-mono m-0">{item.heading}</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase font-semibold bg-rose-950/60 text-rose-300 border border-rose-800/60 shrink-0">
+              {item.badge}
+            </span>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-2.5">{item.cause}</p>
+          <p class="text-xs text-emerald-300/90 leading-relaxed mb-3 font-mono">
+            <strong>{L.fix}</strong> {item.fix}
+          </p>
+        </div>
+        <div>
+          <button
+            type="button"
+            class="decoder-test-btn px-2.5 py-1 rounded border border-zinc-700 bg-zinc-950 hover:bg-zinc-800 text-[11px] font-mono text-zinc-200 transition-colors cursor-pointer"
+            data-sample={item.brokenSample}
+          >
+            {L.test} &uarr;
+          </button>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>
+
+<script is:inline>
+  (function initErrorDecoder() {
+    var sec = document.getElementById('json-error-decoder');
+    if (!sec) return;
+    sec.querySelectorAll('.decoder-test-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var sample = btn.getAttribute('data-sample') || '';
+        var inputEl = document.getElementById('json-input');
+        var valBtn = document.getElementById('validate-btn');
+        if (inputEl) {
+          inputEl.value = sample;
+          inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+          if (valBtn) setTimeout(function () { valBtn.click(); }, 10);
+          inputEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+    });
+  })();
+</script>

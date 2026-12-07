@@ -4,9 +4,10 @@ import type { ToolFAQ } from '../../data/tools';
 export interface Props {
   faqs?: ToolFAQ[];
   title?: string;
+  emitSchema?: boolean;
 }
 
-const { faqs = [], title = 'Frequently Asked Questions' } = Astro.props;
+const { faqs = [], title = 'Frequently Asked Questions', emitSchema = true } = Astro.props;
 
 const faqSchema = faqs.length > 0 ? {
   '@context': 'https://schema.org',
@@ -22,19 +23,19 @@ const faqSchema = faqs.length > 0 ? {
 } : null;
 ---
 
-{faqSchema && (
+{emitSchema && faqSchema && (
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 )}
 
 {faqs.length > 0 && (
   <section class="tool-section" style="margin-top:var(--space-12);">
     <h2 class="tool-section__title">{title}</h2>
-    <div class="faq-grid">
-      {faqs.map((faq) => (
-        <div class="faq-card">
-          <h3 class="faq-card__q">{faq.q}</h3>
-          <p class="faq-card__a">{faq.a}</p>
-        </div>
+    <div style="display:flex;flex-direction:column;gap:var(--space-3);">
+      {faqs.map((faq, idx) => (
+        <details class="faq-card" open={idx < 2 ? true : undefined} style="padding:var(--space-4) var(--space-5);cursor:pointer;">
+          <summary class="faq-card__q" style="margin-bottom:0;cursor:pointer;list-style:none;">{faq.q}</summary>
+          <p class="faq-card__a" style="margin-top:var(--space-3);margin-bottom:0;">{faq.a}</p>
+        </details>
       ))}
     </div>
   </section>

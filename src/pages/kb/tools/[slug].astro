@@ -1,10 +1,10 @@
 ---
 import KbLayout from '../../../layouts/KbLayout.astro';
-import { TOOL_PAGES, resolveToolSlug, getPseoKeywords, getPseoCategory } from '../../../data/tool-pseo';
+import { getActivePseoPages, resolveToolSlug, getPseoKeywords, getPseoCategory } from '../../../data/tool-pseo';
 import type { ToolPseoPage } from '../../../data/tool-pseo';
 
 export function getStaticPaths() {
-  return TOOL_PAGES.map((page) => ({
+  return getActivePseoPages().map((page) => ({
     params: { slug: page.slug },
     props: { page }
   }));

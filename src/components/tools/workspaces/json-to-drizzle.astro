@@ -3,6 +3,7 @@ import type { ToolItem } from '../../../data/tools';
 import { defaultLang, type Lang } from '../../../i18n/ui';
 import { getLocalizedTool } from '../../../i18n/tools';
 import { getWorkspaceStrings } from '../../../i18n/workspaces';
+import { useTranslatedPath } from '../../../i18n/utils';
 
 export interface Props {
   tool: ToolItem;
@@ -12,6 +13,7 @@ export interface Props {
 const { tool, lang = defaultLang } = Astro.props;
 const locTool = getLocalizedTool(tool, lang);
 const ws = getWorkspaceStrings(lang);
+const translatePath = useTranslatedPath(lang);
 const isEn = lang === 'en';
 const payload = { ...ws, __isEn: isEn };
 ---
@@ -32,6 +34,10 @@ const payload = { ...ws, __isEn: isEn };
     .ts-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:var(--space-2); padding:var(--space-3) var(--space-4); background:var(--bg-raised); border:1px solid var(--bg-border); border-radius:var(--radius-lg); margin-bottom:var(--space-4); }
     .ts-toolbar__divider { width:1px; height:24px; background:var(--bg-border); flex-shrink:0; margin-inline:var(--space-1); }
     .ts-toolbar__label   { font-size:var(--text-xs); font-weight:var(--font-semibold); color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em; white-space:nowrap; }
+    .dialect-toggle-group { display:inline-flex; background:var(--bg-base); border:1px solid var(--bg-border); border-radius:var(--radius-md); padding:2px; gap:2px; }
+    .dialect-toggle-btn { border:none; background:transparent; color:var(--text-secondary); font-family:var(--font-mono); font-size:11px; font-weight:var(--font-semibold); padding:5px 10px; border-radius:calc(var(--radius-md) - 2px); cursor:pointer; transition:all var(--transition-fast); }
+    .dialect-toggle-btn:hover { color:var(--text-primary); background:var(--bg-raised); }
+    .dialect-toggle-btn.active { background:var(--accent); color:#fff; }
     .ts-select { padding:var(--space-2) var(--space-3); background:var(--bg-base); color:var(--text-primary); border:1px solid var(--bg-border); border-radius:var(--radius-md); font-size:var(--text-xs); font-weight:var(--font-semibold); cursor:pointer; outline:none; transition:border-color var(--transition-fast); }
     .ts-select:focus { border-color:var(--accent); }
     .ts-input { padding:var(--space-2) var(--space-3); background:var(--bg-base); color:var(--text-primary); border:1px solid var(--bg-border); border-radius:var(--radius-md); font-size:var(--text-xs); font-family:var(--font-mono); outline:none; width:140px; transition:border-color var(--transition-fast); }
@@ -71,7 +77,12 @@ const payload = { ...ws, __isEn: isEn };
         <div class="ts-toolbar__divider"></div>
 
         <span class="ts-toolbar__label">{isEn ? 'Dialect' : ws.dialectLabel.replace(/[:：]\s*$/, '')}</span>
-        <select class="ts-select" id="dialect-sel" aria-label={ws.dialectLabel}>
+        <div class="dialect-toggle-group" role="group" aria-label="Drizzle ORM Dialect">
+          <button type="button" class="dialect-toggle-btn active" data-dialect="pg">pgTable</button>
+          <button type="button" class="dialect-toggle-btn" data-dialect="mysql">mysqlTable</button>
+          <button type="button" class="dialect-toggle-btn" data-dialect="sqlite">sqliteTable</button>
+        </div>
+        <select class="ts-select sr-only" id="dialect-sel" aria-label={ws.dialectLabel}>
           <option value="pg">PostgreSQL (pgTable)</option>
           <option value="mysql">MySQL (mysqlTable)</option>
           <option value="sqlite">SQLite (sqliteTable)</option>
@@ -94,6 +105,9 @@ const payload = { ...ws, __isEn: isEn };
         </button>
         <button class="btn btn--ghost" id="copy-btn">{ws.copy}</button>
         <button class="btn btn--ghost" id="download-btn">{ws.downloadTs}</button>
+        <a href={translatePath('/tools/json-to-zod')} class="btn btn--ghost" id="export-zod-btn" title="Export current JSON payload to Zod Schema Generator">
+          Export to Zod Schema &rarr;
+        </a>
         <button class="btn btn--ghost" id="clear-btn" style="margin-left:auto">{ws.clear}</button>
       </div>
 
@@ -205,9 +219,16 @@ const payload = { ...ws, __isEn: isEn };
       for (const [key, val] of entries) {
         const isId = addIdEl.checked && ['id', '_id'].includes(key.toLowerCase());
         if (Array.isArray(val) || (val !== null && typeof val === 'object')) {
-          // JSON column for nested
-          usedFns.add('text');
-          cols.push(`  ${key}: text('${key}') // nested object — consider a separate table`);
+          if (dialect === 'pg') {
+            usedFns.add('jsonb');
+            cols.push(`  ${key}: jsonb('${key}')`);
+          } else if (dialect === 'mysql') {
+            usedFns.add('json');
+            cols.push(`  ${key}: json('${key}')`);
+          } else {
+            usedFns.add('text');
+            cols.push(`  ${key}: text('${key}', { mode: 'json' })`);
+          }
         } else {
           const { fn, extra } = inferDrizzle(val, dialect);
           usedFns.add(fn);
@@ -233,7 +254,7 @@ const payload = { ...ws, __isEn: isEn };
       return raw
         .replace(/\b(import|from|export|const)\b/g, '<span class="dr-kw">$1</span>')
         .replace(/('drizzle-orm\/[^']*')/g, '<span class="dr-str">$1</span>')
-        .replace(/\b(pgTable|mysqlTable|sqliteTable|text|integer|real|boolean|timestamp|datetime|doublePrecision|double|tinyint)\b/g, '<span class="dr-fn">$1</span>')
+        .replace(/\b(pgTable|mysqlTable|sqliteTable|text|integer|real|boolean|timestamp|datetime|doublePrecision|double|tinyint|jsonb|json)\b/g, '<span class="dr-fn">$1</span>')
         .replace(/(\/\/ [^\n]*)/g, '<span class="dr-comment">$1</span>');
     }
 
@@ -257,7 +278,30 @@ const payload = { ...ws, __isEn: isEn };
     let t;
     inputEl.addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 400); });
     tableNameEl.addEventListener('input', () => { clearTimeout(t); t = setTimeout(render, 200); });
-    dialectSel.addEventListener('change', render);
+    dialectSel.addEventListener('change', () => {
+      document.querySelectorAll('.dialect-toggle-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-dialect') === dialectSel.value);
+      });
+      render();
+    });
+    document.querySelectorAll('.dialect-toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        dialectSel.value = btn.getAttribute('data-dialect') || 'pg';
+        document.querySelectorAll('.dialect-toggle-btn').forEach(b => {
+          b.classList.toggle('active', b === btn);
+        });
+        render();
+      });
+    });
+    const exportZodBtn = document.getElementById('export-zod-btn');
+    if (exportZodBtn) {
+      exportZodBtn.addEventListener('click', () => {
+        const val = inputEl.value.trim();
+        if (val) {
+          try { sessionStorage.setItem('json2x_pipeline_payload', val); } catch (e) {}
+        }
+      });
+    }
     addIdEl.addEventListener('change', render);
 
     copyBtn.addEventListener('click', () => {

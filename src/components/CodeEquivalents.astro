@@ -1,0 +1,196 @@
+---
+import type { ToolItem } from '../data/tools';
+import { defaultLang, type Lang } from '../i18n/ui';
+import { getLocalizedToolRegistry } from '../i18n/tools';
+import { useTranslations } from '../i18n/utils';
+
+export interface Props {
+  tool: ToolItem;
+  lang?: Lang;
+}
+
+const { tool, lang = defaultLang } = Astro.props;
+const registry = getLocalizedToolRegistry(tool.id, lang);
+const t = useTranslations(lang);
+const copiedLabel = t('snippets.copied');
+---
+
+<section
+  class="mt-8 mb-8 font-sans"
+  aria-label={t('snippets.ariaLabel')}
+  data-copied-label={copiedLabel}
+>
+  <!-- Section Title & Terminal Quick-Run -->
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <div class="flex items-center gap-2">
+      <span class="p-1.5 rounded-md bg-zinc-800 text-indigo-400">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+        </svg>
+      </span>
+      <div>
+        <h3 class="text-sm font-semibold text-zinc-100 tracking-wide uppercase font-mono">
+          {t('snippets.heading')}
+        </h3>
+        <p class="text-xs text-zinc-400">
+          {t('snippets.subheading')}
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 bg-zinc-950 border border-zinc-800 rounded-lg px-3 py-1.5 font-mono text-xs text-zinc-300">
+      <span class="text-emerald-400 font-bold">$</span>
+      <code class="text-zinc-300 truncate max-w-[260px] md:max-w-[420px]">{registry.terminalCommand}</code>
+      <button
+        type="button"
+        class="copy-btn ml-1 px-2 py-0.5 rounded bg-zinc-800 hover:bg-zinc-700 text-[11px] text-zinc-200 transition-colors cursor-pointer"
+        data-copy-target={registry.terminalCommand}
+        aria-label={t('snippets.copyCliAria')}
+      >
+        {t('snippets.copy')}
+      </button>
+    </div>
+  </div>
+
+  <!-- Tabbed Multi-Runtime Equivalents (Node.js, Python, Go, Bash/jq) -->
+  <div class="rounded-xl border border-zinc-800 bg-zinc-950 shadow-xl overflow-hidden mb-6">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800/80 bg-zinc-900/70 px-4 py-2.5">
+      <div class="flex flex-wrap items-center gap-2" role="tablist">
+        {registry.executionSnippets.map((snippet, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            class={`snippet-tab px-3 py-1 rounded-md text-xs font-mono font-medium transition-colors cursor-pointer ${
+              idx === 0
+                ? 'bg-zinc-800 text-indigo-300 border border-zinc-700 shadow-sm active'
+                : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/50'
+            }`}
+            data-tab-target={`snippet-panel-${tool.id}-${snippet.language}-${idx}`}
+          >
+            {snippet.label}
+          </button>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        class="copy-active-snippet-btn flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-800 hover:bg-zinc-700 border border-zinc-700/80 text-xs font-mono text-zinc-200 transition-all cursor-pointer"
+        aria-label={t('snippets.copySnippetAria')}
+      >
+        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+        </svg>
+        <span class="copy-text">{t('snippets.copy')}</span>
+      </button>
+    </div>
+
+    <div class="p-4 bg-zinc-950 font-mono text-xs">
+      {registry.executionSnippets.map((snippet, idx) => (
+        <div
+          id={`snippet-panel-${tool.id}-${snippet.language}-${idx}`}
+          role="tabpanel"
+          class={`snippet-panel ${idx === 0 ? 'block' : 'hidden'}`}
+          data-code-content={snippet.code}
+        >
+          <pre class="overflow-x-auto text-zinc-300 leading-relaxed font-mono selection:bg-indigo-500/30"><code>{snippet.code}</code></pre>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Engineering Edge-Case Analysis Cards -->
+  {registry.edgeCaseAnalysis && registry.edgeCaseAnalysis.length > 0 && (
+    <div class="mt-6 mb-4">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-zinc-400 font-mono">
+          {t('snippets.edgeCasesHeading')}
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {registry.edgeCaseAnalysis.map((item) => (
+          <div class="rounded-lg border border-zinc-800/90 bg-zinc-900/60 p-4 transition-all hover:border-zinc-700">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h4 class="text-sm font-semibold text-zinc-200">{item.title}</h4>
+              <span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase font-medium bg-indigo-950/60 text-indigo-300 border border-indigo-800/60 shrink-0">
+                {item.badge}
+              </span>
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed mb-3">{item.description}</p>
+            <div class="pt-2.5 border-t border-zinc-800/80 flex items-start gap-1.5 text-[11px] font-mono text-zinc-300">
+              <span class="text-emerald-400 font-bold shrink-0">{t('snippets.directiveLabel')}</span>
+              <span class="text-zinc-400">{item.technicalDirective}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+</section>
+
+<script is:inline>
+  (function initCodeEquivalentsModule() {
+    var section = document.querySelector('[data-copied-label]') || document;
+    var copiedLabel = section.getAttribute ? (section.getAttribute('data-copied-label') || 'Copied!') : 'Copied!';
+    var tabs = document.querySelectorAll('.snippet-tab');
+    var panels = document.querySelectorAll('.snippet-panel');
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var targetId = tab.getAttribute('data-tab-target');
+        tabs.forEach(function (t) {
+          t.classList.remove('active', 'bg-zinc-800', 'text-indigo-300', 'border', 'border-zinc-700', 'shadow-sm');
+          t.classList.add('text-zinc-400');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active', 'bg-zinc-800', 'text-indigo-300', 'border', 'border-zinc-700', 'shadow-sm');
+        tab.classList.remove('text-zinc-400');
+        tab.setAttribute('aria-selected', 'true');
+
+        panels.forEach(function (p) {
+          if (p.id === targetId) {
+            p.classList.remove('hidden');
+            p.classList.add('block');
+          } else {
+            p.classList.add('hidden');
+            p.classList.remove('block');
+          }
+        });
+      });
+    });
+
+    var copyActiveBtn = document.querySelector('.copy-active-snippet-btn');
+    if (copyActiveBtn) {
+      copyActiveBtn.addEventListener('click', function () {
+        var activePanel = document.querySelector('.snippet-panel.block');
+        if (!activePanel) return;
+        var code = activePanel.getAttribute('data-code-content') || activePanel.innerText;
+        navigator.clipboard.writeText(code).then(function () {
+          var txtEl = copyActiveBtn.querySelector('.copy-text');
+          if (txtEl) {
+            var orig = txtEl.textContent;
+            txtEl.textContent = copiedLabel;
+            copyActiveBtn.classList.add('text-emerald-400', 'border-emerald-700');
+            setTimeout(function () {
+              txtEl.textContent = orig;
+              copyActiveBtn.classList.remove('text-emerald-400', 'border-emerald-700');
+            }, 1800);
+          }
+        });
+      });
+    }
+
+    document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var val = btn.getAttribute('data-copy-target');
+        if (!val) return;
+        navigator.clipboard.writeText(val).then(function () {
+          var orig = btn.textContent;
+          btn.textContent = copiedLabel;
+          setTimeout(function () { btn.textContent = orig; }, 1500);
+        });
+      });
+    });
+  })();
+</script>

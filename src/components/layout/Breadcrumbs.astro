@@ -10,9 +10,10 @@ export interface BreadcrumbItem {
 export interface Props {
   items: BreadcrumbItem[];
   lang?: Lang;
+  emitSchema?: boolean;
 }
 
-const { items, lang = defaultLang } = Astro.props;
+const { items, lang = defaultLang, emitSchema = true } = Astro.props;
 const siteUrl = 'https://json2x.com';
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
@@ -41,7 +42,7 @@ const breadcrumbSchema = {
 };
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+{emitSchema && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />}
 
 <nav aria-label={t('a11y.breadcrumb')} class="breadcrumb">
   <a class="breadcrumb__link" href={homeHref}>{t('breadcrumb.home')}</a>

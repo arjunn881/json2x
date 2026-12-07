@@ -10,7 +10,7 @@ if (!fs.existsSync(CONTENT_DIR)) {
   fs.mkdirSync(CONTENT_DIR, { recursive: true });
 }
 
-// ── Complete 17-Tool Documentation Matrix (AdSense Compliant) ───
+// ── Complete 17-Tool Documentation Matrix ───
 const SAMPLE_DOCS = [
   {
     filename: 'rfc8259-json-specification.mdx',

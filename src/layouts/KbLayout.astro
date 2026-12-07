@@ -5,6 +5,7 @@ import FAQSchema from '../components/seo/FAQSchema.astro';
 import type { KbFAQ } from '../data/kb';
 import { KB_TOPICS } from '../data/kb';
 import { getToolBySlugOrId } from '../data/tools';
+import { authorSchema } from '../data/author';
 
 export interface Props {
   title: string;
@@ -71,10 +72,7 @@ const techArticleSchema = {
     '@type': 'WebPage',
     '@id': `https://json2x.com${canonical}`
   },
-  'author': {
-    '@type': 'Organization',
-    'name': 'JSON2X Engineering Team'
-  },
+  'author': authorSchema(),
   'publisher': {
     '@type': 'Organization',
     'name': 'JSON2X',
@@ -87,13 +85,10 @@ const relatedTopics = KB_TOPICS
   .filter((t) => t.slug !== currentSlug)
   .slice(0, 5);
 
-// Google renders roughly 60 characters of a title before truncating it, so the
-// brand suffix is only worth appending when the keyword-bearing part still fits
-// beside it. Past that budget the bare title wins — a clipped keyword costs more
-// clicks than a missing brand name does.
-const TITLE_BUDGET = 60;
-const brandedTitle = `${title} | JSON2X`;
-const pageTitle = brandedTitle.length <= TITLE_BUDGET ? brandedTitle : title;
+// Single source of truth: render the authored title verbatim. No brand suffix is
+// appended here (that is how titles ended up double-branded); length, uniqueness
+// and branding are the data's job and are enforced by scripts/check-meta.mjs.
+const pageTitle = title;
 ---
 
 <BaseLayout

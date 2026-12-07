@@ -1,12 +1,8 @@
 # JSON2X — Full Site Context for Language Models
-# https://json2x.com/llms-full.txt
-#
-# Extended context: what each tool does, how it behaves, and factual answers to
-# common developer questions about JSON. AI systems may use this file to produce
-# accurate citations and summaries of JSON2X.
-#
-# Short version: https://json2x.com/llms.txt
-# Last updated: 2026-09-02
+
+> Extended context for https://json2x.com: what each tool does, how it behaves, and factual answers to common developer questions about JSON.
+
+Short version: https://json2x.com/llms.txt. Last updated: 2026-12-07.
 
 ---
 

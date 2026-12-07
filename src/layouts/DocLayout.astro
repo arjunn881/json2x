@@ -3,25 +3,33 @@ import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs from '../components/layout/Breadcrumbs.astro';
 import { DOCS } from '../data/docs';
 import { getToolBySlugOrId } from '../data/tools';
+import { authorSchema } from '../data/author';
 
 export interface Props {
+  /** On-page H1, breadcrumb label and TechArticle headline. */
   title: string;
+  /** Exact <title> text, rendered verbatim. Falls back to `title`. */
+  metaTitle?: string;
   description: string;
   category?: string;
   tags?: string[];
+  /** Ignored: authorship comes from src/data/author.ts. */
   author?: string;
   date?: string;
+  /** dateModified; defaults to `date`. */
+  updated?: string;
   primaryTool?: string;
   canonical?: string;
 }
 
 const {
   title,
+  metaTitle,
   description,
   category = 'Documentation',
   tags = [],
-  author = 'JSON2X Engineering Team',
   date = '2026-08-16',
+  updated,
   primaryTool = 'json-validator',
   canonical = Astro.url.pathname
 } = Astro.props;
@@ -37,12 +45,9 @@ const techArticleSchema = {
     '@type': 'WebPage',
     '@id': `https://json2x.com${canonical}`
   },
-  'author': {
-    '@type': 'Organization',
-    'name': author
-  },
+  'author': authorSchema(),
   'datePublished': date,
-  'dateModified': date,
+  'dateModified': updated || date,
   'publisher': {
     '@type': 'Organization',
     'name': 'JSON2X',
@@ -63,14 +68,10 @@ const relatedTools = ctaTool
 const currentSlug = canonical.replace('/docs', '').replace(/\/$/, '');
 const relatedDocs = DOCS.filter((d) => d.filename.replace(/\.mdx?$/, '') !== currentSlug).slice(0, 5);
 
-// Google renders roughly 60 characters of a title, and " | JSON2X Docs" costs 14 of
-// them. Keep the suffix only while the doc title still fits beside it; past that the
-// title itself carries the keywords, so it gets the whole budget.
-const TITLE_BUDGET = 60;
-const branded = `${title} | JSON2X Docs`;
-const pageTitle = branded.length <= TITLE_BUDGET
-  ? branded
-  : (`${title} | JSON2X`.length <= TITLE_BUDGET ? `${title} | JSON2X` : title);
+// Single source of truth: the <title> is exactly what the doc's data authored.
+// No brand suffix is appended here, so a title can never come out double-branded
+// or truncated; scripts/check-meta.mjs enforces length, uniqueness and branding.
+const pageTitle = metaTitle || title;
 ---
 
 <BaseLayout

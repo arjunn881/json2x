@@ -1,0 +1,100 @@
+---
+import { getNextStepsForTool } from '../../data/tool-presets';
+import { defaultLang, type Lang } from '../../i18n/ui';
+import { useTranslatedPath } from '../../i18n/utils';
+
+export interface Props {
+  toolId: string;
+  lang?: Lang;
+}
+
+const { toolId, lang = defaultLang } = Astro.props;
+const translatePath = useTranslatedPath(lang);
+const nextSteps = getNextStepsForTool(toolId);
+
+const HEADING_BY_LANG: Record<Lang, string> = {
+  en: 'Next Step Pipeline (Pass Active Payload →)',
+  es: 'Siguiente paso (Enviar payload activo →)',
+  ja: '次のワークフロー（現在のデータを受け渡す →）',
+  fr: 'Étape suivante (Transférer les données →)',
+  de: 'Nächster Schritt (Payload übergeben →)',
+  pt: 'Próximo passo (Passar dados ativos →)',
+  ko: '다음 단계 워크플로우 (현재 데이터 전달 →)',
+  it: 'Passaggio successivo (Passa i dati attivi →)'
+};
+const heading = HEADING_BY_LANG[lang] || HEADING_BY_LANG[defaultLang];
+---
+
+{nextSteps.length > 0 && (
+  <div
+    class="next-step-pipeline mt-4 mb-6 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-950/90 px-4 py-3 font-mono text-xs"
+    aria-label={heading}
+    data-tool-id={toolId}
+  >
+    <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      {heading}
+    </span>
+
+    <div class="flex flex-wrap items-center gap-2">
+      {nextSteps.map((step) => (
+        <a
+          href={translatePath(step.href)}
+          class="pipeline-step-link inline-flex items-center gap-1.5 px-3 py-1 rounded-md border border-zinc-700/80 bg-zinc-900 hover:bg-indigo-950/70 hover:border-indigo-500/70 text-zinc-200 hover:text-indigo-200 transition-colors text-[11px] no-underline"
+          data-source={step.source}
+        >
+          <span>{step.label}</span>
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      ))}
+    </div>
+  </div>
+)}
+
+<script is:inline>
+  (function initNextStepPipeline() {
+    var bar = document.querySelector('.next-step-pipeline');
+    if (!bar) return;
+
+    function getActivePayload(sourcePref) {
+      var container = document.querySelector('.tool-workspace-container') || document;
+      var inputEl = container.querySelector('#json-input, #converter-input, #csv-input, #jc-input, #json-a');
+      var outputEl = container.querySelector('#json-output, #mn-output, #converter-output, #jp-results');
+
+      var rawOut = '';
+      if (
+        outputEl &&
+        !outputEl.classList.contains('fm-output--empty') &&
+        !outputEl.classList.contains('ts-output--empty') &&
+        !outputEl.classList.contains('mn-output--empty')
+      ) {
+        var text = (outputEl.textContent || '').trim();
+        if (text && (text.startsWith('{') || text.startsWith('['))) {
+          rawOut = text;
+        }
+      }
+
+      var rawIn = inputEl ? (inputEl.value || '').trim() : '';
+
+      if (sourcePref === 'output' && rawOut) return rawOut;
+      if (sourcePref === 'input' && rawIn) return rawIn;
+      if (rawOut) return rawOut;
+      if (rawIn) return rawIn;
+      return '';
+    }
+
+    bar.querySelectorAll('.pipeline-step-link').forEach(function (link) {
+      link.addEventListener('click', function () {
+        var pref = link.getAttribute('data-source') || 'auto';
+        var payload = getActivePayload(pref);
+        if (payload) {
+          try {
+            sessionStorage.setItem('json2x_pipeline_payload', payload);
+          } catch (e) {}
+        }
+      });
+    });
+  })();
+</script>
