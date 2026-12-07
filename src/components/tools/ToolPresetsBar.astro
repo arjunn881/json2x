@@ -24,14 +24,14 @@ const barLabel = PRESET_LABEL_BY_LANG[lang] || PRESET_LABEL_BY_LANG[defaultLang]
 ---
 
 {presets.length > 0 && (
-  <div class="edge-presets-bar mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-zinc-800/90 bg-zinc-950 px-3 py-2 font-mono text-xs" role="group" aria-label={barLabel}>
-    <span class="text-[11px] font-semibold uppercase tracking-wider text-zinc-400 mr-1">
+  <div class="edge-presets-bar" role="group" aria-label={barLabel}>
+    <span class="edge-presets-bar__label">
       {barLabel}
     </span>
     {presets.map((preset, idx) => (
       <button
         type="button"
-        class="edge-preset-btn px-2.5 py-1 rounded-md border border-zinc-700/80 bg-zinc-900 hover:bg-zinc-800 hover:border-indigo-500/60 text-zinc-200 transition-colors cursor-pointer text-[11px]"
+        class="edge-preset-btn"
         data-preset-index={idx}
         data-payload={preset.payload}
         data-payload-b={preset.payloadB || ''}

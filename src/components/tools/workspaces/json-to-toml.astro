@@ -18,9 +18,9 @@ const payload = { ...ws, __isEn: isEn };
 
   <div class="options-bar" style="display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-3);padding:var(--space-3) var(--space-4);background:var(--bg-raised);border:1px solid var(--bg-border);border-radius:var(--radius-lg);margin-bottom:var(--space-4);">
         <button class="btn btn--primary" id="convert-btn">{ws.convert}</button>
-        <button class="btn btn--ghost btn--sm" id="copy-btn" style="margin-left:auto">{isEn ? 'Copy TOML' : ws.copyOutput}</button>
-        <button class="btn btn--ghost btn--sm" id="download-btn">{ws.downloadToml}</button>
-        <button class="btn btn--ghost btn--sm" id="clear-btn">{ws.clear}</button>
+        <button class="btn btn--ghost" id="copy-btn">{isEn ? 'Copy TOML' : ws.copyOutput}</button>
+        <button class="btn btn--ghost" id="download-btn">{ws.downloadToml}</button>
+        <button class="btn btn--ghost" id="clear-btn">{ws.clear}</button>
       </div>
 
       <div class="split-pane">

@@ -71,7 +71,7 @@ const payload = { ...ws, __isEn: isEn };
       background:var(--bg-base); border:1px solid var(--bg-border); border-radius:var(--radius-lg);
       padding:var(--space-4); font-family:var(--font-mono); font-size:var(--text-xs);
       line-height:var(--leading-relaxed); color:var(--text-primary); outline:none; resize:vertical;
-      min-height:460px; tab-size:2; transition:border-color var(--transition-fast), box-shadow var(--transition-fast);
+      min-height:360px; tab-size:2; transition:border-color var(--transition-fast), box-shadow var(--transition-fast);
     }
     .ts-textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-glow); }
     .ts-textarea.error { border-color:var(--error); box-shadow:0 0 0 3px var(--error-bg); }
@@ -79,7 +79,7 @@ const payload = { ...ws, __isEn: isEn };
     .ts-output {
       font-family:var(--font-mono); font-size:var(--text-xs); line-height:var(--leading-relaxed);
       background:var(--bg-base); border:1px solid var(--bg-border); border-radius:var(--radius-lg);
-      padding:var(--space-4); min-height:460px; max-height:75vh; overflow:auto;
+      padding:var(--space-4); min-height:360px; max-height:75vh; overflow:auto;
       white-space:pre; tab-size:2; color:var(--text-primary);
     }
     .ts-output--empty { color:var(--text-muted); font-style:italic; white-space:pre-wrap; }
@@ -135,7 +135,7 @@ const payload = { ...ws, __isEn: isEn };
         </button>
         <button class="btn btn--ghost" id="copy-btn">{ws.copy}</button>
         <button class="btn btn--ghost" id="download-btn">{ws.downloadPrisma}</button>
-        <button class="btn btn--ghost" id="clear-btn" style="margin-left:auto">{ws.clear}</button>
+        <button class="btn btn--ghost" id="clear-btn">{ws.clear}</button>
       </div>
 
       <!-- ── Workspace ──────────────────────────────────── -->

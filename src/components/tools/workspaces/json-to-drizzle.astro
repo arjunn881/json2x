@@ -48,10 +48,10 @@ const payload = { ...ws, __isEn: isEn };
     .ts-pane { display:flex; flex-direction:column; }
     .ts-pane__header { display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--space-2); }
     .ts-pane__title  { font-size:var(--text-xs); font-weight:var(--font-semibold); color:var(--text-secondary); text-transform:uppercase; letter-spacing:0.08em; }
-    .ts-textarea { background:var(--bg-base); border:1px solid var(--bg-border); border-radius:var(--radius-lg); padding:var(--space-4); font-family:var(--font-mono); font-size:var(--text-xs); line-height:var(--leading-relaxed); color:var(--text-primary); outline:none; resize:vertical; min-height:460px; tab-size:2; transition:border-color var(--transition-fast), box-shadow var(--transition-fast); }
+    .ts-textarea { background:var(--bg-base); border:1px solid var(--bg-border); border-radius:var(--radius-lg); padding:var(--space-4); font-family:var(--font-mono); font-size:var(--text-xs); line-height:var(--leading-relaxed); color:var(--text-primary); outline:none; resize:vertical; min-height:360px; tab-size:2; transition:border-color var(--transition-fast), box-shadow var(--transition-fast); }
     .ts-textarea:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-glow); }
     .ts-textarea.error { border-color:var(--error); box-shadow:0 0 0 3px var(--error-bg); }
-    .ts-output { font-family:var(--font-mono); font-size:var(--text-xs); line-height:var(--leading-relaxed); background:var(--bg-base); border:1px solid var(--bg-border); border-radius:var(--radius-lg); padding:var(--space-4); min-height:460px; max-height:75vh; overflow:auto; white-space:pre; tab-size:2; color:var(--text-primary); }
+    .ts-output { font-family:var(--font-mono); font-size:var(--text-xs); line-height:var(--leading-relaxed); background:var(--bg-base); border:1px solid var(--bg-border); border-radius:var(--radius-lg); padding:var(--space-4); min-height:360px; max-height:75vh; overflow:auto; white-space:pre; tab-size:2; color:var(--text-primary); }
     .ts-output--empty { color:var(--text-muted); font-style:italic; white-space:pre-wrap; }
     .ts-error { display:flex; align-items:flex-start; gap:var(--space-3); padding:var(--space-3) var(--space-4); background:var(--error-bg); color:var(--error); border:1px solid hsla(0,82%,63%,0.3); border-radius:var(--radius-md); font-size:var(--text-xs); margin-bottom:var(--space-4); }
     .ts-error__badge { flex-shrink:0; background:var(--error); color:#fff; border-radius:var(--radius-sm); padding:1px var(--space-2); font-weight:var(--font-semibold); font-family:var(--font-mono); }
@@ -108,7 +108,7 @@ const payload = { ...ws, __isEn: isEn };
         <a href={translatePath('/tools/json-to-zod')} class="btn btn--ghost" id="export-zod-btn" title="Export current JSON payload to Zod Schema Generator">
           Export to Zod Schema &rarr;
         </a>
-        <button class="btn btn--ghost" id="clear-btn" style="margin-left:auto">{ws.clear}</button>
+        <button class="btn btn--ghost" id="clear-btn">{ws.clear}</button>
       </div>
 
       <div class="ts-workspace">

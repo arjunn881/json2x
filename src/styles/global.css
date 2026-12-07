@@ -412,7 +412,7 @@ main {
   font-size:        var(--text-xs);
   line-height:      var(--leading-relaxed);
   resize:           vertical;
-  min-height:       460px;
+  min-height:       300px;
 }
 
 .textarea:focus, .input:focus, .select:focus {
@@ -442,7 +442,7 @@ main {
   flex-direction: column;
   min-width: 0;
   width: 100%;
-  min-height: 480px;
+  min-height: 390px;
 }
 
 .pane__header {
@@ -474,7 +474,7 @@ main {
   white-space:   pre-wrap;
   word-break:    break-word;
   overflow-wrap: anywhere;
-  min-height:    460px;
+  min-height:    300px;
   min-width:     0;
   tab-size:      2;
 }
@@ -492,6 +492,66 @@ main {
 main pre {
   max-width: 100%;
   overflow-x: auto;
+}
+
+/* Workspace bars (sample presets above, next-step links below) follow the
+   theme like the options bar and Workflow Mode bar, instead of a fixed
+   black strip that clashed with the light grey bars beside it. */
+.edge-presets-bar,
+.next-step-pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-raised);
+  border: 1px solid var(--bg-border);
+  border-radius: var(--radius-lg);
+}
+.edge-presets-bar { margin-bottom: var(--space-4); }
+.next-step-pipeline {
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+.edge-presets-bar__label,
+.next-step-pipeline__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: var(--space-1);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+.next-step-pipeline__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.edge-preset-btn,
+.pipeline-step-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: var(--font-medium);
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border: 1px solid var(--bg-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+.edge-preset-btn:hover,
+.pipeline-step-link:hover {
+  color: var(--text-primary);
+  border-color: var(--accent);
 }
 
 /* Let the input fill its pane so both columns end at the same line. */
