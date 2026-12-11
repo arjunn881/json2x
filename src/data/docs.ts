@@ -133,6 +133,7 @@ Client-side validation runs in the browser's JavaScript engine before network tr
       tags: ['formatter', 'beautify', 'linter', 'ast', 'formatting'],
       author: 'JSON2X',
       date: '2026-08-16',
+      updated: '2026-12-11',
       primaryTool: 'json-formatter'
     },
     markdown: `
@@ -177,6 +178,34 @@ function sortObjectKeys(obj) {
 ## 4. Best Practices for Large JSON Payloads
 1. Offload formatting of files over 1MB to Web Workers to prevent main-thread UI jank.
 2. Use streaming serializers for memory-constrained environments.
+
+## 5. Choosing an Indentation Style
+
+| Style | Typical use | Trade-off |
+| :--- | :--- | :--- |
+| 2 spaces | JavaScript and TypeScript projects, package.json | Compact, the most common default |
+| 4 spaces | Python projects, many Java and C# codebases | Easier to scan deep nesting, wider lines |
+| Tab | Teams that let each editor choose the width | Width differs between viewers |
+| None (minified) | Network payloads, storage | Smallest size, unreadable |
+
+\`JSON.stringify(value, null, 2)\` accepts a number from 0 to 10 (spaces) or a string of up to 10 characters such as a tab character. Values above 10 are capped at 10.
+
+## 6. What a Formatter Will Not Fix
+
+A formatter parses first and then prints, so it can only format input that is already valid JSON. Trailing commas, single quotes, comments and unquoted keys all stop the parser, and the formatter reports the line and column instead. Fix those first with the [JSON validator](/tools/json-validator), or read the [syntax error reference](/kb/json-errors) for the cause of each message.
+
+Formatting also never changes data. Key order is kept unless you ask for sorted keys, and numbers are printed as the parser read them, so a value such as \`1.0\` may print as \`1\` because JavaScript stores both as the same number.
+
+## 7. Formatting in Editors and CI
+
+To keep a repository consistent, format JSON automatically instead of by hand:
+
+- **Prettier** formats .json files with the same indentation rules as your code.
+- **VS Code** formats the open file with Shift+Alt+F (Windows and Linux) or Shift+Option+F (macOS).
+- **jq** formats on the command line with \`jq . input.json\`.
+- **Python** formats with \`python -m json.tool input.json\`.
+
+Running a format check in CI keeps whitespace-only changes out of code review. For quick one-off formatting, paste the payload into the [JSON formatter](/tools/json-formatter); everything runs in your browser.
     `
   },
   {
@@ -189,6 +218,7 @@ function sortObjectKeys(obj) {
       tags: ['json', 'minification', 'performance', 'bandwidth', 'optimization'],
       author: 'JSON2X',
       date: '2026-08-16',
+      updated: '2026-12-11',
       primaryTool: 'json-minifier'
     },
     markdown: `
@@ -215,6 +245,44 @@ function minifyJson(jsonString) {
 | Large Log Export | 4,200.0 | 6,500.0 | 3,950.0 | 480.0 |
 
 Minification combined with Brotli or Gzip HTTP transfer compression yields up to 90% bandwidth reductions.
+
+## 3. What Minification Removes and What It Keeps
+
+Minification removes only whitespace between tokens: spaces, tabs, carriage returns and line feeds outside strings. It never changes keys, values or order. Whitespace inside a string, such as \`"New York"\`, is data and is always kept.
+
+Because \`JSON.stringify(JSON.parse(text))\` round-trips through native values, it has two side effects worth knowing:
+
+- Numbers are normalised, so \`1.50\` becomes \`1.5\` and \`1e3\` becomes \`1000\`.
+- Integers above 9007199254740991 (2 to the power 53, minus 1) can lose precision.
+
+If you need byte-exact values, use a token-based minifier that copies number text unchanged instead of parsing to native numbers.
+
+## 4. When Minifying Pays Off
+
+| Situation | Benefit |
+| :--- | :--- |
+| API responses served with Gzip or Brotli | Small, usually a few percent after compression |
+| API responses served without compression | Large, often 20 to 40 percent |
+| JSON stored in databases, caches or localStorage | Large, since storage is uncompressed |
+| JSON embedded in HTML or JavaScript bundles | Moderate, and it lowers parse time slightly |
+| Config files in a repository | None: keep them formatted for readable diffs |
+
+The biggest win almost always comes from enabling HTTP compression on the server. Minify as well when the payload is stored, cached or sent without compression.
+
+## 5. Measuring the Difference
+
+Compare sizes before and after in Node.js:
+
+\`\`\`javascript
+const zlib = require('zlib');
+const pretty = JSON.stringify(data, null, 2);
+const minified = JSON.stringify(data);
+console.log('pretty', Buffer.byteLength(pretty));
+console.log('minified', Buffer.byteLength(minified));
+console.log('minified + gzip', zlib.gzipSync(minified).length);
+\`\`\`
+
+Measure with your real payloads, since the saving depends on how deeply nested the data is. The [JSON minifier](/tools/json-minifier) shows the byte saving for any input, and the [minification guide](/kb/json-minification) covers build and API workflows.
     `
   },
   {
@@ -227,6 +295,7 @@ Minification combined with Brotli or Gzip HTTP transfer compression yields up to
       tags: ['diff', 'comparison', 'algorithms', 'json-diff'],
       author: 'JSON2X',
       date: '2026-08-16',
+      updated: '2026-12-11',
       primaryTool: 'json-diff'
     },
     markdown: `
@@ -256,6 +325,42 @@ type Delta = {
   rightValue?: any;
 };
 \`\`\`
+
+## 3. Worked Example
+
+Comparing these two documents:
+
+\`\`\`json
+{ "id": 7, "name": "Ana", "tags": ["a", "b"], "plan": "free" }
+\`\`\`
+
+\`\`\`json
+{ "name": "Ana", "id": 7, "tags": ["a", "b", "c"], "plan": "pro", "trial": true }
+\`\`\`
+
+A line diff marks almost every line as changed because the key order moved. A structural diff reports only three changes:
+
+| Path | Change | Left | Right |
+| :--- | :--- | :--- | :--- |
+| \`$.tags[2]\` | ADDED | none | \`"c"\` |
+| \`$.plan\` | MODIFIED | \`"free"\` | \`"pro"\` |
+| \`$.trial\` | ADDED | none | \`true\` |
+
+## 4. How Arrays Are Compared
+
+Arrays are ordered, so they need a different strategy from objects:
+
+- **By index:** compares item 0 with item 0, and so on. Fast and correct for fixed-position data such as coordinates, but inserting one item at the start makes every later item look modified.
+- **By sequence (LCS):** finds the longest common subsequence, as the Myers algorithm does for text, so an insert shows as one ADDED item.
+- **By key:** for arrays of objects with a stable \`id\`, items are matched by that key, which handles both reordering and inserts.
+
+## 5. Type Changes and Numbers
+
+A change from \`"42"\` (string) to \`42\` (number) is reported as MODIFIED with a type change, because APIs often break on exactly this. Numbers are compared by value, so \`1.0\` and \`1\` are equal after parsing.
+
+## 6. Diffs in CI and Code Review
+
+Structural diffs are useful for API contract tests (compare a stored response with the current one), for config drift checks, and for reviewing fixture changes. Ignore volatile fields such as timestamps and request IDs before comparing. Compare two payloads side by side in the [JSON diff tool](/tools/json-diff), and see the [JSON diff checker guide](/kb/json-diff-checker) for more use cases.
     `
   },
   {
@@ -268,6 +373,7 @@ type Delta = {
       tags: ['json-to-csv', 'csv', 'converter', 'export', 'data-engineering'],
       author: 'JSON2X',
       date: '2026-08-16',
+      updated: '2026-12-11',
       primaryTool: 'json-to-csv'
     },
     markdown: `
@@ -300,6 +406,32 @@ id,user.name,user.address.city
 
 ## 3. RFC 4180 Escaping Compliance
 Fields containing commas, line breaks, or double quotes must be wrapped in double quotes, with internal quotes escaped as \`""\`.
+
+## 4. Building the Header Row
+
+Objects in an array do not always have the same keys. The converter scans every record and builds the header as the union of all flattened keys, in the order they are first seen. A record that lacks a key gets an empty cell in that column, so no data is lost and every row has the same number of fields.
+
+| Record | id | user.name | user.email |
+| :--- | :--- | :--- | :--- |
+| 1 | 101 | Alice | (empty) |
+| 2 | 102 | Bob | bob@example.com |
+
+## 5. Arrays of Objects
+
+An array of objects, such as order line items, cannot fit in one row without losing structure. There are three common choices:
+
+- **Keep as JSON text** in one cell. Nothing is lost and it can be parsed back later.
+- **Index the columns**, such as \`items.0.sku\` and \`items.1.sku\`. Works when arrays are short and of similar length.
+- **One row per item**, repeating the parent fields. This is best for analysis in spreadsheets or Pandas, but row counts grow.
+
+## 6. Opening the Result in Excel
+
+- Add a UTF-8 byte order mark if Excel shows accented characters incorrectly.
+- In locales that use a comma as the decimal separator, Excel expects a semicolon delimiter.
+- Long numeric IDs such as 16-digit card or order numbers can be shown in scientific notation. Import the column as text to keep them intact.
+- Values beginning with \`=\`, \`+\`, \`-\` or \`@\` can be run as formulas. If the CSV contains untrusted data, prefix such cells with a single quote to prevent CSV injection.
+
+Convert your data with the [JSON to CSV converter](/tools/json-to-csv), and read the [JSON to CSV guide](/kb/json-to-csv-guide) for step-by-step examples.
     `
   },
   {
@@ -312,6 +444,7 @@ Fields containing commas, line breaks, or double quotes must be wrapped in doubl
       tags: ['csv-to-json', 'csv', 'parser', 'type-inference', 'converter'],
       author: 'JSON2X',
       date: '2026-08-16',
+      updated: '2026-12-11',
       primaryTool: 'csv-to-json'
     },
     markdown: `
@@ -338,6 +471,41 @@ Since CSV is pure un-typed text, the engine inspects values against regex patter
 | \`"true"\` / \`"TRUE"\` | Boolean (\`boolean\`) | \`true\` |
 | \`"null"\` / \`"NULL"\` / \`""\` | Null | \`null\` |
 | \`"2026-08-16T12:00:00Z"\` | String (ISO Date) | \`"2026-08-16T12:00:00Z"\` |
+
+## 3. Quoted Fields and Line Breaks
+
+RFC 4180 allows a field to contain the delimiter, a double quote or a line break when the field is wrapped in double quotes. A quote inside a quoted field is written twice. So this CSV row has three fields, the second one spanning two lines:
+
+\`\`\`csv
+id,comment,score
+1,"Great tool, but ""beta"" label
+is confusing",4
+\`\`\`
+
+\`\`\`json
+[{ "id": 1, "comment": "Great tool, but \\"beta\\" label\\nis confusing", "score": 4 }]
+\`\`\`
+
+A parser that splits on line breaks and commas breaks on this input. Always use a real CSV parser.
+
+## 4. When Type Inference Should Be Turned Off
+
+Automatic typing is convenient, but some columns look numeric and are not:
+
+| Column | Raw value | Risk if inferred as a number |
+| :--- | :--- | :--- |
+| ZIP or postal code | \`02134\` | The leading zero is lost |
+| Phone number | \`0044 20 7946 0000\` | Spaces and leading zeros are lost |
+| Long ID | \`12345678901234567890\` | Precision is lost above 2 to the power 53 |
+| Version | \`1.10\` | Becomes 1.1 |
+
+Keep these columns as strings, either by disabling inference or by setting the column type explicitly.
+
+## 5. Headers and Empty Values
+
+The first row becomes the object keys. Duplicate header names should be made unique (for example \`name\` and \`name_2\`) or values will overwrite each other. Empty cells can become \`null\`, an empty string or be left out entirely. Pick one rule and apply it consistently, since downstream code treats each case differently.
+
+Try it in the [CSV to JSON converter](/tools/csv-to-json), and see the [CSV to JSON guide](/kb/csv-to-json-guide) for more examples.
     `
   },
   {
@@ -350,6 +518,7 @@ Since CSV is pure un-typed text, the engine inspects values against regex patter
       tags: ['json-to-yaml', 'yaml', 'kubernetes', 'docker', 'devops'],
       author: 'JSON2X',
       date: '2026-08-16',
+      updated: '2026-12-11',
       primaryTool: 'json-to-yaml'
     },
     markdown: `
@@ -377,6 +546,39 @@ services:
 
 ## 2. Block Scalars & Multiline Text
 Multiline strings in JSON (with \`\\n\`) serialize into clean YAML block scalars (\`|\` or \`>\`), maintaining readability.
+
+## 3. Quoting Rules That Keep Values Intact
+
+A good converter quotes a string whenever YAML would otherwise read it as another type:
+
+| JSON string | Unsafe YAML | Safe YAML |
+| :--- | :--- | :--- |
+| \`"yes"\` | yes (boolean in YAML 1.1) | "yes" |
+| \`"NO"\` | NO (boolean in YAML 1.1) | "NO" |
+| \`"1.10"\` | 1.10 (number 1.1) | "1.10" |
+| \`"null"\` | null (null value) | "null" |
+| \`"08"\` | 08 (number in some parsers) | "08" |
+| \`"key: value"\` | breaks the mapping | "key: value" |
+
+Strings that start with characters such as \`@\`, a backtick, \`!\`, \`&\`, \`%\` or \`{\` also need quotes, because YAML reserves them.
+
+## 4. Indentation
+
+YAML uses spaces only; a tab character in indentation is a syntax error. Two spaces per level is the convention for Kubernetes, Docker Compose and GitHub Actions. Every key at the same level must line up exactly, since one extra space changes which object a key belongs to.
+
+## 5. What Does Not Survive the Round Trip
+
+Converting JSON to YAML is lossless. Converting YAML back to JSON is not always:
+
+- Comments are dropped, because JSON has none.
+- Anchors and aliases are expanded into full copies.
+- Custom tags such as \`!Ref\` in CloudFormation have no JSON form.
+
+Keep the YAML file as the source of truth when it carries comments.
+
+## 6. Checking the Output
+
+Validate the result before deploying: \`kubectl apply --dry-run=client -f file.yaml\` for Kubernetes, \`docker compose config\` for Compose files, and the workflow editor for GitHub Actions. Convert with the [JSON to YAML converter](/tools/json-to-yaml), and read the [JSON vs YAML comparison](/kb/json-vs-yaml) for when to use each format.
     `
   },
   {
@@ -389,6 +591,7 @@ Multiline strings in JSON (with \`\\n\`) serialize into clean YAML block scalars
       tags: ['json-to-xml', 'xml', 'soap', 'rss', 'markup'],
       author: 'JSON2X',
       date: '2026-08-16',
+      updated: '2026-12-11',
       primaryTool: 'json-to-xml'
     },
     markdown: `
@@ -413,6 +616,38 @@ While modern web applications utilize JSON, enterprise SOAP services, legacy fin
   </user>
 </root>
 \`\`\`
+
+## 2. The Matching JSON Input
+
+The XML above comes from this JSON. The \`@id\` key becomes an attribute, and the \`roles\` array becomes repeated \`role\` elements inside a \`roles\` wrapper:
+
+\`\`\`json
+{
+  "user": {
+    "@id": "usr_101",
+    "name": "Alice Smith",
+    "roles": ["Admin", "Developer"]
+  }
+}
+\`\`\`
+
+## 3. Choosing a Root Element
+
+An XML document must have exactly one root element, but a JSON document can be an array or have several top-level keys. The converter wraps the output in a root element (by default \`root\`) so the XML is always well formed. Rename it to match the schema your receiving system expects, such as \`order\` or \`feed\`.
+
+## 4. Key Names That Are Not Valid XML
+
+XML element names cannot start with a digit, cannot contain spaces, and cannot start with the letters "xml" in any case. JSON keys have no such limits. Keys such as \`2fa\` or \`first name\` are converted to safe names, for example by adding a prefix or replacing spaces with underscores. Check these renamed keys against the receiving schema.
+
+## 5. Escaping Text
+
+Five characters have special meaning in XML. In text content, \`&\` and the less-than sign must always be escaped (as the entities amp and lt), and in attribute values the double quote must be escaped too. The converter escapes them automatically, so a value like \`Tom & Jerry\` becomes valid XML text.
+
+## 6. Types and Nulls
+
+XML has no number, boolean or null types; every value is text. \`42\`, \`true\` and \`null\` are written as text, and a null usually becomes an empty element. If the receiver needs types, describe them in an XSD schema.
+
+Convert with the [JSON to XML converter](/tools/json-to-xml), and compare the formats in [JSON vs XML](/kb/json-vs-xml).
     `
   },
   {
@@ -425,6 +660,7 @@ While modern web applications utilize JSON, enterprise SOAP services, legacy fin
       tags: ['json-to-toml', 'toml', 'rust', 'cargo', 'python'],
       author: 'JSON2X',
       date: '2026-08-16',
+      updated: '2026-12-11',
       primaryTool: 'json-to-toml'
     },
     markdown: `
@@ -448,6 +684,62 @@ edition = "2024"
 serde = { version = "1.0", features = ["derive"] }
 tokio = { version = "1.35", features = ["full"] }
 \`\`\`
+
+## 2. A JSON to TOML Mapping Example
+
+This JSON:
+
+\`\`\`json
+{
+  "title": "site",
+  "server": { "host": "0.0.0.0", "port": 8080 },
+  "users": [
+    { "name": "ana", "admin": true },
+    { "name": "li", "admin": false }
+  ]
+}
+\`\`\`
+
+becomes this TOML:
+
+\`\`\`toml
+title = "site"
+[server]
+host = "0.0.0.0"
+port = 8080
+[[users]]
+name = "ana"
+admin = true
+[[users]]
+name = "li"
+admin = false
+\`\`\`
+
+Root key-value pairs must come before the first table header, because every line after a header belongs to that table.
+
+## 3. Type Mapping
+
+| JSON | TOML |
+| :--- | :--- |
+| string | basic string in double quotes |
+| integer | integer (64-bit) |
+| decimal number | float |
+| true / false | boolean |
+| object | table or inline table |
+| array of primitives | array |
+| array of objects | array of tables |
+| null | no equivalent: the key is left out |
+
+TOML also has native date and time types. An ISO 8601 string from JSON can be written as an offset date-time such as \`1979-05-27T07:32:00Z\` if the reading program expects a date, or kept as a quoted string otherwise.
+
+## 4. Limits to Know
+
+- **No null:** TOML has no null value, so keys with null in JSON are dropped.
+- **Mixed arrays:** TOML 1.0 allows arrays with mixed types, but some older parsers built for 0.5 reject them.
+- **Top-level arrays:** a TOML document is always a table, so a JSON array at the root must be wrapped in a key first.
+- **Deep nesting** produces long dotted headers like \`[a.b.c.d]\`, which is a sign the data may suit JSON or YAML better.
+
+Convert with the [JSON to TOML converter](/tools/json-to-toml), and see [JSON vs TOML](/kb/json-vs-toml) for when TOML is the right choice.
     `
   },
   {
@@ -460,6 +752,7 @@ tokio = { version = "1.35", features = ["full"] }
       tags: ['json-to-sql', 'sql', 'postgres', 'mysql', 'sqlite', 'database'],
       author: 'JSON2X',
       date: '2026-08-16',
+      updated: '2026-12-11',
       primaryTool: 'json-to-sql'
     },
     markdown: `
@@ -487,6 +780,37 @@ INSERT INTO users (id, name, email, is_active) VALUES
 (1, 'Alice Smith', 'alice@example.com', true),
 (2, 'Bob Jones', 'bob@example.com', false);
 \`\`\`
+
+## 2. How Column Types Are Inferred
+
+The generator reads every record, not just the first, and picks the narrowest type that fits all values in a column:
+
+| Values seen in the column | Inferred type |
+| :--- | :--- |
+| Only whole numbers | INTEGER (BIGINT if any value exceeds the 32-bit range) |
+| Whole and decimal numbers | DOUBLE PRECISION, or REAL in SQLite |
+| Only true and false | BOOLEAN |
+| ISO 8601 date-time strings | TIMESTAMP |
+| Short strings | VARCHAR(255) |
+| Strings longer than 255 characters | TEXT |
+| Objects or arrays | JSONB in PostgreSQL, JSON in MySQL, TEXT in SQLite |
+| Mixed types | TEXT, the safest common type |
+
+A column that is missing or null in any record is created without \`NOT NULL\`.
+
+## 3. Escaping in Generated INSERT Statements
+
+String values are wrapped in single quotes, and a single quote inside a value is doubled, so \`O'Brien\` becomes \`'O''Brien'\`. Nested objects are serialised to JSON text before quoting. Booleans are written as \`TRUE\` and \`FALSE\` in PostgreSQL and as 1 and 0 where the dialect needs it.
+
+## 4. Primary Keys and Indexes
+
+If the data has an \`id\` field with unique values, it is a natural primary key. Otherwise, add a surrogate key: \`SERIAL\` or \`GENERATED ALWAYS AS IDENTITY\` in PostgreSQL, \`AUTO_INCREMENT\` in MySQL, or \`INTEGER PRIMARY KEY\` in SQLite. Add indexes for the columns you filter or join on; inference cannot know your query patterns.
+
+## 5. Review Before Running
+
+Inferred schemas describe your sample, not every future record. Before using the DDL in production, check string lengths against real limits, confirm which fields are truly required, and decide whether nested data belongs in a JSONB column or a child table. For application inserts, use parameterised queries instead of generated SQL text.
+
+Generate DDL with the [JSON to SQL tool](/tools/json-to-sql), and read the [JSON to SQL guide](/kb/json-to-sql-guide) and [JSON to PostgreSQL guide](/kb/json-to-postgresql) for worked examples.
     `
   },
   {
@@ -499,6 +823,7 @@ INSERT INTO users (id, name, email, is_active) VALUES
       tags: ['json-converter', 'multi-converter', 'typescript', 'zod', 'openapi', 'mongoose'],
       author: 'JSON2X',
       date: '2026-08-16',
+      updated: '2026-12-11',
       primaryTool: 'json-converter'
     },
     markdown: `
@@ -525,6 +850,39 @@ interface TypeNode {
   itemType?: TypeNode;
 }
 \`\`\`
+
+## 2. The Pipeline
+
+1. **Parse:** the input is parsed once with the native JSON parser. A syntax error stops the pipeline and reports its line and column.
+2. **Infer:** the parsed value is walked recursively to build the \`TypeNode\` graph shown above.
+3. **Merge:** when the root is an array of objects, the type of every item is merged into one shape.
+4. **Emit:** each of the seven generators walks the same graph and prints its own syntax.
+
+Because every output comes from one graph, a field that is optional in TypeScript is also optional in Zod, nullable in SQL and absent from \`required\` in JSON Schema.
+
+## 3. Merging Rules
+
+| Situation in the input | Result in the graph |
+| :--- | :--- |
+| Key present in every item | Required property |
+| Key missing from some items | \`optional: true\` |
+| Value is null in some items | Type is nullable |
+| Number in one item, string in another | Union of both types |
+| Empty array | Item type unknown, emitted as a permissive type |
+
+## 4. How Each Target Reads the Graph
+
+| Node | TypeScript | Zod | SQL |
+| :--- | :--- | :--- | :--- |
+| string | \`string\` | \`z.string()\` | VARCHAR or TEXT |
+| number (integer) | \`number\` | \`z.number().int()\` | INTEGER |
+| boolean | \`boolean\` | \`z.boolean()\` | BOOLEAN |
+| optional | \`key?:\` | \`.optional()\` | nullable column |
+| object | nested interface | \`z.object()\` | JSONB column |
+
+## 5. Performance and Privacy
+
+The whole pipeline runs in the browser, so no JSON is uploaded. Inference is a single walk over the data, so time grows linearly with input size; large inputs can be moved to a Web Worker as described in [Parsing large JSON with Web Workers](/docs/parsing-large-json-web-workers). Try it with the [7-in-1 JSON converter](/tools/json-converter), or read the [multi-converter guide](/kb/json-multi-converter-guide).
     `
   },
   {
@@ -537,6 +895,7 @@ interface TypeNode {
       tags: ['typescript', 'zod', 'schema', 'api', 'types'],
       author: 'JSON2X',
       date: '2026-08-16',
+      updated: '2026-12-11',
       primaryTool: 'json-to-ts'
     },
     markdown: `
@@ -581,6 +940,45 @@ export const UserProfileSchema = z.object({
 
 export type UserProfile = z.infer<typeof UserProfileSchema>;
 \`\`\`
+
+## 3. Optional vs Nullable
+
+These are different, and a generator has to choose correctly from the sample data:
+
+| Sample data | TypeScript | Zod |
+| :--- | :--- | :--- |
+| Key missing in some records | \`bio?: string\` | \`bio: z.string().optional()\` |
+| Key present with null | \`bio: string or null\` | \`bio: z.string().nullable()\` |
+| Both happen | optional and null | \`z.string().nullish()\` |
+
+In TypeScript source, the nullable form is written with a union, \`string | null\`, which is shown in words in the table above for readability.
+
+## 4. Validating an API Response
+
+Types disappear at runtime, so a type alone cannot catch a bad response. Parse with the Zod schema at the boundary, and use the inferred type everywhere else:
+
+\`\`\`typescript
+const res = await fetch('/api/user');
+const result = UserProfileSchema.safeParse(await res.json());
+if (!result.success) {
+  console.error(result.error.issues);
+  throw new Error('Unexpected API response');
+}
+const user = result.data;
+\`\`\`
+
+\`safeParse\` returns a result object instead of throwing, which makes error handling explicit. Use \`parse\` when an invalid response should throw.
+
+## 5. Tightening the Generated Schema
+
+Generated schemas describe the sample, so review them before relying on them:
+
+- Replace \`z.string()\` with \`z.enum([...])\` for fields with a small fixed set of values.
+- Add \`.min()\`, \`.max()\` or \`.regex()\` for business rules the sample cannot show.
+- Use \`.strict()\` on objects to reject unexpected keys, or \`.passthrough()\` to keep them.
+- Use \`z.coerce.date()\` for ISO date strings you want as Date objects.
+
+Generate both from your own payload with the [TypeScript generator](/tools/typescript-generator) or [JSON to Zod](/tools/json-to-zod), and read [JSON in React](/kb/json-in-react) and [JSON in Next.js](/kb/json-in-nextjs) for framework examples.
     `
   },
   {
@@ -593,6 +991,7 @@ export type UserProfile = z.infer<typeof UserProfileSchema>;
       tags: ['json-to-code', 'go', 'golang', 'rust', 'serde', 'python', 'pydantic'],
       author: 'JSON2X',
       date: '2026-08-16',
+      updated: '2026-12-11',
       primaryTool: 'json-to-code'
     },
     markdown: `
@@ -642,6 +1041,41 @@ class UserPayload(BaseModel):
     is_admin: bool
     roles: List[str]
 \`\`\`
+
+## 4. Optional and Nullable Fields in Each Language
+
+| Situation | Go | Rust (Serde) | Python (Pydantic) |
+| :--- | :--- | :--- | :--- |
+| May be missing | pointer type with omitempty tag | \`Option\` with serde default | default value such as \`None\` |
+| May be null | pointer type, nil when null | \`Option\`, None when null | \`Optional[str] = None\` |
+| Different JSON name | json tag | \`#[serde(rename = "...")]\` | \`Field(alias="...")\` |
+
+Go is the trickiest: a plain \`int\` field reads both a missing key and \`0\` as zero. Use a pointer such as \`*int\` when you need to tell "missing" from "zero".
+
+## 5. Decoding in Each Language
+
+\`\`\`go
+var user UserPayload
+if err := json.Unmarshal(data, &user); err != nil {
+    return err
+}
+\`\`\`
+
+\`\`\`rust
+let user: UserPayload = serde_json::from_str(&text)?;
+\`\`\`
+
+\`\`\`python
+user = UserPayload.model_validate_json(text)
+\`\`\`
+
+Go ignores unknown keys by default; call \`DisallowUnknownFields()\` on a \`json.Decoder\` to reject them. Serde also ignores unknown keys unless the struct has \`#[serde(deny_unknown_fields)]\`. Pydantic v2 ignores extra keys by default, configurable with \`model_config\`.
+
+## 6. Naming Conventions
+
+JSON APIs often use camelCase or snake_case, while each language has its own style. The generator converts names to idiomatic field names (\`UserID\` in Go, \`user_id\` in Rust and Python) and keeps the original JSON name in a tag, attribute or alias, so the wire format does not change.
+
+Generate models from your own payload with [JSON to code](/tools/json-to-code), and read the language guides for [Go](/kb/json-in-go), [Rust](/kb/json-in-rust) and [Python](/kb/json-in-python).
     `
   },
   {
@@ -654,6 +1088,7 @@ class UserPayload(BaseModel):
       tags: ['json-schema', 'schema', 'draft-07', 'validation', 'api-contracts'],
       author: 'JSON2X',
       date: '2026-08-16',
+      updated: '2026-12-11',
       primaryTool: 'schema'
     },
     markdown: `
@@ -683,6 +1118,46 @@ The schema generator detects string formats automatically:
 - \`date-time\`: ISO 8601 timestamps (e.g. \`2026-08-16T12:00:00Z\`).
 - \`uri\`: URLs starting with \`http://\` or \`https://\`.
 - \`uuid\`: Canonical 36-character hexadecimal UUIDs.
+
+## 3. How Required Properties Are Inferred
+
+When the sample is an array of objects, a property is added to \`required\` only if it appears in every item. A property that is missing from at least one item is still described in \`properties\`, but left out of \`required\`. A property whose value is null in some items gets a type union such as \`["string", "null"]\`.
+
+| Sample | Inferred rule |
+| :--- | :--- |
+| \`email\` in all 50 records | required, type string |
+| \`phone\` in 30 of 50 records | optional, type string |
+| \`score\` is a number or null | type number or null |
+| \`tags\` is always an array of strings | type array, items of type string |
+
+## 4. Validating Against the Schema
+
+\`\`\`javascript
+const Ajv = require('ajv');
+const addFormats = require('ajv-formats');
+const ajv = new Ajv({ allErrors: true });
+addFormats(ajv);
+const validate = ajv.compile(schema);
+if (!validate(payload)) console.log(validate.errors);
+\`\`\`
+
+Ajv only checks \`format\` values such as email and date-time after the \`ajv-formats\` plugin is added. Without it, formats are ignored.
+
+## 5. Draft-07 vs Newer Drafts
+
+Draft-07 remains the most widely supported version across validators and tools. Later drafts changed a few keywords:
+
+| Draft-07 | 2019-09 and 2020-12 |
+| :--- | :--- |
+| \`definitions\` | \`$defs\` |
+| \`items\` as an array for tuples | \`prefixItems\` (2020-12) |
+| \`dependencies\` | \`dependentRequired\` and \`dependentSchemas\` |
+
+OpenAPI 3.1 uses Draft 2020-12, while OpenAPI 3.0 uses its own subset close to Draft-05. If your toolchain targets OpenAPI 3.0, check that keywords such as \`const\` are supported.
+
+## 6. Refining the Generated Schema
+
+Inference only sees your sample. Add \`enum\` for fixed sets of values, \`minimum\` and \`maximum\` for numbers, \`maxLength\` for strings stored in limited columns, and \`additionalProperties: false\` to catch typos. Generate a starting schema with the [JSON Schema generator](/tools/json-schema-generator), and read [What is JSON Schema](/kb/what-is-json-schema) for the core keywords.
     `
   },
   {
@@ -695,6 +1170,7 @@ The schema generator detects string formats automatically:
       tags: ['json-mock-generator', 'mock', 'synthetic-data', 'testing', 'api'],
       author: 'JSON2X',
       date: '2026-08-16',
+      updated: '2026-12-11',
       primaryTool: 'json-mock-generator'
     },
     markdown: `
@@ -719,6 +1195,35 @@ Real-world API testing and frontend prototyping require realistic mock datasets 
   }
 ]
 \`\`\`
+
+## 2. Why Synthetic Data Instead of Production Copies
+
+Copying production data into test environments spreads personal data to places with weaker access controls, which is a risk under privacy laws such as GDPR. Synthetic records have the same shape and realistic values but describe no real person, so they can be shared in fixtures, screenshots, demos and bug reports.
+
+## 3. Making Mock Data Realistic
+
+| Property | Why it matters |
+| :--- | :--- |
+| Correct formats | UUIDs, ISO 8601 dates and valid email syntax exercise the same parsing code as real data |
+| Realistic ranges | Prices, ages and counts inside believable limits catch layout and overflow bugs |
+| Optional and null values | Some records should lack optional fields, so UI and code handle missing data |
+| Edge-case strings | Long names, accented characters and emoji reveal truncation and encoding bugs |
+| Consistent relations | An order's userId should match a generated user |
+
+## 4. Reproducible Datasets
+
+Tests that use random data should still be repeatable. Generate a dataset once and commit it as a fixture, or use a seeded generator so the same seed produces the same records on every run. Unseeded random data in tests makes failures hard to reproduce.
+
+## 5. Using Mock Data in Development
+
+- **Frontend prototypes:** load a fixture file instead of calling an API that does not exist yet.
+- **API mocking:** return generated JSON from a mock server or a request interceptor such as MSW.
+- **Load tests:** generate thousands of records to measure rendering and parsing performance.
+- **Database seeding:** convert generated JSON into INSERT statements with [JSON to SQL](/tools/json-to-sql).
+
+## 6. Schema-First Generation
+
+The most accurate mocks come from the same schema your code validates against. Generate a schema from a real sample with the [JSON Schema generator](/tools/json-schema-generator), then produce data that matches it. Create datasets in the [mock data generator](/tools/json-mock-generator), and read the [mock data guide](/kb/json-mock-generator-guide) for templates and options.
     `
   },
   {
@@ -731,6 +1236,7 @@ Real-world API testing and frontend prototyping require realistic mock datasets 
       tags: ['jsonpath', 'query', 'filter', 'evaluator', 'rfc9535'],
       author: 'JSON2X',
       date: '2026-08-16',
+      updated: '2026-12-11',
       primaryTool: 'jsonpath'
     },
     markdown: `
@@ -761,6 +1267,43 @@ $..book[?(@.price > 10)]
 // Retrieve the last two elements of an array
 $.orders[-2:]
 \`\`\`
+
+## 3. Filter Syntax in RFC 9535
+
+RFC 9535 writes filters as \`[?expression]\`, with \`@\` for the current node. The older form with parentheses, \`[?(@.price > 10)]\`, still works because parentheses may wrap any expression. Filters support:
+
+- Comparisons: \`==\`, \`!=\`, \`>\`, \`>=\` and their less-than forms.
+- Logic: \`&&\`, \`||\` and \`!\`.
+- Existence tests: \`[?@.isbn]\` keeps nodes that have an isbn member.
+- Functions: \`length()\`, \`count()\`, \`match()\`, \`search()\` and \`value()\`.
+
+\`\`\`javascript
+// Books with an ISBN that cost less than 10
+$.store.book[?@.isbn && @.price < 10].title
+// Titles that start with "The"
+$.store.book[?search(@.title, '^The')].title
+\`\`\`
+
+## 4. Slices
+
+Slices use \`[start:end:step]\`, with \`end\` excluded, like Python:
+
+| Expression | Selects |
+| :--- | :--- |
+| \`$.list[0:3]\` | Items 0, 1 and 2 |
+| \`$.list[-2:]\` | The last two items |
+| \`$.list[::2]\` | Every second item |
+| \`$.list[::-1]\` | All items in reverse order |
+
+## 5. Results Are Always a List
+
+A JSONPath query returns a nodelist: every matching value, in document order. A path that matches one value returns a list of one, and a path that matches nothing returns an empty list, not an error. Code that expects a single value should check the list length.
+
+## 6. Implementation Differences
+
+Libraries written before RFC 9535 (2024) disagree on edge cases such as filter syntax, script expressions and duplicate handling. Some old libraries evaluated filter expressions as JavaScript, which is unsafe with untrusted queries. Prefer a library that implements RFC 9535.
+
+Test queries against your own data in the [JSONPath tester](/tools/jsonpath), and read [What is JSONPath](/kb/what-is-jsonpath) for more examples.
     `
   },
   {
@@ -773,6 +1316,7 @@ $.orders[-2:]
       tags: ['json-tree-viewer', 'viewer', 'tree', 'virtualization', 'dom'],
       author: 'JSON2X',
       date: '2026-08-16',
+      updated: '2026-12-11',
       primaryTool: 'viewer'
     },
     markdown: `
@@ -788,6 +1332,40 @@ Every node in the tree is labeled by its structural data type:
 
 ## 2. Real-Time Tree Search & Filtering
 The search engine traverses node keys and primitive values, automatically expanding parent paths containing query matches while dimming non-matching siblings.
+
+## 3. How DOM Virtualization Works
+
+A large JSON file can contain hundreds of thousands of nodes. Creating a DOM element for each one makes the page slow to render and scroll. A virtualized tree instead:
+
+1. Flattens the expanded part of the tree into a list of visible rows.
+2. Renders only the rows inside the viewport, plus a small buffer above and below.
+3. Uses a spacer element with the full list height so the scrollbar stays accurate.
+4. Reuses row elements as the user scrolls.
+
+The number of DOM elements then stays roughly constant whatever the file size.
+
+## 4. Lazy Expansion and Depth Limits
+
+Children are only turned into rows when their parent is expanded. Opening the tree with only the first one or two levels expanded keeps the first render fast. "Expand all" on a very large document is the most expensive action, so a viewer may cap it or expand level by level.
+
+## 5. Showing Paths
+
+Each node has a path from the root, such as \`$.orders[3].items[0].sku\`. Showing and copying this path makes the viewer useful for writing code and queries: the same path works in the [JSONPath tester](/tools/jsonpath) and maps directly to property access in JavaScript.
+
+## 6. Keyboard and Accessibility
+
+A tree viewer should work without a mouse. The WAI-ARIA tree pattern uses \`role="tree"\` and \`role="treeitem"\`, with \`aria-expanded\` on nodes that have children. Arrow keys move between nodes, Right expands, Left collapses, and Home and End jump to the first and last visible node.
+
+## 7. When to Use a Tree vs Formatted Text
+
+| Task | Better view |
+| :--- | :--- |
+| Exploring an unfamiliar API response | Tree |
+| Finding one value deep in the structure | Tree with search |
+| Copying or editing the raw JSON | Formatted text |
+| Spotting syntax errors | Formatted text with line numbers |
+
+Explore your own data in the [JSON tree viewer](/tools/json-tree-viewer), or switch to the [JSON formatter](/tools/json-formatter) for text editing.
     `
   },
   {
@@ -800,6 +1378,7 @@ The search engine traverses node keys and primitive values, automatically expand
       tags: ['web-workers', 'performance', 'parsing', 'javascript'],
       author: 'JSON2X',
       date: '2026-08-16',
+      updated: '2026-12-11',
       primaryTool: 'json-formatter'
     },
     markdown: `
@@ -823,6 +1402,40 @@ self.onmessage = function (e) {
   }
 };
 \`\`\`
+
+## 2. Calling the Worker from the Page
+
+\`\`\`javascript
+const worker = new Worker('/worker-formatter.js');
+worker.onmessage = (e) => {
+  if (e.data.status === 'success') {
+    output.textContent = e.data.result;
+  } else {
+    showError(e.data.message);
+  }
+};
+worker.postMessage(rawText);
+\`\`\`
+
+The page stays responsive while the worker parses, so you can show a progress indicator and let the user cancel with \`worker.terminate()\`.
+
+## 3. The Cost of postMessage
+
+Data sent between threads is copied with the structured clone algorithm. Sending a large string is relatively cheap, but sending a large parsed object back to the main thread means copying the whole object graph, which can block the main thread again. Good patterns:
+
+- Send text in and text out, as in the example above, when the result is for display.
+- Send back only a summary or a slice of the data the UI needs.
+- For binary data, transfer an \`ArrayBuffer\` instead of copying it, by listing it in the transfer argument of \`postMessage\`.
+
+## 4. Memory Limits
+
+A parsed JSON value usually takes several times more memory than its text, because every object, string and number becomes a separate JavaScript value. A 100 MB file can need many hundreds of megabytes while parsing, and browser tabs have memory limits, especially on mobile devices. For files that are too large to hold in memory, use a streaming parser that processes the input in chunks and emits values one by one, keeping only what you need.
+
+## 5. Measuring the Improvement
+
+Long tasks over 50 ms on the main thread hurt Interaction to Next Paint (INP). Record a trace in the browser's Performance panel with and without the worker: parsing on the main thread shows as one long task, while with the worker the main thread only handles small message events.
+
+The [JSON formatter](/tools/json-formatter) and [JSON validator](/tools/json-validator) use this approach for large inputs. See [JSON parsing](/kb/json-parsing) for parsing basics.
     `
   }
 ];

@@ -48,6 +48,10 @@ const techArticleSchema = {
   'author': authorSchema(),
   'datePublished': date,
   'dateModified': updated || date,
+  'image': (() => {
+    const t = getToolBySlugOrId(primaryTool);
+    return t ? `https://json2x.com/assets/images/tools/${t.slug}.jpg` : 'https://json2x.com/assets/og-image.png';
+  })(),
   'publisher': {
     '@type': 'Organization',
     'name': 'JSON2X',

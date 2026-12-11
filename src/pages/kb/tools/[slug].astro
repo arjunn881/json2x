@@ -21,6 +21,23 @@ const { page } = Astro.props;
 const primaryTool = resolveToolSlug(page);
 const keywords = getPseoKeywords(page);
 const category = getPseoCategory(page);
+
+// Comparison pages list the tools they compare as an ItemList (no ratings: there is no review data).
+const extraSchema = page.itemList?.length
+  ? [{
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      'name': page.h1,
+      'itemListOrder': 'https://schema.org/ItemListUnordered',
+      'numberOfItems': page.itemList.length,
+      'itemListElement': page.itemList.map((it, idx) => ({
+        '@type': 'ListItem',
+        'position': idx + 1,
+        'name': it.name,
+        'url': it.url
+      }))
+    }]
+  : [];
 ---
 
 <KbLayout
@@ -36,6 +53,8 @@ const category = getPseoCategory(page);
   answer={page.intro}
   useCases={page.useCases}
   relatedTools={page.relatedTools}
+  dateModified={page.dateModified}
+  extraSchema={extraSchema}
   canonical={`/kb/tools/${page.slug}`}
   breadcrumbs={[
     { label: 'Knowledge Base', href: '/kb' },

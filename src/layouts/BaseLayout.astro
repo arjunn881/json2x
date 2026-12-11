@@ -27,7 +27,7 @@ export interface Props {
   /**
    * Tool pages run their logic from an inline <script> inside <main>, which the
    * browser executes while parsing the body — before any deferred script. Set
-   * this so /assets/js/common.js loads synchronously in <head> and the global
+   * this so /assets/js/common.js loads synchronously (top of <main>) and the global
    * `JT` helper exists by the time those inline scripts run. Without it every
    * tool that touches `JT` throws ReferenceError and dies silently.
    */
@@ -138,12 +138,15 @@ const searchIndexJson = JSON.stringify(searchIndexData);
     lang={lang}
   />
   <slot name="head" />
-  {needsToolRuntime && <script src="/assets/js/common.js?v=20261208" is:inline></script>}
+  {/* Tool runtime: fetched early via preload, executed at the top of <main> (still
+       synchronously, before any inline tool script) so the header can paint first. */}
+  {needsToolRuntime && <link rel="preload" href="/assets/js/common.js?v=20261208" as="script" />}
 </head>
 <body>
   <Header currentId={currentId} lang={lang} />
 
   <main id="main-content">
+    {needsToolRuntime && <script src="/assets/js/common.js?v=20261208" is:inline></script>}
     <div class={containerClass}>
       <slot />
     </div>

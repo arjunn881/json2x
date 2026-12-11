@@ -91,21 +91,33 @@ const WEBSITE_DESCRIPTIONS: Record<Lang, string> = {
 
 // Base Schema.org WebSite, WebPage & Organization.
 // No SearchAction: the catalog has no ?q= search and Google retired the sitelinks search box (Nov 2024).
+// Stable node ids so every block on every page resolves to the same site, organization
+// and maintainer entities (publisher, isPartOf and author point at these ids).
+const SITE_ID = lang === defaultLang ? 'https://json2x.com/#website' : `https://json2x.com/${lang}#website`;
+const EN_SITE_ID = 'https://json2x.com/#website';
+const ORG_ID = 'https://json2x.com/#organization';
+const PERSON_ID = CONTENT_AUTHOR.url;
+
 const baseSchemas = [
   {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
+    '@id': SITE_ID,
     'name': 'JSON2X',
     'url': lang === defaultLang ? 'https://json2x.com' : `https://json2x.com/${lang}`,
     'inLanguage': langMeta.bcp47,
-    'description': WEBSITE_DESCRIPTIONS[lang] || WEBSITE_DESCRIPTIONS.en
+    'description': WEBSITE_DESCRIPTIONS[lang] || WEBSITE_DESCRIPTIONS.en,
+    'publisher': { '@id': ORG_ID }
   },
   {
     '@context': 'https://schema.org',
     '@type': 'WebPage',
+    '@id': canonicalUrl,
     'url': canonicalUrl,
     'name': title,
     'inLanguage': langMeta.bcp47,
+    'isPartOf': { '@id': SITE_ID },
+    'publisher': { '@id': ORG_ID },
     // GEO: speakable belongs on WebPage/Article — marks the sections answer engines should read out
     'speakable': {
       '@type': 'SpeakableSpecification',
@@ -115,8 +127,10 @@ const baseSchemas = [
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': ORG_ID,
     'name': 'JSON2X',
     'url': 'https://json2x.com',
+    'founder': { '@type': CONTENT_AUTHOR.type, '@id': PERSON_ID, 'name': CONTENT_AUTHOR.name },
     'logo': 'https://json2x.com/favicon-192.png',
     'sameAs': [
       'https://github.com/arjunn881/json2x'
@@ -144,7 +158,25 @@ const baseSchemas = [
 ];
 
 const customSchemas = Array.isArray(schema) ? schema : schema ? [schema] : [];
-const allSchemas = [...baseSchemas, ...customSchemas];
+
+// Give the inline JSON2X publisher / isPartOf / author nodes in page-level schema the
+// same @id as the base entities above, so validators merge them into one entity.
+// Only adds `@id`; every existing property is kept as written.
+function linkEntities(node: any): any {
+  if (Array.isArray(node)) return node.map(linkEntities);
+  if (!node || typeof node !== 'object') return node;
+  const out: Record<string, any> = {};
+  for (const [k, v] of Object.entries(node)) out[k] = linkEntities(v);
+  const url = typeof out.url === 'string' ? out.url.replace(/\/$/, '') : '';
+  if (!out['@id']) {
+    if (out['@type'] === 'Organization' && out.name === 'JSON2X' && url === siteUrl) out['@id'] = ORG_ID;
+    else if (out['@type'] === 'WebSite' && out.name === 'JSON2X' && url === siteUrl) out['@id'] = EN_SITE_ID;
+    else if (out['@type'] === CONTENT_AUTHOR.type && out.name === CONTENT_AUTHOR.name) out['@id'] = PERSON_ID;
+  }
+  return out;
+}
+
+const allSchemas = [...baseSchemas, ...customSchemas.map(linkEntities)];
 ---
 
 <!-- Primary SEO Meta -->

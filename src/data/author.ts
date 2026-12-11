@@ -26,6 +26,7 @@ export const CONTENT_AUTHOR: {
 export function authorSchema() {
   return {
     '@type': CONTENT_AUTHOR.type,
+    '@id': CONTENT_AUTHOR.url,
     name: CONTENT_AUTHOR.name,
     url: CONTENT_AUTHOR.url,
     sameAs: CONTENT_AUTHOR.sameAs,

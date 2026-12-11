@@ -26,6 +26,12 @@ export interface Props {
   relatedTools?: string[];
   /** Technical SEO: ISO date for schema `dateModified`. */
   dateModified?: string;
+  /** ISO date for schema `datePublished`. Defaults to the earliest date this page is known to have existed. */
+  datePublished?: string;
+  /** Article image for schema; defaults to the primary tool's screenshot, then the site OG image. */
+  image?: string;
+  /** Extra JSON-LD nodes (e.g. ItemList on comparison pages), emitted after the TechArticle. */
+  extraSchema?: Record<string, any>[];
 }
 
 const {
@@ -46,7 +52,10 @@ const {
   answer,
   useCases = [],
   relatedTools = [],
-  dateModified = '2026-09-02'
+  dateModified = '2026-09-02',
+  datePublished,
+  image,
+  extraSchema = []
 } = Astro.props;
 
 const ctaTool = getToolBySlugOrId(primaryTool);
@@ -55,13 +64,21 @@ const relatedToolItems = relatedTools
   .filter((t): t is NonNullable<typeof t> => Boolean(t))
   .filter((t) => t.slug !== ctaTool?.slug);
 
+// KB articles predate per-article publish dates; 2026-09-02 is the earliest date
+// recorded for them, so it is used unless an article supplies its own.
+const publishedDate = datePublished || (dateModified < '2026-09-02' ? dateModified : '2026-09-02');
+const articleImage = image
+  || (ctaTool ? `https://json2x.com/assets/images/tools/${ctaTool.slug.replace(/^.*\//, '')}.jpg` : 'https://json2x.com/assets/og-image.png');
+
 const techArticleSchema = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
   'headline': h1,
   'description': metaDesc,
   'inLanguage': 'en',
+  'datePublished': publishedDate,
   'dateModified': dateModified,
+  'image': articleImage,
   'articleSection': category,
   'isPartOf': {
     '@type': 'WebSite',
@@ -99,7 +116,7 @@ const pageTitle = title;
   keywords={keywords}
   canonical={canonical}
   currentId="kb"
-  schema={techArticleSchema}
+  schema={extraSchema.length ? [techArticleSchema, ...extraSchema] : techArticleSchema}
 >
   {/* AEO: FAQPage JSON-LD for rich results and AI answer engine extraction */}
   {faqs && faqs.length > 0 && <FAQSchema faqs={faqs} />}

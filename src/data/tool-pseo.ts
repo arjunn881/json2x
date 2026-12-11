@@ -42,6 +42,10 @@ export interface ToolPseoPage {
   faqs?: ToolPseoFAQ[];
   /** Tool ids/slugs to cross-link at the foot of the page. */
   relatedTools?: string[];
+  /** ISO date for schema `dateModified` (comparison pages carry their own check date). */
+  dateModified?: string;
+  /** Comparison pages: tools listed on the page, emitted as ItemList JSON-LD. */
+  itemList?: { name: string; url: string }[];
 }
 
 export const TOOL_PAGES: ToolPseoPage[] = [
@@ -1409,6 +1413,7 @@ features = ["derive"]`,
     metaDesc: 'Format, validate, minify, diff, convert, and generate schemas in one browser-only JSON toolkit. No ads, no signup, and zero server uploads for your data.',
     keywords: 'best json tool, json tool online, best json formatter, json developer tools, json utility online, best free json tool',
     category: 'Comparison',
+    dateModified: '2026-12-11',
     content: `
       <h2>What Makes a JSON Tool the "Best"?</h2>
       <p>The best developer JSON tools share four key characteristics: <strong>speed</strong> (instant results, no page reload), <strong>privacy</strong> (no server upload of sensitive data), <strong>breadth</strong> (more than just formatting), and <strong>quality UX</strong> (dark mode, keyboard shortcuts, large file support).</p>
@@ -1421,16 +1426,26 @@ features = ["derive"]`,
           <th style="padding:8px;border:1px solid var(--bg-border);text-align:center">codebeautify.org</th>
         </tr></thead>
         <tbody>
-          <tr><td style="padding:8px;border:1px solid var(--bg-border)">100% client-side (no upload)</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">✅</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">⚠️</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">❌</td></tr>
-          <tr><td style="padding:8px;border:1px solid var(--bg-border)">Dark mode</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">✅</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">❌</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">⚠️</td></tr>
-          <tr><td style="padding:8px;border:1px solid var(--bg-border)">No ads</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">✅</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">❌</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">❌</td></tr>
-          <tr><td style="padding:8px;border:1px solid var(--bg-border)">TypeScript/Zod/Prisma generator</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">✅</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">❌</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">❌</td></tr>
-          <tr><td style="padding:8px;border:1px solid var(--bg-border)">GraphQL type generator</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">✅</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">❌</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">❌</td></tr>
-          <tr><td style="padding:8px;border:1px solid var(--bg-border)">Web Worker formatting for large files</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">✅</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">❌</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">❌</td></tr>
+          <tr><td style="padding:8px;border:1px solid var(--bg-border)">100% client-side (no upload)</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">✅</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">Not verified</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">Not verified</td></tr>
+          <tr><td style="padding:8px;border:1px solid var(--bg-border)">Public save / share links</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">None</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">⚠️ Yes: saved JSON listed under "Recent Links" (exposed in 2025)<sup>1</sup></td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">⚠️ Yes: same 2025 exposure<sup>1</sup></td></tr>
+          <tr><td style="padding:8px;border:1px solid var(--bg-border)">Dark mode</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">✅</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">Not verified</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">Not verified</td></tr>
+          <tr><td style="padding:8px;border:1px solid var(--bg-border)">No ads</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">✅</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">❌ Ad-supported<sup>2</sup></td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">Not verified</td></tr>
+          <tr><td style="padding:8px;border:1px solid var(--bg-border)">TypeScript/Zod/Prisma generator</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">✅</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">Not verified</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">Not verified</td></tr>
+          <tr><td style="padding:8px;border:1px solid var(--bg-border)">GraphQL type generator</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">✅</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">Not verified</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">Not verified</td></tr>
+          <tr><td style="padding:8px;border:1px solid var(--bg-border)">Web Worker formatting for large files</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">✅</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">Not verified</td><td style="padding:8px;border:1px solid var(--bg-border);text-align:center">Not verified</td></tr>
         </tbody>
       </table>
+      <p style="font-size:var(--text-sm);color:var(--text-muted)">As of December 11, 2026. JSON2X is our own product. "Not verified" means we have not confirmed the feature from a primary source, so we make no claim either way. <sup>1</sup> watchTowr research reported by <a href="https://www.bleepingcomputer.com/news/security/code-formatters-expose-thousands-of-secrets-from-banks-govt-tech-orgs" rel="nofollow noopener" target="_blank">BleepingComputer</a> (November 2025): more than 80,000 saved pastes from both sites were publicly readable. jsonformatter.org's FAQ still says JSON saved without login becomes public. <sup>2</sup> jsonformatter.org asks ad-block users to "share to support us".</p>
       <h2>Tools Included in JSON2X</h2>
-      <p>All tools are free, client-side, and require zero sign-up: JSON Formatter, Validator, Minifier, Diff, Tree Viewer, JSON-to-CSV, CSV-to-JSON, YAML, XML, TOML, SQL converters, TypeScript generator, Zod schema, Prisma, Drizzle, GraphQL, JSONPath tester, mock generator, schema generator, and more.</p>`,
+      <p>All tools are free, client-side, and require zero sign-up: JSON Formatter, Validator, Minifier, Diff, Tree Viewer, JSON-to-CSV, CSV-to-JSON, YAML, XML, TOML, SQL converters, TypeScript generator, Zod schema, Prisma, Drizzle, GraphQL, JSONPath tester, mock generator, schema generator, and more.</p>
+      <h2>Related Comparisons</h2>
+      <ul>
+        <li><a href="/kb/tools/jsonformatter-alternatives">JSONFormatter.org alternatives that stay private</a></li>
+        <li><a href="/kb/tools/json2x-vs-jsonlint">JSONLint vs JSON2X</a></li>
+        <li><a href="/kb/tools/quicktype-alternative">Quicktype alternative for TypeScript, Zod and Prisma</a></li>
+        <li><a href="/kb/tools/json-editor-online-alternatives">JSON Editor Online alternatives</a></li>
+        <li><a href="/kb/tools/json-crack-alternatives">JSON Crack alternatives for larger files</a></li>
+      </ul>`,
     codeExample: `// JSON2X: 15+ tools in one developer toolkit
 // All 100% client-side — your data stays in your browser
 
@@ -1449,12 +1464,355 @@ features = ["derive"]`,
 ✅ → Drizzle  → json2x.com/tools/json-to-drizzle
 ✅ → GraphQL  → json2x.com/tools/json-to-graphql`,
     faqs: [
-      { q: 'Is JSON2X free to use?', a: 'Yes, all tools on JSON2X are permanently free with no sign-up, no file size limits, and no paywalls.' },
+      { q: 'Is JSON2X free to use?', a: 'Yes, all tools on JSON2X are permanently free with no sign-up and no paywalls. File size is limited only by your browser\u2019s memory, because processing happens on your device.' },
       { q: 'Does JSON2X send my data to a server?', a: 'No. Every tool on JSON2X is 100% client-side. Your JSON is processed entirely in your browser using JavaScript and Web Workers. No data is ever transmitted to our servers.' },
-      { q: 'What makes JSON2X better than jsonformatter.org?', a: 'JSON2X has no ads, full dark mode, 100% client-side processing, schema generators (TypeScript, Zod, Prisma, Drizzle, GraphQL), and large file Web Worker support — features not found on jsonformatter.org.' },
+      { q: 'What makes JSON2X better than jsonformatter.org?', a: 'JSON2X has no ads, no save or share links, 100% client-side processing, schema generators (TypeScript, Zod, Prisma, Drizzle, GraphQL), and Web Worker formatting for large files. jsonformatter.org offers a Save feature whose public Recent Links exposed more than 80,000 pastes in 2025 (watchTowr, reported by BleepingComputer).' },
       { q: 'How many JSON tools does JSON2X offer?', a: 'JSON2X offers 15+ free JSON tools: formatter, validator, minifier, diff, tree viewer, JSONPath tester, mock generator, and converters to CSV, YAML, XML, TOML, SQL, TypeScript, Zod, Prisma, Drizzle, and GraphQL.' },
     ],
     relatedTools: ['json-formatter', 'json-validator', 'json-to-csv', 'json-diff'],
+  },
+  /* ═══════════════════════════════════════════════════════════
+     COMPETITOR COMPARISONS (added 2026-12-11)
+     Every claim about another product links its source. Re-check
+     quarterly: prices, features and limits change.
+  ═══════════════════════════════════════════════════════════ */
+  {
+    slug: 'jsonformatter-alternatives',
+    toolSlug: 'json-formatter',
+    title: '7 JSONFormatter.org Alternatives That Stay Private (2026)',
+    h1: 'JSONFormatter.org Alternatives That Never Upload Your JSON',
+    metaDesc: 'In 2025, 80,000+ pastes saved on jsonformatter.org were found publicly readable. Compare 7 free alternatives by privacy, features and limits.',
+    keywords: 'jsonformatter alternative, jsonformatter.org alternatives, sites like jsonformatter, codebeautify alternative, is jsonformatter.org safe, private json formatter',
+    category: 'Comparison',
+    dateModified: '2026-12-11',
+    intro: 'The best JSONFormatter.org alternatives are tools that format JSON locally and have no public save links: JSON2X, JSONLint, JSON Crack, CyberChef, VS Code and jq. They matter because in November 2025 researchers found more than 80,000 JSON pastes that users had saved on jsonformatter.org and codebeautify.org sitting in publicly listed links.',
+    content: `
+<p><em>Last checked December 11, 2026 by Arjuna Nayak. Disclosure: JSON2X is our own product. Every claim about another product below links to its source, and we list each tool's strengths as well as its gaps.</em></p>
+
+<h2>What happened with jsonformatter.org?</h2>
+<p>JSONFormatter.org and its sister site CodeBeautify both let you press <strong>Save</strong> to get a shareable link to your JSON. In November 2025 the security firm watchTowr reported that those saved pastes were listed on a public "Recent Links" page. By scraping it, the researchers collected <strong>more than 80,000 pastes, over 5 GB</strong>, covering five years of JSONFormatter data and one year of CodeBeautify data. The pastes included passwords, API keys, private keys, CI/CD secrets and personal data from banks, government agencies and technology companies (<a href="https://www.bleepingcomputer.com/news/security/code-formatters-expose-thousands-of-secrets-from-banks-govt-tech-orgs" rel="nofollow noopener" target="_blank">BleepingComputer</a>, <a href="https://thehackernews.com/2025/11/years-of-jsonformatter-and-codebeautify.html" rel="nofollow noopener" target="_blank">The Hacker News</a>, <a href="https://helpnetsecurity.com/2025/11/25/code-formatting-sites-exposing-secrets" rel="nofollow noopener" target="_blank">Help Net Security</a>).</p>
+<p>As of December 2026, the jsonformatter.org homepage still shows <strong>Save</strong> and <strong>Recent Links</strong>, and its FAQ says that JSON saved without logging in becomes public. Simply formatting JSON there doesn't create a link. The risk comes from saving. If you or your team have ever used Save on sensitive data, rotate those credentials.</p>
+
+<h2>How we compared the alternatives</h2>
+<ul>
+  <li><strong>Where your JSON goes:</strong> whether the tool says it processes data in your browser, and whether it offers public or shareable save links.</li>
+  <li><strong>What else it does:</strong> validation, diff, conversion and code generation beyond pretty-printing.</li>
+  <li><strong>Limits and cost:</strong> stated size limits, ads and paid plans.</li>
+</ul>
+<p>We based this on each product's own website and documentation as of the date above. Run the 30-second check further down before you trust any tool with secrets, including ours.</p>
+
+<h2>Comparison table</h2>
+<table>
+  <thead><tr><th>Tool</th><th>Processing (vendor says)</th><th>Public save links</th><th>Beyond formatting</th><th>Cost</th></tr></thead>
+  <tbody>
+    <tr><td><a href="/tools/json-formatter">JSON2X</a></td><td>In your browser</td><td>None</td><td>21 tools: validate, diff, tree view, converters, type generators</td><td>Free, no ads</td></tr>
+    <tr><td>JSONLint</td><td>Validation in your browser (<a href="https://jsonlint.com/privacy" rel="nofollow noopener" target="_blank">privacy policy</a>)</td><td>None on the homepage</td><td>Repair, minify, compare, CSV, YAML, schema, JWT</td><td>Free, ad-supported</td></tr>
+    <tr><td>JSON Editor Online</td><td>Editor in the browser; optional cloud documents</td><td>Public and private cloud documents</td><td>Tree, text and table editing, compare</td><td>Free tier; paid plans remove ads</td></tr>
+    <tr><td>JSON Crack</td><td>In your browser (<a href="https://jsoncrack.com/" rel="nofollow noopener" target="_blank">jsoncrack.com</a>)</td><td>Not on the free editor</td><td>Graph view, image export, type generation</td><td>Free, open source; premium via ToDiagram</td></tr>
+    <tr><td>CyberChef</td><td>In your browser</td><td>None</td><td>Hundreds of encoding and data operations</td><td>Free, open source</td></tr>
+    <tr><td>VS Code</td><td>On your machine</td><td>None</td><td>Full editor, JSON Schema validation</td><td>Free</td></tr>
+    <tr><td>jq</td><td>On your machine (command line)</td><td>None</td><td>Querying and transforming JSON in scripts</td><td>Free, open source</td></tr>
+  </tbody>
+</table>
+
+<h2>The alternatives in detail</h2>
+
+<h3>1. JSON2X: best for a private all-in-one toolkit</h3>
+<p>JSON2X is a set of 21 JSON tools that all run in your browser. The <a href="/tools/json-formatter">formatter</a> parses large input in a Web Worker so the page stays responsive. There's no Save button, no share links and no account, so there's nothing that could end up on a public list. After formatting you can move on to the <a href="/tools/json-validator">validator</a>, <a href="/tools/json-diff">diff</a>, <a href="/tools/json-tree-viewer">tree viewer</a>, converters such as <a href="/tools/json-to-csv">JSON to CSV</a> and <a href="/tools/json-to-yaml">YAML</a>, and generators for <a href="/tools/typescript-generator">TypeScript</a> and <a href="/tools/json-to-zod">Zod</a>.</p>
+<p><strong>Pros:</strong> no uploads, no ads, many tools in one place. <strong>Cons:</strong> no way to share a link with a colleague (by design), and no editing in a cloud document.</p>
+
+<h3>2. JSONLint: best for quick validation</h3>
+<p>JSONLint is one of the oldest JSON validators. It now also formats, repairs, minifies and compares JSON and converts to CSV and YAML. Its privacy policy says validation happens in your browser and your JSON isn't sent to its servers. It uses Google Analytics and BuySellAds ads. It also has a Chrome extension and a Mac app.</p>
+<p><strong>Pros:</strong> familiar, fast, browser-side validation. <strong>Cons:</strong> ad-supported, and fewer code-generation tools. See <a href="/kb/tools/json2x-vs-jsonlint">JSONLint vs JSON2X</a>.</p>
+
+<h3>3. JSON Editor Online: best for editing and saving documents</h3>
+<p>JSON Editor Online is a full editor with tree, text and table modes. It can store documents in the cloud, as public or private documents, with a 1 MB per-document limit according to <a href="https://jsoneditoronline.org/pricing" rel="nofollow noopener" target="_blank">its pricing page</a>. Paid plans add private storage and remove ads.</p>
+<p><strong>Pros:</strong> the strongest editing experience on this list. <strong>Cons:</strong> cloud documents are a sharing feature you have to manage carefully, and there's a 1 MB cloud document limit. See <a href="/kb/tools/json-editor-online-alternatives">JSON Editor Online alternatives</a>.</p>
+
+<h3>4. JSON Crack: best for visualizing structure</h3>
+<p>JSON Crack draws JSON, YAML, CSV or XML as an interactive graph and exports it as PNG, JPEG or SVG. Its site says data is processed only in your browser and never stored on its servers, and its FAQ gives a limit of about 300 KB. Premium features have moved to ToDiagram.</p>
+<p><strong>Pros:</strong> open source, excellent for understanding unfamiliar structures. <strong>Cons:</strong> small size limit, and it's not built for quick formatting. See <a href="/kb/tools/json-crack-alternatives">JSON Crack alternatives</a>.</p>
+
+<h3>5. CyberChef: best for mixed encoding tasks</h3>
+<p>CyberChef, published by GCHQ, runs entirely in the browser and chains operations such as Base64 decode, then JSON beautify. It's powerful but not designed as a JSON-first tool.</p>
+
+<h3>6. VS Code: best when the data must never touch a browser</h3>
+<p>Open the file in VS Code and run <strong>Format Document</strong>. Nothing leaves your machine, and JSON Schema validation is built in. It's the right choice for production secrets, though slower for a one-off paste.</p>
+
+<h3>7. jq: best for scripts and pipelines</h3>
+<p><code>jq .</code> pretty-prints JSON on the command line, and the same tool filters and reshapes it. It's ideal in CI or shell scripts, but has a learning curve for complex queries.</p>
+
+<h2>How to check any online formatter in 30 seconds</h2>
+<ol>
+  <li>Open the tool, then open DevTools (F12) and select the <strong>Network</strong> tab.</li>
+  <li>Clear the list, paste a harmless test value such as <code>{"probe":"abc123"}</code> and format it.</li>
+  <li>Look for any new request. Use the Network tab's search to look for <code>abc123</code>. If it appears in a request body, the tool sends your data to a server.</li>
+  <li>Check for Save, Share or Recent Links features, and read what happens to saved data.</li>
+</ol>
+<p>Even with a browser-only tool, keep production secrets out of your clipboard where you can, and rotate any key that has been pasted somewhere you don't control.</p>
+
+<h2>Which alternative should you choose?</h2>
+<ul>
+  <li><strong>Format, validate and convert privately in one place:</strong> <a href="/tools/json-formatter">JSON2X</a>.</li>
+  <li><strong>Only validate:</strong> JSONLint or the <a href="/tools/json-validator">JSON2X validator</a>.</li>
+  <li><strong>Edit and save documents:</strong> JSON Editor Online, and keep documents private.</li>
+  <li><strong>See the shape of the data:</strong> JSON Crack, or the <a href="/tools/json-tree-viewer">JSON2X tree viewer</a> for larger files.</li>
+  <li><strong>Never use a browser:</strong> VS Code or jq.</li>
+</ul>
+<p>Related comparisons: <a href="/kb/tools/best-json-tool-online">best JSON tools online</a>, <a href="/kb/tools/json2x-vs-jsonlint">JSONLint vs JSON2X</a>, <a href="/kb/tools/quicktype-alternative">quicktype alternative</a>, <a href="/kb/tools/json-editor-online-alternatives">JSON Editor Online alternatives</a>, <a href="/kb/tools/json-crack-alternatives">JSON Crack alternatives</a>.</p>`,
+    faqs: [
+      { q: 'Is jsonformatter.org safe to use?', a: 'Formatting alone does not create a public link. The 2025 exposure involved JSON that users saved, which appeared on a public Recent Links page. As of December 2026 the site still offers Save, and its FAQ says JSON saved without login becomes public. Do not save sensitive data there.' },
+      { q: 'What happened to jsonformatter.org and codebeautify.org in 2025?', a: 'In November 2025 watchTowr reported that it had collected more than 80,000 saved pastes (over 5 GB) from the public Recent Links pages of both sites, including credentials and API keys. The findings were covered by BleepingComputer, The Hacker News and others.' },
+      { q: 'Does JSON2X store or share my JSON?', a: 'No. JSON2X tools run in your browser, and there is no save, share or recent-links feature. You can confirm this with the DevTools Network tab check described on this page.' },
+      { q: 'What should I do if I saved secrets on an online formatter?', a: 'Treat them as exposed: rotate the passwords, API keys or tokens, revoke private keys, and check access logs for the affected systems.' },
+      { q: 'Is there an offline alternative to jsonformatter.org?', a: 'Yes. VS Code can format JSON files with Format Document, and the jq command-line tool pretty-prints with jq . on your own machine.' },
+    ],
+    itemList: [
+      { name: 'JSON2X JSON Formatter', url: 'https://json2x.com/tools/json-formatter' },
+      { name: 'JSONLint', url: 'https://jsonlint.com/' },
+      { name: 'JSON Editor Online', url: 'https://jsoneditoronline.org/' },
+      { name: 'JSON Crack', url: 'https://jsoncrack.com/' },
+      { name: 'CyberChef', url: 'https://gchq.github.io/CyberChef/' },
+      { name: 'Visual Studio Code', url: 'https://code.visualstudio.com/' },
+      { name: 'jq', url: 'https://jqlang.org/' },
+    ],
+    relatedTools: ['json-formatter', 'json-validator', 'json-diff', 'json-tree-viewer'],
+  },
+
+  {
+    slug: 'json2x-vs-jsonlint',
+    toolSlug: 'json-validator',
+    title: 'JSONLint vs JSON2X: Validator Features & Privacy (2026)',
+    h1: 'JSONLint vs JSON2X: Which JSON Validator Should You Use?',
+    metaDesc: 'JSONLint vs JSON2X compared: error messages, browser-side processing, ads, and extra tools like diff and TypeScript. Updated December 2026.',
+    keywords: 'jsonlint alternative, jsonlint vs json2x, jsonlint vs, json lint online, jsonlint without ads, json validator online',
+    category: 'Comparison',
+    dateModified: '2026-12-11',
+    intro: 'JSONLint and JSON2X both validate JSON in your browser. JSONLint is the long-established, single-purpose choice and is ad-supported. JSON2X has no ads and adds a diff, tree viewer, converters and type generators, so it suits developers who go from validating to doing something with the JSON.',
+    content: `
+<p><em>Last checked December 11, 2026 by Arjuna Nayak. Disclosure: JSON2X is our own product. Facts about JSONLint come from <a href="https://jsonlint.com/" rel="nofollow noopener" target="_blank">jsonlint.com</a> and <a href="https://jsonlint.com/privacy" rel="nofollow noopener" target="_blank">its privacy policy</a>.</em></p>
+
+<h2>Quick verdict</h2>
+<p><strong>Choose JSONLint</strong> if you want a well-known validator you've used for years, or its Chrome extension or Mac app. <strong>Choose JSON2X</strong> if you want no ads and plan to keep working with the JSON afterwards, for example by comparing it, converting it, or generating TypeScript or Zod from it. Both are free, and both say validation happens in your browser.</p>
+
+<h2>Feature comparison</h2>
+<table>
+  <thead><tr><th>Feature</th><th>JSON2X</th><th>JSONLint</th></tr></thead>
+  <tbody>
+    <tr><td>Validation runs in your browser</td><td>Yes</td><td>Yes, per its privacy policy</td></tr>
+    <tr><td>Ads</td><td>None</td><td>BuySellAds (per its privacy policy)</td></tr>
+    <tr><td>Analytics</td><td>Google Analytics</td><td>Google Analytics</td></tr>
+    <tr><td>Format, minify, repair</td><td>Yes (<a href="/tools/json-formatter">formatter</a>, <a href="/tools/json-minifier">minifier</a>)</td><td>Yes</td></tr>
+    <tr><td>Compare two JSON documents</td><td>Yes (<a href="/tools/json-diff">JSON diff</a>)</td><td>Yes</td></tr>
+    <tr><td>CSV and YAML conversion</td><td>Yes, plus XML, TOML and SQL</td><td>Yes</td></tr>
+    <tr><td>JSONPath queries</td><td>Yes (<a href="/tools/jsonpath">JSONPath tester</a>)</td><td>Yes (Path Finder)</td></tr>
+    <tr><td>TypeScript, Zod, Prisma, Drizzle, GraphQL generators</td><td>Yes</td><td>Not listed on its homepage</td></tr>
+    <tr><td>JSON Schema</td><td>Generator</td><td>Yes</td></tr>
+    <tr><td>Mock data generator</td><td>Yes</td><td>Not listed on its homepage</td></tr>
+    <tr><td>Browser extension or desktop app</td><td>No</td><td>Chrome extension and Mac app</td></tr>
+    <tr><td>Price</td><td>Free</td><td>Free</td></tr>
+  </tbody>
+</table>
+
+<h2>Error messages</h2>
+<p>Both tools report where parsing stopped. JSONLint's validation engine is <code>@jsonlint/core</code>. The <a href="/tools/json-validator">JSON2X validator</a> reports the line and column and explains common causes, such as a trailing comma, single quotes or an unescaped control character, so you can fix the error without searching for the message. For the most common errors, see <a href="/kb/json-unexpected-token">Unexpected token in JSON</a> and <a href="/kb/json-unexpected-end-of-input">Unexpected end of JSON input</a>.</p>
+
+<h2>Privacy</h2>
+<p>JSONLint's privacy policy says validation happens in your browser and your JSON is never sent to its servers for processing. JSON2X works the same way for every tool, and has no save or share feature. With either tool, you can confirm this yourself: open DevTools, go to the Network tab, paste a test value and check that no request contains it.</p>
+
+<h2>Where JSONLint is better</h2>
+<ul>
+  <li>Brand familiarity: many teams already link to it in documentation.</li>
+  <li>A Chrome extension and a Mac app for offline use.</li>
+  <li>A JWT decoder and dataset pages that JSON2X doesn't have.</li>
+</ul>
+
+<h2>Where JSON2X is better</h2>
+<ul>
+  <li>No ads.</li>
+  <li>Code generation from a sample: <a href="/tools/typescript-generator">TypeScript</a>, <a href="/tools/json-to-zod">Zod</a>, <a href="/tools/json-to-prisma">Prisma</a>, <a href="/tools/json-to-drizzle">Drizzle</a>, <a href="/tools/json-to-graphql">GraphQL</a> and <a href="/tools/json-to-code">Go, Rust or Python</a>.</li>
+  <li><a href="/tools/json-mock-generator">Mock data</a>, <a href="/tools/json-to-sql">SQL</a> and <a href="/tools/json-to-toml">TOML</a> output.</li>
+</ul>
+<p>Related comparisons: <a href="/kb/tools/jsonformatter-alternatives">JSONFormatter.org alternatives</a>, <a href="/kb/tools/best-json-tool-online">best JSON tools online</a>, <a href="/tools/json-validator">JSON validator</a>.</p>`,
+    faqs: [
+      { q: 'Is JSONLint free?', a: 'Yes. JSONLint is free to use and supported by ads, according to its privacy policy. JSON2X is also free and has no ads.' },
+      { q: 'Does JSONLint send my JSON to a server?', a: 'JSONLint’s privacy policy says validation happens client-side in your browser and your JSON is not sent to its servers for processing. JSON2X also validates in the browser.' },
+      { q: 'Is JSON2X a good JSONLint alternative?', a: 'Yes, if you want an ad-free validator that also formats, diffs and converts JSON and generates TypeScript or Zod types. If you need a browser extension or desktop app, JSONLint offers both.' },
+      { q: 'Do JSONLint and JSON2X follow the same JSON rules?', a: 'Both validate against the JSON standard (RFC 8259), so comments, trailing commas and single-quoted strings are errors in both.' },
+    ],
+    relatedTools: ['json-validator', 'json-formatter', 'json-diff', 'typescript-generator'],
+  },
+
+  {
+    slug: 'quicktype-alternative',
+    toolSlug: 'typescript-generator',
+    title: 'Quicktype Alternative: JSON to TypeScript, Zod & Prisma',
+    h1: 'Quicktype Alternative: Generate Types from JSON in Your Browser',
+    metaDesc: 'Compare quicktype with JSON2X for turning JSON into TypeScript, Zod, Prisma, Drizzle and GraphQL. What each does best, with no install needed.',
+    keywords: 'quicktype alternative, quicktype alternative online, quicktype online, json to typescript online, json to zod online, json to prisma schema',
+    category: 'Comparison',
+    dateModified: '2026-12-11',
+    intro: 'quicktype is the most complete JSON-to-code generator, with more than 25 target languages, a CLI and an MCP server. JSON2X is a lighter browser alternative when you need TypeScript, Zod, Prisma, Drizzle or GraphQL from one sample, next to a formatter, validator and diff, with nothing to install.',
+    content: `
+<p><em>Last checked December 11, 2026 by Arjuna Nayak. Disclosure: JSON2X is our own product. Facts about quicktype come from <a href="https://quicktype.io/" rel="nofollow noopener" target="_blank">quicktype.io</a> and its <a href="https://github.com/glideapps/quicktype" rel="nofollow noopener" target="_blank">GitHub README</a>.</em></p>
+
+<h2>Quick verdict</h2>
+<p><strong>Use quicktype</strong> when you need a language JSON2X doesn't cover (Swift, Kotlin, C#, Java, Dart, C++ and many more), serializers as well as types, or generation in a build pipeline. <strong>Use JSON2X</strong> when you're working in TypeScript or with a Node.js ORM and want types, a Zod schema, a Prisma or Drizzle model or GraphQL types from the same payload in one tab.</p>
+
+<h2>Feature comparison</h2>
+<table>
+  <thead><tr><th>Feature</th><th>JSON2X</th><th>quicktype</th></tr></thead>
+  <tbody>
+    <tr><td>Target languages</td><td>TypeScript, Zod, Prisma, Drizzle, GraphQL, JSON Schema, SQL, Go, Rust, Python</td><td>More than 25, including TypeScript, Zod, Go, Rust, Python, Swift, Kotlin, C#, Java, Dart and C++</td></tr>
+    <tr><td>Prisma and Drizzle models</td><td>Yes (<a href="/tools/json-to-prisma">Prisma</a>, <a href="/tools/json-to-drizzle">Drizzle</a>)</td><td>Not in its language list</td></tr>
+    <tr><td>Serializers and converters in generated code</td><td>Types and schemas only</td><td>Yes</td></tr>
+    <tr><td>Inputs</td><td>JSON sample</td><td>JSON, JSON Schema, TypeScript, GraphQL queries</td></tr>
+    <tr><td>Web app keeps sample data local</td><td>Yes</td><td>Yes: its README says the web app doesn't send sample data over the internet</td></tr>
+    <tr><td>CLI or build pipeline</td><td>No</td><td>Yes (npm package)</td></tr>
+    <tr><td>MCP server for AI coding agents</td><td>No</td><td>Yes</td></tr>
+    <tr><td>Formatter, validator, diff in the same place</td><td>Yes</td><td>No</td></tr>
+    <tr><td>Price</td><td>Free</td><td>Free, open source</td></tr>
+  </tbody>
+</table>
+
+<h2>JSON to TypeScript</h2>
+<p>Both tools infer interfaces from a sample, merge array items and mark fields that are missing from some items as optional. quicktype can also emit runtime converters that check the data when you parse it. The <a href="/tools/typescript-generator">JSON2X TypeScript generator</a> focuses on clean interfaces or type aliases you can paste straight into a codebase. For runtime checks, pair it with the <a href="/tools/json-to-zod">JSON to Zod</a> tool.</p>
+
+<h2>JSON to Zod</h2>
+<p>quicktype lists Zod among its targets. JSON2X's <a href="/tools/json-to-zod">Zod generator</a> produces a schema plus an inferred type from the same sample, so you can validate API responses at runtime. See <a href="/blog/building-bulletproof-typescript-and-zod-schemas-from-json-apis">building TypeScript and Zod schemas from JSON APIs</a>.</p>
+
+<h2>Database models: Prisma and Drizzle</h2>
+<p>This is the clearest gap. If you're designing a table from an API payload, JSON2X generates a <a href="/tools/json-to-prisma">Prisma model</a> or a <a href="/tools/json-to-drizzle">Drizzle table</a> directly, and <a href="/tools/json-to-sql">SQL CREATE TABLE</a> statements for other stacks.</p>
+
+<h2>When to use both</h2>
+<p>Many teams prototype in the browser and then automate. Explore a payload in the <a href="/tools/json-formatter">formatter</a> or <a href="/tools/json-tree-viewer">tree viewer</a> and generate first-draft types in JSON2X. Once the shape is stable, move to quicktype's CLI in CI.</p>
+<p>Related comparisons: <a href="/kb/tools/best-json-tool-online">best JSON tools online</a>, <a href="/kb/tools/jsonformatter-alternatives">JSONFormatter.org alternatives</a>, <a href="/kb/tools/json-to-typescript-api">JSON to TypeScript for APIs</a>.</p>`,
+    faqs: [
+      { q: 'Is there a quicktype alternative that runs online with no install?', a: 'Yes. JSON2X generates TypeScript, Zod, Prisma, Drizzle and GraphQL from a JSON sample in your browser with no install or signup. quicktype also has a browser app at app.quicktype.io.' },
+      { q: 'Does quicktype support Zod?', a: 'Yes. quicktype lists Zod among its more than 25 target languages. JSON2X also has a dedicated JSON to Zod tool.' },
+      { q: 'Can quicktype generate Prisma schemas?', a: 'Prisma is not in the language list on quicktype.io as of December 2026. JSON2X has a JSON to Prisma tool and a JSON to Drizzle tool.' },
+      { q: 'Which is better for Swift, Kotlin or C#?', a: 'quicktype. JSON2X does not generate those languages.' },
+    ],
+    relatedTools: ['typescript-generator', 'json-to-zod', 'json-to-prisma', 'json-to-code'],
+  },
+
+  {
+    slug: 'json-editor-online-alternatives',
+    toolSlug: 'json-tree-viewer',
+    title: 'JSON Editor Online Alternatives: Free, No Account (2026)',
+    h1: 'JSON Editor Online Alternatives for Viewing and Editing JSON',
+    metaDesc: 'Compare JSON Editor Online with JSON2X, JSON Crack, VS Code and JSONLint: editing modes, cloud documents, 1 MB limits, ads and privacy.',
+    keywords: 'json editor online alternative, jsoneditoronline alternative, json editor alternative, json editor no account, json viewer online',
+    category: 'Comparison',
+    dateModified: '2026-12-11',
+    intro: 'JSON Editor Online is the strongest browser JSON editor, with tree, text and table modes and cloud documents capped at 1 MB each. If you mainly need to read, check and transform JSON rather than store it, JSON2X, JSON Crack, VS Code and JSONLint are free alternatives that need no account.',
+    content: `
+<p><em>Last checked December 11, 2026 by Arjuna Nayak. Disclosure: JSON2X is our own product. Facts about JSON Editor Online come from <a href="https://jsoneditoronline.org/pricing" rel="nofollow noopener" target="_blank">its pricing page</a>. Check it for current prices, which are billed quarterly.</em></p>
+
+<h2>When JSON Editor Online is the right choice</h2>
+<p>If you edit JSON by hand (renaming keys, moving nodes, sorting arrays, editing in table mode) and want to save documents and come back to them, JSON Editor Online is hard to beat. Its paid plans add private cloud storage (1 GB in total, 1 MB per document) and remove ads.</p>
+
+<h2>Why people look for an alternative</h2>
+<ul>
+  <li>They don't need cloud storage and would rather nothing was saved anywhere.</li>
+  <li>Cloud documents are limited to 1 MB each.</li>
+  <li>They want an ad-free experience without a subscription.</li>
+  <li>They need more than editing: diff, conversion, or types and schemas.</li>
+</ul>
+
+<h2>Comparison table</h2>
+<table>
+  <thead><tr><th>Tool</th><th>Best for</th><th>Editing</th><th>Saved documents</th><th>Cost</th></tr></thead>
+  <tbody>
+    <tr><td>JSON Editor Online</td><td>Hand-editing and saving JSON</td><td>Tree, text, table</td><td>Public and private cloud documents, 1 MB each</td><td>Free with ads; paid plans</td></tr>
+    <tr><td><a href="/tools/json-tree-viewer">JSON2X</a></td><td>Reading, checking and transforming JSON privately</td><td>Text editor, collapsible tree</td><td>None (nothing leaves the browser)</td><td>Free, no ads</td></tr>
+    <tr><td>JSON Crack</td><td>Visualizing structure as a graph</td><td>Text plus graph view</td><td>Not on the free editor; ToDiagram for premium</td><td>Free, open source</td></tr>
+    <tr><td>VS Code</td><td>Large local files, schema validation</td><td>Full code editor</td><td>Your own files</td><td>Free</td></tr>
+    <tr><td>JSONLint</td><td>Quick validate and format</td><td>Text</td><td>None on the homepage</td><td>Free, ad-supported</td></tr>
+  </tbody>
+</table>
+
+<h2>JSON2X: view, validate and transform without an account</h2>
+<p>JSON2X doesn't try to be a document editor. It's built for the steps around editing. The <a href="/tools/json-formatter">formatter</a> fixes indentation, using a Web Worker for big inputs. The <a href="/tools/json-tree-viewer">tree viewer</a> lets you collapse and search deep structures and copy paths. The <a href="/tools/jsonpath">JSONPath tester</a> pulls out values, and the <a href="/tools/json-diff">diff</a> shows what changed between two versions. Nothing is uploaded or stored.</p>
+<p><strong>Missing compared with JSON Editor Online:</strong> drag-and-drop node editing, table mode and saved documents.</p>
+
+<h2>JSON Crack: see the shape</h2>
+<p>JSON Crack renders JSON, YAML, CSV or XML as a graph and exports images. According to <a href="https://jsoncrack.com/" rel="nofollow noopener" target="_blank">its site</a> it processes data in your browser and supports about 300 KB. See <a href="/kb/tools/json-crack-alternatives">JSON Crack alternatives</a>.</p>
+
+<h2>VS Code: when files are large or sensitive</h2>
+<p>For multi-megabyte files or data that must stay on your machine, a local editor is the safest option. VS Code formats JSON, folds sections, and validates against a JSON Schema if you map one in settings.</p>
+
+<h2>Which should you choose?</h2>
+<ul>
+  <li><strong>Edit by hand and save:</strong> JSON Editor Online.</li>
+  <li><strong>Inspect, query, compare and convert privately:</strong> <a href="/tools/json-tree-viewer">JSON2X</a>.</li>
+  <li><strong>Explain a structure visually:</strong> JSON Crack.</li>
+  <li><strong>Huge or confidential files:</strong> VS Code.</li>
+</ul>
+<p>Related comparisons: <a href="/kb/tools/jsonformatter-alternatives">JSONFormatter.org alternatives</a>, <a href="/kb/tools/best-json-tool-online">best JSON tools online</a>, <a href="/kb/tools/large-json-viewer">large JSON viewer</a>.</p>`,
+    faqs: [
+      { q: 'Is JSON Editor Online free?', a: 'It has a free tier. Paid plans, billed quarterly, add private cloud storage and remove ads. See jsoneditoronline.org/pricing for current prices.' },
+      { q: 'What is the JSON Editor Online file size limit?', a: 'Its pricing page lists 1 MB per cloud document, for both public and private documents.' },
+      { q: 'Can I edit JSON online without saving it anywhere?', a: 'Yes. JSON2X runs in your browser and has no save feature, so nothing is stored. You can format, validate and explore JSON, then copy or download the result.' },
+      { q: 'Does JSON2X have a table mode like JSON Editor Online?', a: 'No. JSON2X has a text editor and a collapsible tree viewer. To work with JSON as a table, convert it with the JSON to CSV tool and open it in a spreadsheet.' },
+    ],
+    relatedTools: ['json-tree-viewer', 'json-formatter', 'jsonpath', 'json-diff'],
+  },
+
+  {
+    slug: 'json-crack-alternatives',
+    toolSlug: 'json-tree-viewer',
+    title: 'JSON Crack Alternatives for Larger JSON Files (2026)',
+    h1: 'JSON Crack Alternatives: Tree Views, Graphs and Big Files',
+    metaDesc: 'JSON Crack is great for graphs but supports about 300 KB. Compare alternatives for larger files: JSON2X tree viewer, JSON Editor Online and VS Code.',
+    keywords: 'json crack alternative, jsoncrack alternative, json visualizer online, json graph viewer, json tree viewer large file',
+    category: 'Comparison',
+    dateModified: '2026-12-11',
+    intro: 'JSON Crack is the best free tool for drawing JSON as a graph, but its FAQ says it handles about 300 KB. For bigger payloads, or when you need to query and transform the data rather than look at it, use a tree viewer such as JSON2X, JSON Editor Online or VS Code.',
+    content: `
+<p><em>Last checked December 11, 2026 by Arjuna Nayak. Disclosure: JSON2X is our own product. Facts about JSON Crack come from <a href="https://jsoncrack.com/" rel="nofollow noopener" target="_blank">jsoncrack.com</a> and ToDiagram from <a href="https://todiagram.com/pricing" rel="nofollow noopener" target="_blank">todiagram.com/pricing</a>.</em></p>
+
+<h2>What JSON Crack does well</h2>
+<p>JSON Crack is open source and turns JSON, YAML, CSV or XML into an interactive node graph that you can export as PNG, JPEG or SVG. It also generates TypeScript, Go, Rust serde and JSON Schema, and includes jq and a JWT decoder. Its site says data is processed only in your browser and never stored on its servers. For explaining a payload's structure to a teammate, a graph is hard to beat.</p>
+
+<h2>Where it runs out</h2>
+<ul>
+  <li><strong>Size:</strong> its FAQ says it supports approximately 300 KB. Many API exports and log dumps are larger.</li>
+  <li><strong>Graphs get crowded:</strong> arrays with thousands of items are easier to scan in a tree or a table.</li>
+  <li><strong>Premium features moved:</strong> advanced features are now in ToDiagram, whose free plan has a limited diagram size and three saved diagrams.</li>
+</ul>
+
+<h2>Comparison table</h2>
+<table>
+  <thead><tr><th>Tool</th><th>View</th><th>Stated size limit</th><th>Extras</th><th>Cost</th></tr></thead>
+  <tbody>
+    <tr><td>JSON Crack</td><td>Graph</td><td>About 300 KB (per its FAQ)</td><td>Image export, type generation, jq</td><td>Free, open source</td></tr>
+    <tr><td><a href="/tools/json-tree-viewer">JSON2X tree viewer</a></td><td>Collapsible tree with paths</td><td>None set; your browser's memory is the limit</td><td>JSONPath, diff, converters, type generators</td><td>Free, no ads</td></tr>
+    <tr><td>ToDiagram</td><td>Graph and diagrams</td><td>"Limited" on Free; none on Pro</td><td>Saved diagrams, team plans</td><td>Free, Pro, Teams</td></tr>
+    <tr><td>JSON Editor Online</td><td>Tree, text, table</td><td>1 MB per cloud document</td><td>Editing, cloud documents</td><td>Free with ads; paid plans</td></tr>
+    <tr><td>VS Code</td><td>Text with folding and outline</td><td>Your machine</td><td>Schema validation, extensions</td><td>Free</td></tr>
+  </tbody>
+</table>
+
+<h2>JSON2X tree viewer for large payloads</h2>
+<p>The <a href="/tools/json-tree-viewer">JSON2X tree viewer</a> shows JSON as a collapsible tree, so you can open only the branches you need and copy the path to any value. Pair it with the <a href="/tools/jsonpath">JSONPath tester</a> to pull out exactly the fields you want, or the <a href="/tools/json-to-csv">JSON to CSV</a> converter to scan big arrays in a spreadsheet. Everything runs in your browser. See <a href="/kb/tools/large-json-viewer">viewing large JSON files</a> for tips on multi-megabyte inputs.</p>
+<p><strong>What you give up compared with JSON Crack:</strong> the visual graph and image export.</p>
+
+<h2>Which should you choose?</h2>
+<ul>
+  <li><strong>Explain a small structure visually:</strong> JSON Crack.</li>
+  <li><strong>Explore or query a large payload:</strong> <a href="/tools/json-tree-viewer">JSON2X tree viewer</a> with <a href="/tools/jsonpath">JSONPath</a>.</li>
+  <li><strong>Edit by hand and save:</strong> JSON Editor Online.</li>
+  <li><strong>Very large or confidential files:</strong> VS Code.</li>
+</ul>
+<p>Related comparisons: <a href="/kb/tools/json-editor-online-alternatives">JSON Editor Online alternatives</a>, <a href="/kb/tools/jsonformatter-alternatives">JSONFormatter.org alternatives</a>, <a href="/kb/tools/best-json-tool-online">best JSON tools online</a>.</p>`,
+    faqs: [
+      { q: 'What is the JSON Crack file size limit?', a: 'The JSON Crack FAQ says it supports approximately 300 KB. ToDiagram, where its premium features moved, removes the diagram size limit on its Pro plan.' },
+      { q: 'Is JSON Crack free and open source?', a: 'Yes. jsoncrack.com describes the editor as free-forever open source, with the code on GitHub.' },
+      { q: 'Does JSON Crack upload my data?', a: 'Its site says data is processed only in your browser and never stored on its servers.' },
+      { q: 'Does JSON2X draw JSON as a graph?', a: 'No. JSON2X shows JSON as a collapsible tree with copyable paths, which scales better to large files. For a graph picture, use JSON Crack.' },
+    ],
+    relatedTools: ['json-tree-viewer', 'jsonpath', 'json-to-csv', 'json-formatter'],
   },
 
   /* ═══════════════════════════════════════════════════════════
