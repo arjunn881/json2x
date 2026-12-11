@@ -3014,3 +3014,112 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .tw-stats[hidden],
 .tw-pane__actions[hidden] { display: none; }
 
+
+/* ── Knowledge Base article prose ─────────────────────────────
+   KB articles inject authored HTML (h2/h3/p/ol/ul/table) through
+   set:html. Tailwind's preflight strips heading sizes, list markers
+   and table borders, so the articles rendered as one run-on block:
+   headings glued to the text above, numbered steps with no numbers,
+   and an error table with no borders that overflowed phones.
+   Presentation only: no markup, headings or links change. */
+.kb-content {
+  min-width: 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+.kb-content > :first-child { margin-top: 0; }
+.kb-content h2 {
+  font-size: var(--text-xl);
+  font-weight: var(--font-bold);
+  color: var(--text-primary);
+  line-height: var(--leading-snug);
+  margin: var(--space-10) 0 var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--bg-border);
+}
+.kb-content h3 {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  line-height: var(--leading-snug);
+  margin: var(--space-8) 0 var(--space-3);
+}
+.kb-content p { margin: 0 0 var(--space-4); }
+.kb-content ul,
+.kb-content ol {
+  margin: 0 0 var(--space-5);
+  padding-left: var(--space-6);
+}
+.kb-content ul { list-style: disc; }
+.kb-content ol { list-style: decimal; }
+.kb-content li { margin-bottom: var(--space-2); padding-left: var(--space-1); }
+.kb-content li::marker { color: var(--text-muted); }
+.kb-content a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.kb-content pre {
+  margin: 0 0 var(--space-5);
+  padding: var(--space-4);
+  background: var(--bg-raised);
+  border: 1px solid var(--bg-border);
+  border-radius: var(--radius-lg);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+  overflow-x: auto;
+}
+.kb-content pre code {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--text-primary);
+  font-size: inherit;
+}
+/* Long inline code (error messages) wraps instead of widening the page. */
+.kb-content code { overflow-wrap: anywhere; }
+/* Tables scroll inside their own box on narrow screens. */
+.kb-content table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: collapse;
+  margin: 0 0 var(--space-6);
+  border: 1px solid var(--bg-border);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+.kb-content th,
+.kb-content td {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--bg-border);
+  text-align: left;
+  vertical-align: top;
+  min-width: 140px;
+}
+.kb-content th {
+  background: var(--bg-raised);
+  color: var(--text-primary);
+  font-weight: var(--font-semibold);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+.kb-content tr:last-child td { border-bottom: 0; }
+
+/* "Who this guide is for" list and related-topic lists on KB/docs pages
+   lost their bullets to preflight too. */
+.kb-use-cases ul { list-style: disc; padding-left: var(--space-6); }
+.kb-use-cases li { margin-bottom: var(--space-2); }
+.related-topic-list {
+  list-style: disc;
+  padding-left: var(--space-6);
+  line-height: var(--leading-relaxed);
+}
+.related-topic-list li { margin-bottom: var(--space-1); }
+.related-topic-list li::marker { color: var(--text-muted); }
+.related-topic-list a { color: var(--accent); text-decoration: none; }
+.related-topic-list a:hover { text-decoration: underline; }

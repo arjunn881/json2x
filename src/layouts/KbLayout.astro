@@ -80,7 +80,9 @@ const techArticleSchema = {
   }
 };
 
-const currentSlug = canonical.replace('/kb', '').replace(/\/$/, '');
+// Strip the leading slash too, or the current article never matched its own
+// slug and was listed under its own "Related" heading.
+const currentSlug = canonical.replace('/kb', '').replace(/^\/|\/$/g, '');
 const relatedTopics = KB_TOPICS
   .filter((t) => t.slug !== currentSlug)
   .slice(0, 5);
@@ -134,7 +136,7 @@ const pageTitle = title;
     )}
 
     {useCases.length > 0 && (
-      <section style="margin-top:var(--space-8);">
+      <section class="kb-use-cases" style="margin-top:var(--space-8);">
         <h2>Who this guide is for</h2>
         <ul>
           {useCases.map((uc) => <li>{uc}</li>)}
@@ -190,10 +192,10 @@ const pageTitle = title;
   {relatedTopics.length > 0 && (
     <section class="tool-section" style="margin-top:var(--space-12);">
       <h2 class="tool-section__title">Related JSON Topics &amp; Reference Articles</h2>
-      <ul style="line-height: var(--leading-relaxed); padding-left: var(--space-6);">
+      <ul class="related-topic-list">
         {relatedTopics.map((rel) => (
           <li>
-            <a href={`/kb/${rel.slug}`} style="color:var(--accent); text-decoration:none;">{rel.h1}</a>
+            <a href={`/kb/${rel.slug}`}>{rel.h1}</a>
           </li>
         ))}
       </ul>

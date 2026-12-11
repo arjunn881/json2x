@@ -65,7 +65,8 @@ const relatedTools = ctaTool
       .slice(0, 4)
   : [];
 
-const currentSlug = canonical.replace('/docs', '').replace(/\/$/, '');
+// Strip the leading slash too, so the current document is not listed as its own related article.
+const currentSlug = canonical.replace('/docs', '').replace(/^\/|\/$/g, '');
 const relatedDocs = DOCS.filter((d) => d.filename.replace(/\.mdx?$/, '') !== currentSlug).slice(0, 5);
 
 // Single source of truth: the <title> is exactly what the doc's data authored.
@@ -120,12 +121,12 @@ const pageTitle = metaTitle || title;
   {relatedDocs.length > 0 && (
     <section class="tool-section" style="margin-top:var(--space-12);">
       <h2 class="tool-section__title">Related Documentation &amp; Reference Articles</h2>
-      <ul style="line-height: var(--leading-relaxed); padding-left: var(--space-6);">
+      <ul class="related-topic-list">
         {relatedDocs.map((doc) => {
           const slug = doc.filename.replace(/\.mdx?$/, '');
           return (
             <li>
-              <a href={`/docs/${slug}`} style="color:var(--accent); text-decoration:none;">{doc.frontmatter.title}</a>
+              <a href={`/docs/${slug}`}>{doc.frontmatter.title}</a>
             </li>
           );
         })}
