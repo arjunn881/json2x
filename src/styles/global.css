@@ -18,24 +18,24 @@
   /* Text */
   --text-primary:      hsl(220, 25%, 12%);
   --text-secondary:    hsl(220, 14%, 35%);
-  --text-muted:        hsl(220, 10%, 50%);
+  --text-muted:        hsl(220, 10%, 40%); /* was 50%: 3.6:1 on --bg-raised; now ≥4.5:1 (WCAG AA) */
   --text-inverse:      hsl(0, 0%, 100%);
 
   /* Accent */
   --accent-hue:        224;
-  --accent:            hsl(224, 75%, 52%);
+  --accent:            hsl(224, 75%, 50%); /* was 52%: 4.5:1+ as text on raised/overlay panels */
   --accent-dark:       hsl(224, 75%, 42%);
   --accent-light:      hsl(224, 80%, 93%);
   --accent-glow:       hsla(224, 75%, 52%, 0.2);
 
   /* Semantic */
-  --success:           hsl(152, 68%, 34%);
+  --success:           hsl(152, 68%, 27%); /* was 34%: text on grey panels failed WCAG AA */
   --success-bg:        hsla(152, 68%, 34%, 0.1);
-  --error:             hsl(354, 72%, 48%);
+  --error:             hsl(354, 72%, 41%); /* was 48%: AA on tinted error badges */
   --error-bg:          hsla(354, 72%, 48%, 0.1);
-  --warning:           hsl(32, 95%, 40%);
+  --warning:           hsl(32, 95%, 31%);
   --warning-bg:        hsla(32, 95%, 40%, 0.1);
-  --info:              hsl(202, 85%, 38%);
+  --info:              hsl(202, 85%, 32%);
   --info-bg:           hsla(202, 85%, 38%, 0.1);
 
   /* Syntax Highlighting (Light Theme) */
@@ -126,7 +126,7 @@
   /* Text */
   --text-primary:      hsl(220, 20%, 95%);
   --text-secondary:    hsl(220, 12%, 70%);
-  --text-muted:        hsl(220, 10%, 52%);
+  --text-muted:        hsl(220, 10%, 58%); /* was 52%: 4.2:1 on --bg-raised; now ≥4.5:1 */
   --text-inverse:      hsl(220, 16%, 6%);
 
   /* Accent */
@@ -170,7 +170,13 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  /* clip, not hidden: overflow-x:hidden on html/body turns them into scroll
+     containers, which silently stopped the sticky header from sticking.
+     `hidden` stays first as a fallback for browsers without `clip`. */
   overflow-x: hidden;
+  overflow-x: clip;
+  /* In-page links (#all-tools, #main-content, FAQ anchors) land below the sticky header */
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
 }
 
 body {
@@ -186,6 +192,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x:       hidden;
+  overflow-x:       clip;
 }
 
 a {
@@ -480,7 +487,7 @@ main {
    breakpoint — every tool on the site flips to side-by-side at the same width. */
 @media (min-width: 900px) {
   .split-pane {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
@@ -809,7 +816,9 @@ main pre {
   top: calc(100% + 10px);
   left: 0;
   width: min(940px, calc(100vw - 200px));
-  max-height: calc(100vh - 96px);
+  /* Room for the utility bar + header above the panel, so its bottom edge
+     (and last links) never fall below the window. */
+  max-height: calc(100vh - 140px);
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -884,6 +893,14 @@ main pre {
   .site-nav__dropdown-menu {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  /* Stack the short 4th group (Query & Inspection) under the short 1st group
+     instead of starting a second row below the tallest column, which left a
+     large empty gap and pushed the panel past the bottom of the window. */
+  .site-nav__dropdown-menu { grid-template-rows: min-content 1fr; }
+  .site-nav__dropdown-col:nth-child(1) { grid-column: 1; grid-row: 1; }
+  .site-nav__dropdown-col:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; }
+  .site-nav__dropdown-col:nth-child(3) { grid-column: 3; grid-row: 1 / span 2; }
+  .site-nav__dropdown-col:nth-child(4) { grid-column: 1; grid-row: 2; margin-top: var(--space-2); }
 }
 
 .site-nav__dropdown-col {
@@ -1067,7 +1084,7 @@ main pre {
   align-items: center;
   padding: 1px 6px;
   border-radius: var(--radius-full);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: var(--font-bold);
   font-family: var(--font-mono);
   background: var(--accent-light);
@@ -1394,7 +1411,6 @@ main pre {
 
 .t-comment {
   color: var(--text-muted);
-  opacity: 0.7;
 }
 
 .t-raw {
@@ -1813,3 +1829,135 @@ select:focus:not(:focus-visible) {
 @media (max-width: 767px) {
   :root { --header-height: 56px; }
 }
+
+
+/* ── Tool workspace overflow guard ─────────────────────────────
+   Grid tracks default to a min-content minimum, so one long unbroken
+   line (a URL, a minified payload) used to stretch a pane past the
+   screen edge. Single-column tracks and pane children may now shrink;
+   wide content scrolls inside its own pane instead. */
+.tw-workspace, .ts-workspace, .jp-workspace, .fm-workspace, .diff-inputs,
+.jc-layout, .split-pane {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 900px) {
+  .tw-workspace, .ts-workspace, .jp-workspace, .fm-workspace, .diff-inputs,
+  .jc-layout, .split-pane {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.tw-workspace > *, .ts-workspace > *, .jp-workspace > *, .fm-workspace > *,
+.diff-inputs > *, .jc-layout > *, .split-pane > * {
+  min-width: 0;
+}
+
+/* ── Options bar (tool toolbars that had no stylesheet rule) ──
+   Validator, Schema Generator, Tree Viewer, YAML, XML, TOML, SQL and
+   JSON→Code use .options-bar. Some set the same values inline; this
+   gives the rest a matching toolbar. */
+.options-bar {
+  display:       flex;
+  align-items:   center;
+  flex-wrap:     wrap;
+  gap:           var(--space-3);
+  padding:       var(--space-3) var(--space-4);
+  background:    var(--bg-raised);
+  border:        1px solid var(--bg-border);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-4);
+}
+.options-bar__label {
+  font-size:      var(--text-xs);
+  font-weight:    var(--font-semibold);
+  color:          var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space:    nowrap;
+}
+.options-bar > .btn { min-height: 36px; padding-block: var(--space-2); }
+.options-bar > .btn--primary:not(.btn--sm) { font-size: var(--text-sm); }
+.options-bar > .btn--sm { font-size: var(--text-sm); padding-inline: var(--space-4); border-radius: var(--radius-md); }
+.options-bar input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); }
+
+/* ── Tool cards (Related tools, Tools catalog): title above description ── */
+.related-tool-card__body  { display: flex; flex-direction: column; min-width: 0; }
+.related-tool-card__title { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.related-tool-card__desc  { display: block; }
+
+/* ── Quick search dialog ─────────────────────────────────── */
+html.search-open { overflow: hidden; }
+.search-modal-close {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--bg-border);
+  border-radius: var(--radius-md);
+  background: var(--bg-raised);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.search-modal-close:hover { color: var(--text-primary); border-color: var(--accent); }
+/* Touch screens have no Esc key: show a close button instead of the hint. */
+@media (hover: none), (max-width: 640px) {
+  .search-modal-kbd   { display: none; }
+  .search-modal-close { display: inline-flex; }
+}
+
+
+/* ── Links inside running text: underline so they are not told apart by colour alone ── */
+main :is(p, li, dd, td, figcaption, blockquote) > a:not(.btn):not([class*="card"]):not([class*="chip"]):not([role="button"]) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+/* ── Home hero terminal & trust strip (narrow screens) ───────── */
+.terminal-header { gap: var(--space-3); }
+.terminal-dots   { flex-shrink: 0; }
+.terminal-title  { min-width: 0; flex: 1 1 auto; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.terminal-status { flex-shrink: 0; white-space: nowrap; }
+/* Typing demo wraps at JSON punctuation where possible instead of mid-word */
+.t-raw { word-break: normal; overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  /* Items stack one per line here, so the "•" separators only dangled at line ends */
+  .dev-trust-sep { display: none; }
+}
+
+/* ── Consolidated developer reference (tool pages) ─────────────
+   The Tailwind [&_h2]/[&_ul] variants on this block sit in a cascade layer,
+   so the unlayered base h2/h3/ul rules above won: inner h2s rendered at page
+   headline size and lists lost their bullets and numbers. Same content and
+   heading levels — only the presentation is restored here. */
+.consolidated-guide-block > div h2 {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--text-primary);
+  margin: var(--space-4) 0 var(--space-2);
+  line-height: var(--leading-snug);
+}
+.consolidated-guide-block > div h3 {
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  color: var(--text-secondary);
+  margin: var(--space-3) 0 var(--space-1);
+  line-height: var(--leading-snug);
+}
+.consolidated-guide-block > div { font-size: 13px; }
+.consolidated-guide-block > div p { margin: 0 0 var(--space-2); }
+.consolidated-guide-block > div ul { list-style: disc;    padding-left: 1.25rem; margin: 0 0 var(--space-2); }
+.consolidated-guide-block > div ol { list-style: decimal; padding-left: 1.25rem; margin: 0 0 var(--space-2); }
+.consolidated-guide-block > div li { margin-bottom: 2px; display: list-item; }
+
+/* Long hero badges wrap to 2–3 lines on phones; a full pill radius looked broken there */
+@media (max-width: 640px) {
+  .tool-hero__badge { border-radius: var(--radius-md); }
+}
+/* Japanese headings: break between phrases, not inside a word (Chrome/Edge 119+) */
+:lang(ja) :is(h1, h2) { word-break: auto-phrase; }
+
+/* Copy buttons on code blocks: 24px minimum tap target */
+.code-copy-btn, .copy-btn { min-height: 24px; display: inline-flex; align-items: center; }

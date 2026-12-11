@@ -57,6 +57,9 @@ const kbHref = translatePath('/kb');
 const blogHref = translatePath('/blog');
 ---
 
+<!-- First focusable element on every page, ahead of the utility bar -->
+<a class="skip-link" href="#main-content">{t('a11y.skipToMain')}</a>
+
 <div class="top-bar" role="navigation" aria-label={t('a11y.utilityNav')}>
   <div class="container top-bar__inner">
     <div
@@ -112,11 +115,10 @@ const blogHref = translatePath('/blog');
 </div>
 
 <header class="site-header" role="banner">
-  <a class="skip-link" href="#main-content">{t('a11y.skipToMain')}</a>
   <div class="container site-header__inner">
     <a href={homeHref} class="site-header__logo" aria-label={t('a11y.homeAria')}>
       <span class="logo-icon" aria-hidden="true">&#123;2X&#125;</span>
-      JSON<span style="color:var(--accent)">2X</span>
+      <span class="site-header__wordmark">JSON<span style="color:var(--accent)">2X</span></span>
     </a>
 
     <nav class="site-nav" aria-label={t('a11y.primaryNav')}>
@@ -177,7 +179,10 @@ const blogHref = translatePath('/blog');
 
     <!-- Mobile Nav Toggle -->
     <button class="nav-toggle" id="nav-toggle" type="button" aria-label={t('a11y.toggleMenu')} aria-expanded="false" aria-controls="mobile-nav">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <svg class="nav-toggle__close" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <svg class="nav-toggle__open" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <rect x="2" y="5"  width="16" height="2" rx="1" fill="currentColor"/>
         <rect x="2" y="9"  width="16" height="2" rx="1" fill="currentColor"/>
         <rect x="2" y="13" width="16" height="2" rx="1" fill="currentColor"/>
@@ -242,7 +247,7 @@ const blogHref = translatePath('/blog');
             <a class={`mobile-nav__link${tool.id === currentId || tool.slug === currentId ? ' active' : ''}`} href={tool.href}>
               <Fragment set:html={tool.icon} />
               <span>{tool.name}</span>
-              {tool.badge && <span style="font-size:9px;background:var(--accent);color:#fff;padding:1px 4px;border-radius:3px;margin-left:auto;">{tool.badge}</span>}
+              {tool.badge && <span style="font-size:11px;background:var(--accent);color:#fff;padding:1px 4px;border-radius:3px;margin-left:auto;">{tool.badge}</span>}
             </a>
           ))}
         </div>
@@ -364,18 +369,40 @@ const blogHref = translatePath('/blog');
     var navToggle = document.getElementById('nav-toggle');
     var mobileNav = document.getElementById('mobile-nav');
     if (navToggle && mobileNav) {
-      navToggle.addEventListener('click', function() {
-        var isOpen = mobileNav.classList.toggle('open');
-        navToggle.setAttribute('aria-expanded', String(isOpen));
+      var siteHeader = document.querySelector('.site-header');
+      function setNavOpen(open, restoreFocus) {
+        if (open) {
+          // Pin the drawer directly under the header wherever the page is scrolled.
+          var bottom = siteHeader ? Math.max(0, siteHeader.getBoundingClientRect().bottom) : 0;
+          mobileNav.style.top = bottom + 'px';
+          mobileNav.style.maxHeight = 'calc(100dvh - ' + bottom + 'px)';
+        }
+        mobileNav.classList.toggle('open', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+        document.documentElement.classList.toggle('mobile-nav-open', open);
+        if (!open && restoreFocus) navToggle.focus();
+      }
+      navToggle.addEventListener('click', function(e) {
+        e.stopPropagation();
+        setNavOpen(!mobileNav.classList.contains('open'), false);
+      });
+      document.addEventListener('click', function(e) {
+        if (mobileNav.classList.contains('open') && !mobileNav.contains(e.target) && !navToggle.contains(e.target)) {
+          setNavOpen(false, false);
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && mobileNav.classList.contains('open')) setNavOpen(false, true);
+      });
+      mobileNav.addEventListener('click', function(e) {
+        var link = e.target.closest && e.target.closest('a[href]');
+        if (link) setNavOpen(false, false);
       });
 
       // Automatically close drawer when expanding to desktop viewport (> 900px)
       var mql = window.matchMedia('(min-width: 901px)');
       function handleBreakpoint(e) {
-        if (e.matches) {
-          mobileNav.classList.remove('open');
-          navToggle.setAttribute('aria-expanded', 'false');
-        }
+        if (e.matches) setNavOpen(false, false);
       }
       if (mql.addEventListener) {
         mql.addEventListener('change', handleBreakpoint);
@@ -397,6 +424,13 @@ const blogHref = translatePath('/blog');
         if (!langMenu.contains(e.target) && !langBtn.contains(e.target)) {
           langMenu.classList.remove('open');
           langBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && langMenu.classList.contains('open')) {
+          langMenu.classList.remove('open');
+          langBtn.setAttribute('aria-expanded', 'false');
+          langBtn.focus();
         }
       });
     }

@@ -137,13 +137,13 @@ const metricsI18n = {
         <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-indigo-500"></span><strong id="badge-objects" class="text-zinc-200">0</strong> {t('metrics.objects')}</span>
         <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><strong id="badge-arrays" class="text-zinc-200">0</strong> {t('metrics.arrays')}</span>
         <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span><strong id="badge-primitives" class="text-zinc-200">0</strong> {t('metrics.primitives')}</span>
-        <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 text-[10px]" id="stat-root-badge">{t('metrics.rootPrefix')} {t('metrics.standby')}</span>
+        <span class="px-2 py-0.5 rounded bg-zinc-800 text-zinc-300 text-[11px]" id="stat-root-badge">{t('metrics.rootPrefix')} {t('metrics.standby')}</span>
       </div>
     </div>
     <div class="h-2 w-full rounded-full bg-zinc-800 overflow-hidden flex" role="progressbar" aria-label={t('metrics.topologyTitle')}>
-      <div class="h-full bg-indigo-500 transition-all duration-300" id="bar-objects" style="width: 33.3%;"></div>
-      <div class="h-full bg-emerald-500 transition-all duration-300" id="bar-arrays" style="width: 33.3%;"></div>
-      <div class="h-full bg-amber-500 transition-all duration-300" id="bar-primitives" style="width: 33.4%;"></div>
+      <div class="h-full bg-indigo-500 transition-all duration-300" id="bar-objects" style="width: 0%;"></div>
+      <div class="h-full bg-emerald-500 transition-all duration-300" id="bar-arrays" style="width: 0%;"></div>
+      <div class="h-full bg-amber-500 transition-all duration-300" id="bar-primitives" style="width: 0%;"></div>
     </div>
   </div>
 
@@ -156,7 +156,7 @@ const metricsI18n = {
         </svg>
         {t('metrics.telemetryTitle')}
       </span>
-      <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-400" id="stat-timestamp">{t('metrics.updatedNow')}</span>
+      <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-zinc-800 text-zinc-400" id="stat-timestamp">{t('metrics.updatedNow')}</span>
     </div>
 
     <div id="dynamic-bot-anchor" class="text-xs text-zinc-300 leading-relaxed font-mono">
@@ -393,7 +393,9 @@ const metricsI18n = {
       const totalNodes = Math.max(1, m.objectsCount + m.arraysCount + m.primitivesCount);
       const pctObj = ((m.objectsCount / totalNodes) * 100).toFixed(1);
       const pctArr = ((m.arraysCount / totalNodes) * 100).toFixed(1);
-      const pctPrim = Math.max(0, 100 - parseFloat(pctObj) - parseFloat(pctArr)).toFixed(1);
+      // With no input every count is 0: leave the bar empty instead of 100% "primitives".
+      const hasNodes = (m.objectsCount + m.arraysCount + m.primitivesCount) > 0;
+      const pctPrim = hasNodes ? Math.max(0, 100 - parseFloat(pctObj) - parseFloat(pctArr)).toFixed(1) : '0';
 
       if (barObj) barObj.style.width = `${pctObj}%`;
       if (barArr) barArr.style.width = `${pctArr}%`;

@@ -209,10 +209,11 @@ const toolImage = `https://json2x.com/assets/images/tools/${tool.slug}.jpg`;
         </svg>
         {t('tool.workflowMode')}
       </span>
-      <div class="tool-variants-nav__list" role="tablist">
+      <div class="tool-variants-nav__list" role="group" aria-label={t('tool.workflowMode')}>
         {toolVariants.map((v, i) => (
           <button
             class={`tool-variant-pill ${i === 0 ? 'active' : ''}`}
+            aria-pressed={i === 0 ? 'true' : 'false'}
             data-variant-mode={v.mode}
             title={v.desc}
             type="button"
@@ -304,6 +305,8 @@ const toolImage = `https://json2x.com/assets/images/tools/${tool.slug}.jpg`;
           <a
             class="p-3 rounded-lg border border-zinc-800/80 bg-zinc-900/50 hover:bg-zinc-900 hover:border-zinc-700 transition-all text-decoration-none group"
             href={`/kb/tools/${g.slug}`}
+            lang={lang !== 'en' ? 'en' : undefined}
+            hreflang={lang !== 'en' ? 'en' : undefined}
           >
             <span class="text-xs font-semibold text-zinc-200 group-hover:text-indigo-300 block mb-1">
               {g.h1}
@@ -371,7 +374,7 @@ const toolImage = `https://json2x.com/assets/images/tools/${tool.slug}.jpg`;
     <section class="mt-8 mb-6 p-5 rounded-xl border border-zinc-800 bg-zinc-950 font-sans" aria-labelledby="tool-howto-heading">
       <div class="flex items-center gap-2 mb-2">
         <span class="text-xs font-bold uppercase tracking-wider text-indigo-400 font-mono">
-          {t('tool.howToPrefix')}
+          {t('tool.howToEyebrow')}
         </span>
       </div>
       <h2 id="tool-howto-heading" class="text-base font-semibold text-zinc-100 mb-1">
@@ -517,8 +520,9 @@ const toolImage = `https://json2x.com/assets/images/tools/${tool.slug}.jpg`;
 
       pills.forEach((pill) => {
         pill.addEventListener('click', () => {
-          pills.forEach((p) => p.classList.remove('active'));
+          pills.forEach((p) => { p.classList.remove('active'); p.setAttribute('aria-pressed', 'false'); });
           pill.classList.add('active');
+          pill.setAttribute('aria-pressed', 'true');
           const mode = pill.getAttribute('data-variant-mode');
 
           const modeSelect = document.getElementById('mode-select');

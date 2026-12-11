@@ -89,7 +89,7 @@ const payload = { ...ws, __isEn: isEn };
       border-color: var(--accent);
     }
     .jp-preset__desc {
-      font-size: 10px;
+      font-size: 11px;
       color:     var(--text-muted);
       font-family: var(--font-sans);
     }
@@ -101,7 +101,7 @@ const payload = { ...ws, __isEn: isEn };
       margin-bottom: var(--space-5);
     }
     @media (min-width: 900px) {
-      .jp-workspace { grid-template-columns: 1fr 1fr; align-items: start; }
+      .jp-workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
     }
 
     .jp-pane {
@@ -171,7 +171,7 @@ const payload = { ...ws, __isEn: isEn };
       font-family: var(--font-mono);
       color:       var(--accent);
     }
-    .jp-match-item {
+    :global(.jp-match-item) {
       padding:       var(--space-2) var(--space-3);
       background:    var(--bg-surface);
       border:        1px solid var(--bg-border);
@@ -180,13 +180,13 @@ const payload = { ...ws, __isEn: isEn };
       word-break:    break-all;
       position:      relative;
     }
-    .jp-match-item:last-child { margin-bottom: 0; }
-    .jp-match-idx {
-      font-size:     10px;
+    :global(.jp-match-item:last-child) { margin-bottom: 0; }
+    :global(.jp-match-idx) {
+      font-size:     11px;
       color:         var(--text-muted);
       margin-bottom: 2px;
     }
-    .jp-results-placeholder {
+    :global(.jp-results-placeholder) {
       color:      var(--text-muted);
       font-style: italic;
       padding:    var(--space-6) 0;

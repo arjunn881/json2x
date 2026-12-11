@@ -153,13 +153,16 @@ const searchIndexJson = JSON.stringify(searchIndexData);
 
   <!-- Global Quick Search Modal -->
   <div id="search-modal-backdrop" class="search-modal-backdrop" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);z-index:9999;align-items:flex-start;justify-content:center;padding-top:12vh;">
-    <div class="search-modal-box" style="background:var(--bg-surface);border:1px solid var(--bg-border);border-radius:var(--radius-xl);width:90%;max-width:560px;box-shadow:var(--shadow-lg);overflow:hidden;animation:modalIn 0.15s ease-out;">
+    <div class="search-modal-box" role="dialog" aria-modal="true" aria-label={t('nav.searchAria')} style="background:var(--bg-surface);border:1px solid var(--bg-border);border-radius:var(--radius-xl);width:90%;max-width:560px;box-shadow:var(--shadow-lg);overflow:hidden;animation:modalIn 0.15s ease-out;">
       <div style="display:flex;align-items:center;padding:var(--space-4);border-bottom:1px solid var(--bg-border);gap:var(--space-3);">
-        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" style="color:var(--text-muted);flex-shrink:0;"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <input id="quick-search-input" type="text" placeholder={t('search.modalPlaceholder')} style="width:100%;background:transparent;border:none;outline:none;font-size:var(--text-base);color:var(--text-primary);" />
-        <kbd style="font-size:11px;background:var(--bg-raised);padding:2px 6px;border-radius:4px;color:var(--text-muted);border:1px solid var(--bg-border);">ESC</kbd>
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true" style="color:var(--text-muted);flex-shrink:0;"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <input id="quick-search-input" type="text" role="combobox" aria-expanded="true" aria-controls="quick-search-results" aria-autocomplete="list" aria-label={t('nav.searchAria')} autocomplete="off" spellcheck="false" placeholder={t('search.modalPlaceholder')} style="width:100%;min-width:0;background:transparent;border:none;outline:none;font-size:var(--text-base);color:var(--text-primary);" />
+        <kbd class="search-modal-kbd" style="font-size:11px;background:var(--bg-raised);padding:2px 6px;border-radius:4px;color:var(--text-muted);border:1px solid var(--bg-border);">ESC</kbd>
+        <button type="button" id="quick-search-close" class="search-modal-close" aria-label={t('search.close')}>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
       </div>
-      <div id="quick-search-results" data-no-results={t('search.noResults')} style="max-height:360px;overflow-y:auto;padding:var(--space-2);">
+      <div id="quick-search-results" role="listbox" aria-label={t('nav.searchAria')} data-no-results={t('search.noResults')} data-loading={t('search.loadingMore')} style="max-height:360px;overflow-y:auto;padding:var(--space-2);">
         <!-- Populated via search script -->
       </div>
     </div>
@@ -172,13 +175,36 @@ const searchIndexJson = JSON.stringify(searchIndexData);
        (data-ssr-i18n), where that script exits without doing anything. -->
   {!needsToolRuntime && <script src="/assets/js/common.js?v=20261208" defer is:inline></script>}
 
+  <!-- Keyboard access to scrollable code blocks: a <pre> that scrolls sideways or
+       down gets tabindex="0" so it can be focused and scrolled with arrow keys. -->
+  <script is:inline>
+    (function () {
+      function mark() {
+        var main = document.querySelector('main');
+        if (!main) return;
+        main.querySelectorAll('*').forEach(function (el) {
+          if (el.hasAttribute('tabindex') || /^(TEXTAREA|INPUT|SELECT|BUTTON|A)$/.test(el.tagName)) return;
+          if (el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1) return;
+          var cs = getComputedStyle(el);
+          if (!/(auto|scroll)/.test(cs.overflowX + ' ' + cs.overflowY)) return;
+          if (el.querySelector('a, button, input, textarea, select, [tabindex]')) return;
+          el.setAttribute('tabindex', '0');
+        });
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else mark();
+      window.addEventListener('load', mark);
+    })();
+  </script>
+
   <!-- Quick Search Controller -->
   <script is:inline>
     (function () {
       var modal = document.getElementById('search-modal-backdrop');
+      var box = modal && modal.querySelector('.search-modal-box');
       var input = document.getElementById('quick-search-input');
       var results = document.getElementById('quick-search-results');
       var searchBtn = document.getElementById('header-search-btn');
+      var closeBtn = document.getElementById('quick-search-close');
       var dataEl = document.getElementById('quick-search-data');
 
       var SEARCH_INDEX = [];
@@ -186,19 +212,55 @@ const searchIndexJson = JSON.stringify(searchIndexData);
         try { SEARCH_INDEX = JSON.parse(dataEl.textContent); } catch (e) {}
       }
       var noResultsLabel = (results && results.getAttribute('data-no-results')) || 'No matching tools found';
+      var articles = null, articlesLoading = false;
+      var activeIndex = -1, lastFocus = null;
+
+      function isOpen() { return modal && modal.style.display === 'flex'; }
+
+      // Guides, error fixes and blog posts load once, the first time search opens.
+      function loadArticles() {
+        if (articles || articlesLoading || !window.fetch) return;
+        articlesLoading = true;
+        fetch('/search-index.json').then(function (r) { return r.ok ? r.json() : []; })
+          .then(function (list) { articles = Array.isArray(list) ? list : []; })
+          .catch(function () { articles = []; })
+          .then(function () { articlesLoading = false; if (isOpen() && input) renderResults(input.value); });
+      }
 
       function openSearch() {
         if (!modal) return;
+        lastFocus = document.activeElement;
         modal.style.display = 'flex';
+        document.documentElement.classList.add('search-open');
+        loadArticles();
         if (input) { input.value = ''; input.focus(); renderResults(''); }
       }
 
       function closeSearch() {
         if (!modal) return;
         modal.style.display = 'none';
+        document.documentElement.classList.remove('search-open');
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+
+      function options() { return results ? results.querySelectorAll('[role="option"]') : []; }
+
+      function setActive(i) {
+        var opts = options();
+        if (!opts.length) { activeIndex = -1; if (input) input.removeAttribute('aria-activedescendant'); return; }
+        activeIndex = (i + opts.length) % opts.length;
+        opts.forEach(function (o, k) {
+          var on = k === activeIndex;
+          o.setAttribute('aria-selected', String(on));
+          o.style.background = on ? 'var(--bg-raised)' : 'transparent';
+        });
+        var cur = opts[activeIndex];
+        if (input) input.setAttribute('aria-activedescendant', cur.id);
+        cur.scrollIntoView({ block: 'nearest' });
       }
 
       if (searchBtn) searchBtn.addEventListener('click', openSearch);
+      if (closeBtn) closeBtn.addEventListener('click', closeSearch);
       if (modal) {
         modal.addEventListener('click', function(e) {
           if (e.target === modal) closeSearch();
@@ -208,31 +270,59 @@ const searchIndexJson = JSON.stringify(searchIndexData);
       document.addEventListener('keydown', function(e) {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
           e.preventDefault();
-          modal && modal.style.display === 'flex' ? closeSearch() : openSearch();
+          isOpen() ? closeSearch() : openSearch();
+          return;
         }
-        if (e.key === 'Escape' && modal && modal.style.display === 'flex') {
-          closeSearch();
+        if (!isOpen()) return;
+        if (e.key === 'Escape') { e.preventDefault(); closeSearch(); return; }
+        if (e.key === 'ArrowDown') { e.preventDefault(); setActive(activeIndex + 1); return; }
+        if (e.key === 'ArrowUp') { e.preventDefault(); setActive(activeIndex - 1); return; }
+        if (e.key === 'Enter' && document.activeElement === input) {
+          var opts = options();
+          if (opts.length) { e.preventDefault(); window.location.href = opts[Math.max(activeIndex, 0)].getAttribute('href'); }
+          return;
+        }
+        // Keep keyboard focus inside the dialog
+        if (e.key === 'Tab' && box) {
+          var f = [].slice.call(box.querySelectorAll('input, button, a[href]')).filter(function (el) { return el.offsetParent !== null; });
+          if (!f.length) return;
+          var first = f[0], last = f[f.length - 1];
+          if (e.shiftKey && (document.activeElement === first || !box.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && (document.activeElement === last || !box.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
         }
       });
+
+      function esc(v) {
+        return String(v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+      }
 
       function renderResults(query) {
         if (!results) return;
         var q = query.trim().toLowerCase();
-        var matches = SEARCH_INDEX.filter(function(item) {
-          return !q || item.name.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q);
-        });
+        var match = function(item) {
+          return !q || item.name.toLowerCase().includes(q) || (item.desc || '').toLowerCase().includes(q);
+        };
+        var matches = SEARCH_INDEX.filter(match);
+        if (q && articles) matches = matches.concat(articles.filter(match).slice(0, 30));
 
         if (matches.length === 0) {
-          results.innerHTML = '<div style="padding:var(--space-6);text-align:center;color:var(--text-muted);font-size:var(--text-sm);">' + noResultsLabel + '</div>';
+          var msg = (q && articlesLoading) ? (results.getAttribute('data-loading') || noResultsLabel) : noResultsLabel;
+          results.innerHTML = '<div role="status" style="padding:var(--space-6);text-align:center;color:var(--text-muted);font-size:var(--text-sm);">' + esc(msg) + '</div>';
+          activeIndex = -1;
+          if (input) input.removeAttribute('aria-activedescendant');
           return;
         }
 
-        results.innerHTML = matches.map(function(m) {
-          return '<a href="' + m.href + '" style="display:block;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);text-decoration:none;color:inherit;transition:background var(--transition-fast);" onmouseover="this.style.background=\'var(--bg-raised)\'" onmouseout="this.style.background=\'transparent\'">' +
-            '<div style="font-size:var(--text-sm);font-weight:var(--font-semibold);color:var(--text-primary);margin-bottom:2px;">' + m.name + '</div>' +
-            '<div style="font-size:var(--text-xs);color:var(--text-secondary);">' + m.desc + '</div>' +
+        results.innerHTML = matches.map(function(m, i) {
+          return '<a id="qs-opt-' + i + '" role="option" aria-selected="false" href="' + esc(m.href) + '" style="display:block;padding:var(--space-3) var(--space-4);border-radius:var(--radius-md);text-decoration:none;color:inherit;transition:background var(--transition-fast);">' +
+            '<div style="font-size:var(--text-sm);font-weight:var(--font-semibold);color:var(--text-primary);margin-bottom:2px;">' + esc(m.name) + '</div>' +
+            '<div style="font-size:var(--text-xs);color:var(--text-secondary);">' + esc(m.desc || '') + '</div>' +
           '</a>';
         }).join('');
+        options().forEach(function (o, k) {
+          o.addEventListener('mouseenter', function () { setActive(k); });
+        });
+        setActive(0);
       }
 
       if (input) {

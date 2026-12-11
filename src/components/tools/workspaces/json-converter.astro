@@ -72,7 +72,7 @@ const payload = { ...ws, __isEn: isEn };
         <input class="jc-input-sm" id="ts-root-name" type="text" value="Root" aria-label={ws.rootNameLabel} maxlength="60" />
         <div class="jc-panel-divider"></div>
         <span class="jc-panel-label">{ws.tabStyle}</span>
-        <select class="jc-select" id="ts-style">
+        <select class="jc-select" id="ts-style" aria-label={ws.tabStyle}>
           <option value="interface">interface</option>
           <option value="type">{ws.tabTypeAlias}</option>
         </select>

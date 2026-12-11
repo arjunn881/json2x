@@ -78,12 +78,12 @@ const filterAria = isEn ? 'Tool Categories' : pageBundle!.filterAria;
   </div>
 
   <!-- Category Filter Bar -->
-  <div class="cat-filter-bar" role="tablist" aria-label={filterAria} style="display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-8);padding:var(--space-2);background:var(--bg-raised);border:1px solid var(--bg-border);border-radius:var(--radius-lg);">
-    <button class="cat-filter-btn active" data-cat="all" style="padding:var(--space-2) var(--space-4);font-size:var(--text-xs);font-weight:var(--font-semibold);border-radius:var(--radius-md);border:1px solid transparent;background:var(--bg-surface);color:var(--accent);cursor:pointer;">{allBtnLabel}</button>
+  <div class="cat-filter-bar" role="group" aria-label={filterAria} style="display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-8);padding:var(--space-2);background:var(--bg-raised);border:1px solid var(--bg-border);border-radius:var(--radius-lg);">
+    <button type="button" class="cat-filter-btn active" aria-pressed="true" data-cat="all" style="padding:var(--space-2) var(--space-4);font-size:var(--text-xs);font-weight:var(--font-semibold);border-radius:var(--radius-md);border:1px solid transparent;background:var(--bg-surface);color:var(--accent);cursor:pointer;">{allBtnLabel}</button>
     {categories.map((cat) => {
       const count = tools.filter((tool) => tool.category === cat.id).length;
       return (
-        <button class="cat-filter-btn" data-cat={cat.id} style="padding:var(--space-2) var(--space-4);font-size:var(--text-xs);font-weight:var(--font-semibold);border-radius:var(--radius-md);border:1px solid transparent;background:transparent;color:var(--text-secondary);cursor:pointer;">
+        <button type="button" class="cat-filter-btn" aria-pressed="false" data-cat={cat.id} style="padding:var(--space-2) var(--space-4);font-size:var(--text-xs);font-weight:var(--font-semibold);border-radius:var(--radius-md);border:1px solid transparent;background:transparent;color:var(--text-secondary);cursor:pointer;">
           {cat.name} ({count})
         </button>
       );
@@ -112,7 +112,7 @@ const filterAria = isEn ? 'Tool Categories' : pageBundle!.filterAria;
               <span class="related-tool-card__body">
                 <span class="related-tool-card__title">
                   {tool.name}
-                  {tool.badge && <span class="badge badge--accent" style="font-size:9px;margin-left:4px">{tool.badge}</span>}
+                  {tool.badge && <span class="badge badge--accent" style="font-size:11px">{tool.badge}</span>}
                 </span>
                 <span class="related-tool-card__desc">{tool.desc}</span>
               </span>
@@ -134,9 +134,11 @@ const filterAria = isEn ? 'Tool Categories' : pageBundle!.filterAria;
           btns.forEach(function (b) {
             b.style.background = 'transparent';
             b.style.color = 'var(--text-secondary)';
+            b.setAttribute('aria-pressed', 'false');
           });
           btn.style.background = 'var(--bg-surface)';
           btn.style.color = 'var(--accent)';
+          btn.setAttribute('aria-pressed', 'true');
 
           var cat = btn.getAttribute('data-cat');
           sections.forEach(function (sec) {

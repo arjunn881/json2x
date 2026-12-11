@@ -35,8 +35,8 @@ const payload = { ...ws, __isEn: isEn };
       font-style: italic;
     }
 
-    .tree-node { padding-left: var(--space-5); position: relative; }
-    .tree-node::before {
+    :global(.tree-node) { padding-left: var(--space-5); position: relative; }
+    :global(.tree-node::before) {
       content:    '';
       position:   absolute;
       left:       8px;
@@ -45,7 +45,7 @@ const payload = { ...ws, __isEn: isEn };
       width:      1px;
       background: var(--bg-border);
     }
-    .tree-toggle {
+    :global(.tree-toggle) {
       cursor:      pointer;
       user-select: none;
       display:     inline-flex;
@@ -57,7 +57,7 @@ const payload = { ...ws, __isEn: isEn };
       font:        inherit;
       padding:     0;
     }
-    .tree-toggle::before {
+    :global(.tree-toggle::before) {
       content:        '';
       width:          0;
       height:         0;
@@ -69,16 +69,16 @@ const payload = { ...ws, __isEn: isEn };
       border-top:     5px solid var(--text-muted);
       transition:     transform var(--transition-fast);
     }
-    .tree-toggle.collapsed::before { transform: rotate(-90deg); }
+    :global(.tree-toggle.collapsed::before) { transform: rotate(-90deg); }
 
-    .tree-key   { color: var(--hl-key); }
-    .tree-colon { color: var(--text-muted); margin-inline: 2px; }
-    .type-string  { color: var(--hl-str); }
-    .type-number  { color: var(--hl-num); }
-    .type-boolean { color: var(--hl-bool); }
-    .type-null    { color: var(--hl-null); }
-    .tree-count   { font-size: 10px; color: var(--text-muted); margin-left: var(--space-2); }
-    .tree-row--dim { opacity: 0.2; }
+    :global(.tree-key)   { color: var(--hl-key); }
+    :global(.tree-colon) { color: var(--text-muted); margin-inline: 2px; }
+    :global(.type-string)  { color: var(--hl-str); }
+    :global(.type-number)  { color: var(--hl-num); }
+    :global(.type-boolean) { color: var(--hl-bool); }
+    :global(.type-null)    { color: var(--hl-null); }
+    :global(.tree-count)   { font-size: 11px; color: var(--text-muted); margin-left: var(--space-2); }
+    :global(.tree-row--dim) { opacity: 0.2; }
     /* ── Search field ─────────────────────────────────────────── */
     .search-input-wrap { position: relative; max-width: 320px; flex: 1 1 220px; }
     .search-input-wrap svg {

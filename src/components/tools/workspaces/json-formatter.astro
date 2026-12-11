@@ -20,11 +20,11 @@ const isEn = lang === 'en';
        ══════════════════════════════════════════════════════════ */
 
     /* ── Syntax highlight token colours ────────────────────── */
-    .hl-key  { color: var(--hl-key); }
-    .hl-str  { color: var(--hl-str); }
-    .hl-num  { color: var(--hl-num); }
-    .hl-bool { color: var(--hl-bool); }
-    .hl-null { color: var(--hl-null); }
+    :global(.hl-key)  { color: var(--hl-key); }
+    :global(.hl-str)  { color: var(--hl-str); }
+    :global(.hl-num)  { color: var(--hl-num); }
+    :global(.hl-bool) { color: var(--hl-bool); }
+    :global(.hl-null) { color: var(--hl-null); }
 
     /* ── Toolbar ─────────────────────────────────────────────  */
     .fm-toolbar {
@@ -109,7 +109,7 @@ const isEn = lang === 'en';
 
     @media (min-width: 900px) {
       .fm-workspace {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
         align-items:           start;
       }
     }
@@ -182,13 +182,13 @@ const isEn = lang === 'en';
       /* scroll synced from textarea via JS */
     }
 
-    .fm-gutter__num {
+    :global(.fm-gutter__num) {
       display:        block;
       padding-right:  var(--space-2);
       transition:     color var(--transition-fast), background var(--transition-fast);
     }
 
-    .fm-gutter__num.error-line {
+    :global(.fm-gutter__num.error-line) {
       color:      var(--error);
       background: var(--error-bg);
       border-radius: 0;
@@ -210,6 +210,9 @@ const isEn = lang === 'en';
       tab-size:     2;
       min-height:   360px;
       overflow:     auto;
+      /* No soft wrap: each gutter number must sit beside its own line. Long lines scroll sideways. */
+      white-space:  pre;
+      overflow-wrap: normal;
     }
 
     /* ── Output (syntax-highlighted pre) ───────────────────── */
@@ -223,7 +226,7 @@ const isEn = lang === 'en';
       flex-direction: column;
     }
 
-    .fm-output {
+    :global(.fm-output) {
       flex:        1;
       padding:     var(--space-3) var(--space-4);
       margin:      0;
@@ -238,14 +241,14 @@ const isEn = lang === 'en';
     }
 
     /* Placeholder state */
-    .fm-output--empty {
+    :global(.fm-output--empty) {
       color:          var(--text-muted);
       white-space:    pre-wrap;
       font-style:     italic;
     }
 
     /* Loading state */
-    .fm-output--loading {
+    :global(.fm-output--loading) {
       display:         flex;
       align-items:     center;
       justify-content: center;
@@ -256,7 +259,7 @@ const isEn = lang === 'en';
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
-    .spinner {
+    :global(.spinner) {
       width:  18px;
       height: 18px;
       border: 2px solid var(--bg-border);
@@ -292,7 +295,7 @@ const isEn = lang === 'en';
       color:         #fff;
       border-radius: var(--radius-sm);
       padding:       1px var(--space-2);
-      font-size:     10px;
+      font-size:     11px;
       font-family:   var(--font-mono);
     }
 
@@ -311,30 +314,33 @@ const isEn = lang === 'en';
       overflow-x:  auto;
     }
 
-    .fm-error-ctx__line {
+    :global(.fm-error-ctx__line) {
       display:   flex;
       gap:       var(--space-3);
       color:     var(--text-muted);
     }
 
-    .fm-error-ctx__line--error {
+    :global(.fm-error-ctx__line--error) {
       color:       var(--text-primary);
       background:  hsla(0, 82%, 63%, 0.1);
       border-radius: 2px;
     }
 
-    .fm-error-ctx__ln {
+    :global(.fm-error-ctx__ln) {
       flex-shrink: 0;
       color:       var(--text-muted);
       width:       28px;
       text-align:  right;
     }
 
-    .fm-error-caret {
+    :global(.fm-error-caret) {
       display:   block;
       color:     var(--error);
-      padding-left: calc(28px + var(--space-3) + var(--space-3));
+      /* line-number column (28px) + flex gap, then the spaces line up with the column */
+      padding-left: calc(28px + var(--space-3));
+      white-space: pre;
     }
+    :global(.fm-error-ctx__line > span:last-child) { white-space: pre; }
 
     /* ── Stats Bar ───────────────────────────────────────────  */
     .fm-stats {
@@ -351,23 +357,27 @@ const isEn = lang === 'en';
       transition:    all var(--transition-base);
     }
 
-    .fm-stat {
+    :global(.fm-stat) {
       display:     flex;
       align-items: center;
       gap:         var(--space-1);
     }
 
-    .fm-stat__label { color: var(--text-muted); }
-    .fm-stat__value {
+    :global(.fm-stat__label) { color: var(--text-muted); }
+    :global(.fm-stat__value) {
       font-family: var(--font-mono);
       font-weight: var(--font-semibold);
       color:       var(--text-primary);
     }
 
-    .fm-stat--valid   .fm-stat__icon { color: var(--success); }
-    .fm-stat--invalid .fm-stat__icon { color: var(--error);   }
-    .fm-stat--valid   .fm-stat__value { color: var(--success); }
-    .fm-stat--invalid .fm-stat__value { color: var(--error);   }
+    /* One status icon at a time: the valid/invalid text brings its own icon. */
+    :global(.fm-stat--valid) > :global(.fm-stat__icon),
+    :global(.fm-stat--invalid) > :global(.fm-stat__icon) { display: none; }
+    :global(.fm-stat__value svg) { display: inline-block; }
+    :global(.fm-stat--valid) :global(.fm-stat__icon) { color: var(--success); }
+    :global(.fm-stat--invalid) :global(.fm-stat__icon) { color: var(--error);   }
+    :global(.fm-stat--valid) :global(.fm-stat__value) { color: var(--success); }
+    :global(.fm-stat--invalid) :global(.fm-stat__value) { color: var(--error);   }
 
     .fm-stats__spacer { flex: 1; }
 
@@ -601,7 +611,7 @@ const isEn = lang === 'en';
             <!-- The actual textarea -->
             <textarea
               id="json-input"
-              class="fm-textarea"
+              class="fm-textarea" wrap="off"
               placeholder={ws.placeholderJsonDrop}
               aria-label={ws.jsonInput}
               aria-describedby="input-lines input-size"
@@ -926,6 +936,10 @@ const isEn = lang === 'en';
       outputEl.classList.add('fm-output--empty');
       outputEl.classList.remove('fm-output--loading');
       outputEl.textContent = WS.fixErrorToFormat || 'Fix the error in the input to see formatted output.';
+      // Output is empty now, so its line/size counters must not keep the last run's values.
+      outputLinesTxt.textContent = '';
+      outputSizeTxt.textContent  = '';
+      szAfter.textContent        = '—';
 
       editorWrap.classList.add('error');
       errorStrip.style.display = 'flex';
@@ -1007,6 +1021,7 @@ const isEn = lang === 'en';
       outputSizeTxt.textContent  = '';
       editorWrap.classList.remove('error');
       errorStrip.style.display = 'none';
+      statValidEl.className    = 'fm-stat';
       statValidTxt.textContent = '—';
       statTypeTxt.textContent  = '—';
       statKeysTxt.textContent  = '—';

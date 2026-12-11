@@ -90,6 +90,11 @@ const pageDesc = "The requested page could not be found on JSON2X. Explore our 2
       font-size: var(--text-sm);
       transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
     }
+    @media (max-width: 480px) {
+      .error-search-box { flex-wrap: wrap; }
+      .error-search-input { flex-basis: 100%; }
+      .error-search-box .btn { width: 100%; }
+    }
     .error-search-input:focus {
       outline: none;
       border-color: var(--accent);
@@ -153,7 +158,7 @@ const pageDesc = "The requested page could not be found on JSON2X. Explore our 2
           The resource or page you requested could not be located on JSON2X. It may have been moved, renamed, or no longer exists.
         </p>
 
-        <form class="error-search-box" onsubmit="event.preventDefault(); window.location.href='/tools';">
+        <form class="error-search-box" onsubmit="event.preventDefault(); var q = document.getElementById('error-search-input').value.trim(); var b = document.getElementById('header-search-btn'); var i = document.getElementById('quick-search-input'); if (q && b && i) { b.click(); i.value = q; i.dispatchEvent(new Event('input')); } else { window.location.href='/tools'; }">
           <input
             type="text"
             id="error-search-input"

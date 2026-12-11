@@ -19,13 +19,13 @@ const payload = { ...ws, __isEn: isEn };
   <style>
 
     /* ── Syntax tokens for Prisma output ─────────────── */
-    .pr-kw    { color: var(--ts-kw); }      /* model, enum, datasource */
+    :global(.pr-kw)    { color: var(--ts-kw); }      /* model, enum, datasource */
     .pr-model { color: var(--ts-name); }    /* model name */
-    .pr-field { color: var(--ts-key); }     /* field name */
-    .pr-type  { color: var(--ts-type); }    /* String, Int, Boolean */
-    .pr-attr  { color: var(--hl-str); }     /* @id, @default */
+    :global(.pr-field) { color: var(--ts-key); }     /* field name */
+    :global(.pr-type)  { color: var(--ts-type); }    /* String, Int, Boolean */
+    :global(.pr-attr)  { color: var(--hl-str); }     /* @id, @default */
     .pr-punc  { color: var(--text-muted); } /* { } ? [] */
-    .pr-comment{ color: var(--text-muted); font-style: italic; }
+    :global(.pr-comment){ color: var(--text-muted); font-style: italic; }
 
     /* ── Layout ───────────────────────────────────── */
     .ts-workspace {
@@ -34,7 +34,7 @@ const payload = { ...ws, __isEn: isEn };
       margin-bottom: var(--space-6);
     }
     @media (min-width: 900px) {
-      .ts-workspace { grid-template-columns: 1fr 1fr; align-items: start; }
+      .ts-workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
     }
 
     /* ── Toolbar ─────────────────────────────────── */

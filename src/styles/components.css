@@ -31,7 +31,7 @@
   padding:       1px 6px;
   border-radius: var(--radius-sm);
   font-weight:   var(--font-semibold);
-  font-size:     10px;
+  font-size:     11px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -218,7 +218,7 @@
 }
 
 .nav-mega-badge {
-  font-size: 10px;
+  font-size: 11px;
   font-family: var(--font-mono);
   font-weight: 700;
   padding: 1px 6px;
@@ -585,7 +585,7 @@
 
 .header-search-kbd {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   padding: 1px 5px;
   border-radius: 4px;
   background: var(--bg-surface);
@@ -737,7 +737,7 @@
 }
 
 .cmd-palette-group-title {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -800,7 +800,7 @@
 }
 
 .cmd-palette-item-badge {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   font-family: var(--font-mono);
   padding: 1px 5px;
@@ -854,7 +854,7 @@
 
 @media (min-width: 900px) {
   .jc-layout {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items:           start;
   }
 }
@@ -982,7 +982,7 @@
 .jc-tab-badge {
   display:       inline-block;
   padding:       1px 5px;
-  font-size:     10px;
+  font-size:     11px;
   font-weight:   var(--font-semibold);
   background:    var(--accent);
   color:         #fff;
@@ -1076,7 +1076,7 @@
   padding:       1px var(--space-2);
   font-weight:   var(--font-semibold);
   font-family:   var(--font-mono);
-  font-size:     10px;
+  font-size:     11px;
 }
 
 .jc-stats {
@@ -1337,7 +1337,7 @@
 
 .cmd-palette-hint kbd {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   padding: 1px 4px;
   background: var(--bg-surface);
   border: 1px solid var(--bg-border);
@@ -1380,9 +1380,30 @@
 
 @media (max-width: 900px) {
   .mobile-nav.open {
-    display: flex;
+    display:    flex;
+    /* Fixed under the sticky header (top/max-height set by the header script),
+       so it opens in view even when the page is scrolled down. */
+    position:   fixed;
+    top:        var(--header-height);
+    left:       0;
+    right:      0;
+    z-index:    99;
+    max-height: calc(100dvh - var(--header-height));
+    overscroll-behavior: contain;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18), 0 0 0 100vmax rgba(0, 0, 0, 0.35);
   }
+  /* Lock page scroll on <html> only: hiding overflow on <body> as well would turn
+     it into a scroll container and un-stick the header. */
+  html.mobile-nav-open { overflow: hidden; }
 }
+
+/* Sections keep their natural height; the drawer scrolls instead of
+   squashing them (details elements have overflow:hidden → min-height 0). */
+.mobile-nav > * { flex-shrink: 0; }
+
+.nav-toggle__close { display: none; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__close { display: block; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__open  { display: none; }
 
 @media (min-width: 901px) {
   .mobile-nav,
@@ -1468,10 +1489,14 @@
 .footer-col__links {
   display:        flex;
   flex-direction: column;
-  gap:            var(--space-2);
+  gap:            var(--space-1);
 }
 
 .footer-col__link {
+  /* 24px+ tap target (WCAG 2.5.8); the smaller gap keeps the column the same height */
+  display:     inline-flex;
+  align-items: center;
+  min-height:  24px;
   font-size:   var(--text-sm);
   color:       var(--text-muted);
   transition:  color var(--transition-fast);
@@ -1505,10 +1530,13 @@
 .site-footer__legal {
   display:     flex;
   flex-wrap:   wrap;
-  gap:         var(--space-3) var(--space-4);
+  gap:         var(--space-2) var(--space-4);
 }
 
 .site-footer__legal a {
+  display:         inline-flex;
+  align-items:     center;
+  min-height:      24px;
   font-size:       var(--text-sm);
   color:           var(--text-muted);
   text-decoration: none;
@@ -1759,6 +1787,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .breadcrumb__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--text-secondary);
   text-decoration: none;
   transition: color var(--transition-fast);
@@ -2214,7 +2245,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .dev-card__badge {
-  font-size: 10px;
+  font-size: 11px;
   font-family: var(--font-mono);
   padding: 1px 6px;
   background: var(--accent-light);
@@ -2395,7 +2426,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-weight: var(--font-semibold);
-  font-size: 10px;
+  font-size: 11px;
   margin-left: var(--space-2);
 }
 
@@ -2524,14 +2555,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 @media (min-width: 900px) {
   .tw-workspace {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items:           start;
   }
 
   /* Output pane tracks the page while a tall input is edited. */
   .tw-workspace--sticky-out > .tw-pane--output {
     position: sticky;
-    top:      var(--space-4);
+    /* clear the sticky site header */
+    top:      calc(var(--header-height) + var(--space-4));
   }
 }
 
@@ -2966,7 +2998,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .tw-stat__label {
-  font-size:      10px;
+  font-size:      11px;
   font-weight:    var(--font-medium);
   letter-spacing: 0.06em;
   text-transform: uppercase;

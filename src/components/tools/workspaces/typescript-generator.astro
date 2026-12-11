@@ -19,14 +19,14 @@ const payload = { ...ws, __isEn: isEn };
   <style>
 
     /* ── Syntax tokens for TypeScript output ─────────────── */
-    .ts-kw      { color: var(--ts-kw); }
-    .ts-name    { color: var(--ts-name); }
+    :global(.ts-kw)      { color: var(--ts-kw); }
+    :global(.ts-name)    { color: var(--ts-name); }
     .ts-key     { color: var(--ts-key); }
-    .ts-type    { color: var(--ts-type); }
+    :global(.ts-type)    { color: var(--ts-type); }
     .ts-punc    { color: var(--text-muted); }
-    .ts-comment { color: var(--text-muted); font-style: italic; }
+    :global(.ts-comment) { color: var(--text-muted); font-style: italic; }
     .ts-opt     { color: var(--error); }
-    .ts-str     { color: var(--ts-str); }
+    :global(.ts-str)     { color: var(--ts-str); }
 
     /* ── Layout ───────────────────────────────────────────── */
     .ts-workspace {
@@ -35,7 +35,7 @@ const payload = { ...ws, __isEn: isEn };
       margin-bottom: var(--space-6);
     }
     @media (min-width: 900px) {
-      .ts-workspace { grid-template-columns: 1fr 1fr; align-items: start; }
+      .ts-workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
     }
 
     /* ── Toolbar ──────────────────────────────────────────── */
@@ -161,7 +161,7 @@ const payload = { ...ws, __isEn: isEn };
 
         <label class="toggle-check">
           <input type="checkbox" id="optional-toggle" />
-          {ws.optionalFieldsLabel} <span style="font-size:10px;color:var(--text-muted)">{ws.optionalHint}</span>
+          {ws.optionalFieldsLabel} <span style="font-size:11px;color:var(--text-muted)">{ws.optionalHint}</span>
         </label>
 
         <div class="ts-toolbar__divider"></div>

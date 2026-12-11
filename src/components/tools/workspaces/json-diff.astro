@@ -20,7 +20,7 @@ const ws = getWorkspaceStrings(lang);
       margin-bottom: var(--space-5);
     }
     @media (min-width: 900px) {
-      .diff-inputs { grid-template-columns: 1fr 1fr; }
+      .diff-inputs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
     }
 
     .diff-pane {
@@ -111,16 +111,16 @@ const ws = getWorkspaceStrings(lang);
       font-family:   var(--font-mono);
       font-weight:   var(--font-semibold);
     }
-    .diff-badge--added   { background: hsla(152,68%,46%,.15); color: hsl(152,68%,56%); }
-    .diff-badge--removed { background: hsla(0,82%,63%,.15);   color: hsl(0,82%,70%); }
-    .diff-badge--changed { background: hsla(38,92%,58%,.15);  color: hsl(38,92%,65%); }
+    .diff-badge--added   { background: var(--success-bg); color: var(--success); }
+    .diff-badge--removed { background: var(--error-bg);   color: var(--error); }
+    .diff-badge--changed { background: var(--warning-bg); color: var(--warning); }
     .diff-badge--same    { background: var(--bg-overlay);     color: var(--text-muted); }
     .diff-summary__label { color: var(--text-muted); margin-right: var(--space-2); }
     .diff-summary__spacer { flex: 1; }
     .diff-summary__identical { color: var(--success); font-weight: var(--font-semibold); }
 
     /* ── Diff output tree ─────────────────────────────────── */
-    .diff-output {
+    :global(.diff-output) {
       background:    var(--bg-base);
       border:        1px solid var(--bg-border);
       border-radius: var(--radius-lg);
@@ -132,7 +132,7 @@ const ws = getWorkspaceStrings(lang);
       line-height:   1.7;
     }
 
-    .diff-output--empty {
+    :global(.diff-output--empty) {
       display:         flex;
       align-items:     center;
       justify-content: center;
@@ -143,19 +143,19 @@ const ws = getWorkspaceStrings(lang);
     }
 
     /* Tree nodes */
-    .dt-node {
+    :global(.dt-node) {
       padding-left: var(--space-3);
       border-left:  2px solid var(--bg-border);
       margin-left:  var(--space-1);
     }
     @media (max-width: 600px) {
-      .dt-node {
+      :global(.dt-node) {
         padding-left: var(--space-2);
         margin-left:  2px;
       }
     }
 
-    .dt-row {
+    :global(.dt-row) {
       display:     flex;
       align-items: baseline;
       gap:         var(--space-2);
@@ -165,23 +165,29 @@ const ws = getWorkspaceStrings(lang);
     }
 
     /* Status colouring */
-    .dt-removed { color: hsl(0,82%,70%); text-decoration: line-through; }
+    :global(.dt-removed) { color: var(--error); text-decoration: line-through; }
     .dt-changed { color: hsl(38,92%,65%); }
-    .dt-arrow   { color: var(--text-muted); }
-    .dt-badge {
-      font-size:     9px;
+    :global(.dt-row--added)   { background: var(--success-bg); border-radius: var(--radius-sm); }
+    :global(.dt-row--removed) { background: var(--error-bg);   border-radius: var(--radius-sm); }
+    :global(.dt-row--changed) { background: var(--warning-bg); border-radius: var(--radius-sm); }
+    :global(.dt-added)        { color: var(--success); }
+    :global(.dt-row--removed .dt-removed),
+    :global(.dt-row--changed .dt-removed) { color: var(--error); }
+    :global(.dt-arrow)   { color: var(--text-muted); }
+    :global(.dt-badge) {
+      font-size:     11px;
       font-weight:   var(--font-bold);
       border-radius: var(--radius-sm);
       padding:       0 3px;
       text-transform: uppercase;
       flex-shrink:   0;
     }
-    .dt-badge--added   { background: hsla(152,68%,46%,.3); color: hsl(152,68%,66%); }
-    .dt-badge--removed { background: hsla(0,82%,63%,.3);   color: hsl(0,82%,80%); }
-    .dt-badge--changed { background: hsla(38,92%,58%,.3);  color: hsl(38,92%,75%); }
+    :global(.dt-badge--added)   { background: var(--success-bg); color: var(--success); }
+    :global(.dt-badge--removed) { background: var(--error-bg);   color: var(--error); }
+    :global(.dt-badge--changed) { background: var(--warning-bg); color: var(--warning); }
 
     /* Collapsible */
-    .dt-toggle {
+    :global(.dt-toggle) {
       cursor:    pointer;
       user-select: none;
       color:     var(--text-muted);
@@ -191,14 +197,14 @@ const ws = getWorkspaceStrings(lang);
       padding:   0 2px;
       flex-shrink: 0;
     }
-    .dt-toggle svg {
+    :global(.dt-toggle) :global(svg) {
       transition: transform var(--transition-fast);
     }
-    .dt-toggle.collapsed svg {
+    :global(.dt-toggle.collapsed) :global(svg) {
       transform: rotate(-90deg);
     }
-    .dt-children { }
-    .dt-children.collapsed { display: none; }
+    :global(.dt-children) { }
+    :global(.dt-children.collapsed) { display: none; }
 
     /* ── FAQ reuse ────────────────────────────────────────── */
     .faq-section { margin-top:var(--space-16); padding-top:var(--space-10); border-top:1px solid var(--bg-border); }
@@ -310,7 +316,7 @@ const ws = getWorkspaceStrings(lang);
         const allKeys = new Set([...Object.keys(a), ...Object.keys(b)]);
         const children = [];
         allKeys.forEach(k => children.push(deepDiff(a[k], b[k], k)));
-        return { type: 'object', key, children };
+        return { type: 'object', key, children, isArray: false };
       }
 
       if (aIsArr && bIsArr) {
@@ -319,7 +325,7 @@ const ws = getWorkspaceStrings(lang);
         for (let i = 0; i < len; i++) {
           children.push(deepDiff(a[i], b[i], i));
         }
-        return { type: 'object', key, children };
+        return { type: 'object', key, children, isArray: true };
       }
 
       if (a === undefined) return { type: 'added',   key, newVal: b };
@@ -383,7 +389,7 @@ const ws = getWorkspaceStrings(lang);
 
       if (node.type === 'object') {
         const childHtml = (node.children || []).map(c => renderNode(c, depth + 1)).join('');
-        const bracketO = Array.isArray(node.oldVal ?? node.newVal ?? []) ? '[' : '{';
+        const bracketO = node.isArray ? '[' : '{';
         const bracketC = bracketO === '[' ? ']' : '}';
         return `
 <div class="dt-node" style="padding-left:${indent}px">
